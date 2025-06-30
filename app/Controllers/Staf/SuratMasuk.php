@@ -2,24 +2,26 @@
 
 namespace App\Controllers\Staf;
 
+use App\Models\SuratMasukModel;
 use App\Controllers\BaseController;
 use App\Models\DisposisiBawahModel;
-use App\Models\SuratMasukModel;
+use App\Models\RiwayatSuratMasukModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratMasuk extends BaseController
 {
-    protected $suratMasukModel, $disposisiBawahanModel;
+    protected $suratMasukModel, $disposisiBawahanModel, $riwayatSuratMasukModel;
 
     public function __construct()
     {
-        $this->suratMasukModel       = new SuratMasukModel();
-        $this->disposisiBawahanModel = new DisposisiBawahModel();
+        $this->suratMasukModel        = new SuratMasukModel();
+        $this->disposisiBawahanModel  = new DisposisiBawahModel();
+        $this->riwayatSuratMasukModel = new RiwayatSuratMasukModel();
     }
     public function index()
     {
         $data = [
-            'title' => 'Surat Masuk',
+            'title'       => 'Surat Masuk',
             'suratmasuks' => $this->disposisiBawahanModel->getData(),
         ];
 
@@ -81,6 +83,16 @@ class SuratMasuk extends BaseController
 
         $this->suratMasukModel->update($id_surat, $data);
 
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $riwayat = [
+            'surat_masuk_id' => $id_surat,
+            'keterangan'     => 'Surat Masuk telah diselesaikan oleh Staf',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratMasukModel->save($riwayat);
         // $id_user = session()->get('id_user');
 
         // date_default_timezone_set('Asia/Jakarta');

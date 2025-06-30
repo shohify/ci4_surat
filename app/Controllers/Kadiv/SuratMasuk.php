@@ -8,19 +8,21 @@ use App\Models\DisposisiAtasModel;
 use App\Controllers\BaseController;
 use App\Models\DisposisiBawahModel;
 use App\Models\DisposisiKadivModel;
+use App\Models\RiwayatSuratMasukModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratMasuk extends BaseController
 {
-    protected $suratMasukModel, $disposisiKadivModel, $disposisiAtasanModel, $disposisiBawahanModel, $userModel;
+    protected $suratMasukModel, $disposisiKadivModel, $disposisiAtasanModel, $disposisiBawahanModel, $userModel, $riwayatSuratMasukModel;
 
     public function __construct()
     {
-        $this->suratMasukModel      = new SuratMasukModel();
-        $this->disposisiKadivModel  = new DisposisiKadivModel();
-        $this->disposisiAtasanModel = new DisposisiAtasModel();
+        $this->suratMasukModel        = new SuratMasukModel();
+        $this->disposisiKadivModel    = new DisposisiKadivModel();
+        $this->disposisiAtasanModel   = new DisposisiAtasModel();
         $this->disposisiBawahanModel  = new DisposisiBawahModel();
-        $this->userModel            = new UserModel();
+        $this->userModel              = new UserModel();
+        $this->riwayatSuratMasukModel = new RiwayatSuratMasukModel();
     }
     public function index()
     {
@@ -94,14 +96,22 @@ class SuratMasuk extends BaseController
         // Update kolom catatan_kadiv di surat_masuk
         $this->suratMasukModel->updateCatatanKadiv($id_surat, $catatan_kadiv);
 
-        // // Simpan riwayat
-        // $this->riwayatSuratMasukModel->insert([
-        //     'surat_masuk_id' => $id_surat,
-        //     'status'         => $status,
-        //     'keterangan'     => 'Kadiv ' . ($status === 'Updated' ? 'memperbarui' : 'memberikan') . ' catatan',
-        //     'user_id'        => $id_user,
-        //     'created_at'     => date('Y-m-d H:i:s')
-        // ]);
+
+        // Riwayat surat masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $riwayat = [
+            'surat_masuk_id' => $id_surat,
+            'keterangan'     => 'Surat Masuk didisposisi ke Dirops oleh Kadiv',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratMasukModel->save($riwayat);
+
+        // kirim_notif_disposisi_surat_masuk(
+        //     $id_user,
+        //     $id_surat
+        // );
 
         // kirim_notif_disposisi_surat_masuk($id_user, $id_surat);
 
@@ -161,6 +171,28 @@ class SuratMasuk extends BaseController
 
         // Update user_id disposisi dirut di surat masuk (fungsi ini kamu sudah punya)
         $this->suratMasukModel->disposisi_kestaf($id_surat, $nama_user);
+
+        date_default_timezone_set('Asia/Jakarta');
+        $now    = date('Y-m-d H:i:s');
+        $role   = $user->role;
+        $divisi = $user->divisi;
+        $role2  = session()->get('divisi');
+
+        // Tentukan keterangan berdasarkan role
+        if (strtolower($role) === 'kadiv') {
+            $keterangan = 'Surat Masuk didisposisi ke Kadiv ' . $divisi . ' oleh Kadiv' . ' ' . $role2;
+        } else {
+            $keterangan = 'Surat Masuk didisposisi ke Staf oleh Kadiv';
+        }
+
+        $riwayat = [
+            'surat_masuk_id' => $id_surat,
+            'keterangan'     => $keterangan,
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+
+        $this->riwayatSuratMasukModel->save($riwayat);
 
         // // Simpan riwayat
         // $this->riwayatSuratMasukModel->insert([

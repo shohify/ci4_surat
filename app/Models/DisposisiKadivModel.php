@@ -25,7 +25,11 @@ class DisposisiKadivModel extends Model
         $builder->join('disposisi_kadiv', 'surat_masuk.id_surat_masuk = disposisi_kadiv.surat_masuk_id', 'left');
         $builder->where('surat_masuk.progres_surat ', 'Proses Disposisi');
         $builder->where('disposisi_kadiv.user_id', $id_user);
-        $builder->where('surat_masuk.catatan_kadiv', '');
+        $builder->groupStart()
+                ->where('surat_masuk.catatan_kadiv', '')
+                ->orWhere('surat_masuk.catatan_kadiv IS NULL')
+                ->groupEnd();
+        // $builder->where('surat_masuk.catatan_kadiv', '');
         $builder->orderBy('tgl_terima', 'DESC');
         $query = $builder->get();
 

@@ -43,7 +43,11 @@ class DisposisiAtasModel extends Model
         $builder->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left');
         $builder->join('disposisi_atas', 'surat_masuk.id_surat_masuk = disposisi_atas.surat_masuk_id', 'left');
         $builder->where('disposisi_atas.user_id', $id_user);
-        $builder->where('surat_masuk.catatan_dirops', '');
+        $builder->groupStart()
+                ->where('surat_masuk.catatan_dirops', '')
+                ->orWhere('surat_masuk.catatan_dirops IS NULL')
+                ->groupEnd();
+        // $builder->where('surat_masuk.catatan_dirops', '');
         $builder->where('surat_masuk.progres_surat', 'Proses Disposisi');
         $builder->orderBy('tgl_terima', 'DESC');
         $query = $builder->get();

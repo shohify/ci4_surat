@@ -7,17 +7,19 @@ use App\Models\SuratMasukModel;
 use App\Models\DisposisiAtasModel;
 use App\Controllers\BaseController;
 use App\Models\DisposisiBawahModel;
+use App\Models\RiwayatSuratMasukModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratMasuk extends BaseController
 {
-    protected $suratMasukModel, $disposisiAtasanModel, $disposisiBawahanModel, $userModel;
+    protected $suratMasukModel, $disposisiAtasanModel, $disposisiBawahanModel, $userModel, $riwayatSuratMasukModel;
     public function __construct()
     {
-        $this->suratMasukModel       = new SuratMasukModel();
-        $this->disposisiAtasanModel  = new DisposisiAtasModel();
-        $this->disposisiBawahanModel = new DisposisiBawahModel();
-        $this->userModel             = new UserModel();
+        $this->suratMasukModel        = new SuratMasukModel();
+        $this->disposisiAtasanModel   = new DisposisiAtasModel();
+        $this->disposisiBawahanModel  = new DisposisiBawahModel();
+        $this->userModel              = new UserModel();
+        $this->riwayatSuratMasukModel = new RiwayatSuratMasukModel();
     }
     public function index()
     {
@@ -84,6 +86,16 @@ class SuratMasuk extends BaseController
         // Update user_id disposisi dirut di surat masuk (fungsi ini kamu sudah punya)
         $this->suratMasukModel->disposisi_kedirops($id_surat, $nama_user);
 
+
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $riwayat = [
+            'surat_masuk_id' => $id_surat,
+            'keterangan'     => 'Surat Masuk didisposisi ke Dirut oleh Dirops',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratMasukModel->save($riwayat);
         // // Simpan riwayat
         // $this->riwayatSuratMasukModel->insert([
         //     'surat_masuk_id' => $id_surat,

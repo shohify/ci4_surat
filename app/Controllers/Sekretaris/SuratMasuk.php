@@ -115,7 +115,7 @@ class SuratMasuk extends BaseController
         $now = date('Y-m-d H:i:s');
         $riwayat = [
             'surat_masuk_id' => $id_surat,
-            'keterangan'     => 'Surat Masuk didisposisi ke Kadiv',
+            'keterangan'     => 'Surat Masuk didisposisi ke Kadiv oleh Sekretaris',
             'user_id'        => $id_user,
             'created_at'     => $now
         ];
