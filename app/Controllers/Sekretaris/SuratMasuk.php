@@ -8,18 +8,20 @@ use App\Models\SuratMasukModel;
 use App\Models\SuratKeluarModel;
 use App\Controllers\BaseController;
 use App\Models\DisposisiKadivModel;
+use App\Models\RiwayatSuratMasukModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratMasuk extends BaseController
 {
-    protected $suratMasukModel, $suratKeluarModel, $karyawanModel, $userModel, $disposisiModel;
+    protected $suratMasukModel, $suratKeluarModel, $karyawanModel, $userModel, $disposisiModel, $riwayatSuratMasukModel;
     public function __construct()
     {
-        $this->suratMasukModel  = new SuratMasukModel();
-        $this->suratKeluarModel = new SuratKeluarModel();
-        $this->karyawanModel    = new KaryawanModel();
-        $this->userModel        = new UserModel();
-        $this->disposisiModel   = new DisposisiKadivModel();
+        $this->suratMasukModel        = new SuratMasukModel();
+        $this->suratKeluarModel       = new SuratKeluarModel();
+        $this->karyawanModel          = new KaryawanModel();
+        $this->userModel              = new UserModel();
+        $this->disposisiModel         = new DisposisiKadivModel();
+        $this->riwayatSuratMasukModel = new RiwayatSuratMasukModel();
     }
     public function index()
     {
@@ -107,6 +109,22 @@ class SuratMasuk extends BaseController
 
         // Update surat masuk dengan nama Kadiv
         $this->suratMasukModel->disposisiKeKadiv($id_surat, $nama_user);
+
+        // Riwayat surat masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $riwayat = [
+            'surat_masuk_id' => $id_surat,
+            'keterangan'     => 'Surat Masuk didisposisi ke Kadiv',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratMasukModel->save($riwayat);
+
+        // kirim_notif_disposisi_surat_masuk(
+        //     $id_user,
+        //     $id_surat
+        // );
 
 
         session()->setFlashdata('pesan', 'Berhasil disposisi!');

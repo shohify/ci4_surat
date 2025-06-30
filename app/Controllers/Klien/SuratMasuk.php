@@ -5,15 +5,17 @@ namespace App\Controllers\Klien;
 use App\Models\SuratMasukModel;
 use App\Models\SuratKeluarModel;
 use App\Controllers\BaseController;
+use App\Models\RiwayatSuratMasukModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratMasuk extends BaseController
 {
-    protected $suratMasukModel, $suratKeluarModel;
+    protected $suratMasukModel, $suratKeluarModel, $riwayatSuratMasukModel;
     public function __construct()
     {
-        $this->suratMasukModel  = new SuratMasukModel();
-        $this->suratKeluarModel = new SuratKeluarModel();
+        $this->suratMasukModel        = new SuratMasukModel();
+        $this->suratKeluarModel       = new SuratKeluarModel();
+        $this->riwayatSuratMasukModel = new RiwayatSuratMasukModel();
     }
     public function index()
     {
@@ -87,8 +89,23 @@ class SuratMasuk extends BaseController
 
             session()->setFlashdata('pesan', 'Data berhasil ditambahkan.');
         } catch (\Throwable $th) {
-            session()->setFlashdata('swal_error', 'Terjadi kesalahan saat menyimpan data.');
+            log_message('error', 'Error saat simpan surat/riwayat: ' . $th->getMessage());
+            // session()->setFlashdata('swal_error', 'Terjadi kesalahan saat menyimpan data.');
         }
+
+        $id_surat = $this->suratMasukModel->getInsertID();
+
+        // Riwayat Surat Masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $riwayat = [
+            'surat_masuk_id' => $id_surat,
+            'keterangan'     => 'Surat Masuk dibuat oleh Klien',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratMasukModel->insert($riwayat);
 
         return redirect()->to('/klien/surat');
     }

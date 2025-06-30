@@ -7,18 +7,20 @@ use App\Models\ProdukModel;
 use App\Models\PerusahaanModel;
 use App\Models\SuratMasukModel;
 use App\Controllers\BaseController;
+use App\Models\RiwayatSuratMasukModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratMasuk extends BaseController
 {
-    protected $suratMasukModel, $klienModel, $perusahaanModel, $produkModel;
+    protected $suratMasukModel, $klienModel, $perusahaanModel, $produkModel, $riwayatSuratMasukModel;
 
     public function __construct()
     {
-        $this->suratMasukModel = new SuratMasukModel();
-        $this->klienModel      = new KlienModel();
-        $this->perusahaanModel = new PerusahaanModel();
-        $this->produkModel     = new ProdukModel();
+        $this->suratMasukModel        = new SuratMasukModel();
+        $this->klienModel             = new KlienModel();
+        $this->perusahaanModel        = new PerusahaanModel();
+        $this->produkModel            = new ProdukModel();
+        $this->riwayatSuratMasukModel = new RiwayatSuratMasukModel();
     }
     public function index()
     {
@@ -94,6 +96,20 @@ class SuratMasuk extends BaseController
             ];
 
             $this->suratMasukModel->insert($data);
+
+            $id_surat = $this->suratMasukModel->getInsertID();
+
+            //Riwayat Surat Masuk
+            date_default_timezone_set('Asia/Jakarta');
+            $now = date('Y-m-d H:i:s');
+            $role = session()->get('role');
+            $riwayat = [
+                'surat_masuk_id' => $id_surat,
+                'keterangan'     => 'Surat Masuk diterima dan diinput oleh ' . $role,
+                'user_id'        => $id_user,
+                'created_at'     => $now
+            ];
+            $this->riwayatSuratMasukModel->save($riwayat);
 
 
             session()->setFlashdata('pesan', 'Data berhasil ditambahkan.');
