@@ -4,16 +4,18 @@ namespace App\Controllers\Dirut;
 
 use App\Models\SuratKeluarModel;
 use App\Controllers\BaseController;
+use App\Models\RiwayatSuratKeluarModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\SuratKeluarApprovalModel;
 
 class SuratKeluar extends BaseController
 {
-    protected $suratKeluarModel, $suratKeluarApprovalModel;
+    protected $suratKeluarModel, $suratKeluarApprovalModel, $riwayatSuratKeluarModel;
     public function __construct()
     {
         $this->suratKeluarModel         = new SuratKeluarModel();
         $this->suratKeluarApprovalModel = new SuratKeluarApprovalModel();
+        $this->riwayatSuratKeluarModel  = new RiwayatSuratKeluarModel();
     }
     public function index()
     {
@@ -62,6 +64,18 @@ class SuratKeluar extends BaseController
             'approved_at'     => $now,
             'user_id'         => $userId
         ]);
+
+        // Riwayat Surat Masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $riwayat = [
+            'surat_keluar_id' => $id_surat,
+            'keterangan'     => 'Surat Keluar telah disetujui oleh Dirut',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratKeluarModel->insert($riwayat);
 
         // Simpan riwayat
         // $this->riwayatSuratKeluarModel->save([

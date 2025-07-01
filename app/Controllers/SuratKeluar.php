@@ -6,16 +6,18 @@ use App\Models\KlienModel;
 use App\Models\KaryawanModel;
 use App\Models\SuratKeluarModel;
 use App\Controllers\BaseController;
+use App\Models\RiwayatSuratKeluarModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratKeluar extends BaseController
 {
-    protected $suratKeluarModel, $klienModel, $karyawanModel;
+    protected $suratKeluarModel, $klienModel, $karyawanModel, $riwayatSuratKeluarModel;
     public function __construct()
     {
-        $this->suratKeluarModel = new SuratKeluarModel();
-        $this->klienModel       = new KlienModel();
-        $this->karyawanModel    = new KaryawanModel();
+        $this->suratKeluarModel        = new SuratKeluarModel();
+        $this->klienModel              = new KlienModel();
+        $this->karyawanModel           = new KaryawanModel();
+        $this->riwayatSuratKeluarModel = new RiwayatSuratKeluarModel();
     }
 
     public function index()
@@ -95,6 +97,20 @@ class SuratKeluar extends BaseController
         $this->suratKeluarModel->insert($data);
         $draft_id = $this->suratKeluarModel->insertID();
         session()->set('draft_id', $draft_id);
+
+
+        // Riwayat Surat Masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $role = session()->get('role');
+        $riwayat = [
+            'surat_keluar_id' => $draft_id,
+            'keterangan'     => 'Surat Keluar dibuat oleh ' . $role . '',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratKeluarModel->insert($riwayat);
 
         return redirect()->to('suratkeluar/pilih-template');
     }
@@ -351,5 +367,16 @@ class SuratKeluar extends BaseController
         $this->suratKeluarModel->delete($id);
         session()->setFlashdata('pesan', 'Data berhasil dihapus.');
         return redirect()->to('/suratkeluar');
+    }
+
+    //Riwayat Surat Keluar
+    public function riwayat($id)
+    {
+        $data = [
+            'title'       => 'Riwayat Surat Keluar',
+            'riwayat'     => $this->riwayatSuratKeluarModel->getRiwayat($id),
+            'surat_id'    => $id
+        ];
+        return view('riwayat/riwayat_surat_keluar', $data);
     }
 }

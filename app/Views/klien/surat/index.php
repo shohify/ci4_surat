@@ -149,7 +149,7 @@
                                                 <li class="edit"> <a href="surat/edit/<?= $suratmasuk->id_surat_masuk ?>"><i class="icon-pencil-alt"></i></a></li>
                                                 <li class="delete"><a href="surat/hapus/<?= $suratmasuk->id_surat_masuk ?>" class="tombol-hapus"><i class="icon-trash"></i></a></li>
                                                 <li class="history">
-                                                    <a href="/riwayat/riwayat_surat_masuk/<?= $suratmasuk->id_surat_masuk; ?>">
+                                                    <a href="/riwayat/surat-masuk/<?= $suratmasuk->id_surat_masuk; ?>">
                                                         <i class="icon-arrow-circle-left"></i>
                                                     </a>
                                                 </li>
@@ -204,7 +204,7 @@
                                                     </li>
                                                 <?php endif; ?>
                                                 <li class="delete">
-                                                    <a href="/riwayat/riwayat_surat_keluar/<?= $suratkeluar->id_surat_keluar; ?>">
+                                                    <a href="/riwayat/surat-keluar/<?= $suratkeluar->id_surat_keluar; ?>">
                                                         <i class="icon-arrow-circle-left"></i>
                                                     </a>
                                                 </li>

@@ -5,19 +5,21 @@ namespace App\Controllers\Dirops;
 use App\Models\UserModel;
 use App\Models\SuratKeluarModel;
 use App\Controllers\BaseController;
+use App\Models\RiwayatSuratKeluarModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\SuratKeluarApprovalModel;
 use App\Models\DisposisiSuratKeluarModel;
 
 class SuratKeluar extends BaseController
 {
-    protected $suratKeluarModel, $disposisiSuratKeluarModel, $suratKeluarApprovalModel, $userModel;
+    protected $suratKeluarModel, $disposisiSuratKeluarModel, $suratKeluarApprovalModel, $userModel, $riwayatSuratKeluarModel;
     public function __construct()
     {
         $this->suratKeluarModel          = new SuratKeluarModel();
         $this->disposisiSuratKeluarModel = new DisposisiSuratKeluarModel();
         $this->suratKeluarApprovalModel  = new SuratKeluarApprovalModel();
         $this->userModel                 = new UserModel();
+        $this->riwayatSuratKeluarModel   = new RiwayatSuratKeluarModel();
     }
     public function index()
     {
@@ -69,6 +71,17 @@ class SuratKeluar extends BaseController
         // Update status surat masuk
         $this->suratKeluarModel->disposisi($id_surat);
 
+        // Riwayat Surat Masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $riwayat = [
+            'surat_keluar_id' => $id_surat,
+            'keterangan'     => 'Surat Keluar didisposisi oleh Dirops ke Dirut',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratKeluarModel->insert($riwayat);
         // // Simpan riwayat
         // $this->riwayatSuratMasukModel->insert([
         //     'surat_masuk_id' => $id_surat,
@@ -122,6 +135,17 @@ class SuratKeluar extends BaseController
             'user_id'         => $userId
         ]);
 
+        // Riwayat Surat Masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $riwayat = [
+            'surat_keluar_id' => $id_surat,
+            'keterangan'     => 'Surat Keluar telah disetujui oleh Dirops',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratKeluarModel->insert($riwayat);
         // Simpan riwayat
         // $this->riwayatSuratKeluarModel->save([
         //     'surat_keluar_id' => $id_surat,

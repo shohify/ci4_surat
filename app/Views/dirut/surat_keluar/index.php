@@ -135,11 +135,11 @@
                                                             data-tgl_surat="<?= $suratkeluar->tgl_surat; ?>"
                                                             data-no_surat="<?= $suratkeluar->no_surat; ?>"
                                                             data-perihal="<?= $suratkeluar->perihal; ?>">
-                                                            <i class="icon-pencil-alt"></i> Disposisi
+                                                            <i class="icon-pencil-alt"></i> Approve
                                                         </a>
                                                     </li>
                                                     <li>
-                                                        <a class="dropdown-item" href="/riwayat/riwayat_surat_keluar/<?= $suratkeluar->id_surat_keluar; ?>">
+                                                        <a class="dropdown-item" href="/riwayat/surat-keluar/<?= $suratkeluar->id_surat_keluar; ?>">
                                                             <i class="icon-arrow-circle-left"></i> Riwayat
                                                         </a>
                                                     </li>

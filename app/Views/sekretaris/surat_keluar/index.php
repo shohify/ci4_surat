@@ -134,7 +134,7 @@
                                                         </li>
                                                     <?php endif; ?>
                                                     <li>
-                                                        <a class="dropdown-item" href="/riwayat/riwayat_surat_keluar/<?= $suratkeluar->id_surat_keluar; ?>">
+                                                        <a class="dropdown-item" href="/riwayat/surat-keluar/<?= $suratkeluar->id_surat_keluar; ?>">
                                                             <i class="icon-arrow-circle-left"></i> Riwayat
                                                         </a>
                                                     </li>

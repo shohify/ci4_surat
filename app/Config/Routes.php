@@ -282,7 +282,7 @@ $routes->group('export', function ($routes) {
 // Riwayat surat
 $routes->group('riwayat', function ($routes) {
     $routes->get('surat-masuk/(:segment)', 'SuratMasuk::riwayat/$1');
-    $routes->get('surat-keluar', 'SuratKeluar::surat_keluar');
+    $routes->get('surat-keluar/(:segment)', 'SuratKeluar::riwayat/$1');
     $routes->get('surat-tugas', 'SuratTugas::surat_tugas');
 });
 
