@@ -147,7 +147,10 @@
                                                             <i class="icon-eye"></i> Preview
                                                         </a>
                                                     </li>
-                                                    <?php if ($surattugas->progres != 'Approve') : ?>
+                                                    <?php
+                                                    $role = session()->get('role');
+                                                    $divisi = session()->get('divisi');
+                                                    if ($role == 'kadiv' && $divisi == 'umum' && $surattugas->progres != 'Approve') : ?>
                                                         <li>
                                                             <a class="dropdown-item"
                                                                 href="#"
