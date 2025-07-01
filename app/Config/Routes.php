@@ -279,5 +279,12 @@ $routes->group('export', function ($routes) {
     $routes->post('surat-keluar-excel', 'Export::export_surat_keluar_excel');
 });
 
+// Riwayat surat
+$routes->group('riwayat', function ($routes) {
+    $routes->get('surat-masuk/(:segment)', 'SuratMasuk::riwayat/$1');
+    $routes->get('surat-keluar', 'SuratKeluar::surat_keluar');
+    $routes->get('surat-tugas', 'SuratTugas::surat_tugas');
+});
+
 // custom 404
 $routes->set404Override('App\Controllers\ErrorPage::show404');

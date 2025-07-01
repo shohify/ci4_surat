@@ -10,12 +10,12 @@ if (!function_exists('formatFilePreview')) {
 
         if (preg_match('/\.pdf$/i', $file)) {
             return '<a href="#" class="preview-file pdf" data-toggle="modal" data-target="#previewModal" data-file-url="' . $file_url . '" data-id="' . $id . '">
-    <i class="icofont icofont-file-pdf"></i>
-</a>';
+                        <i class="icofont icofont-file-pdf"></i>
+                    </a>';
         } elseif (preg_match('/\.(jpg|jpeg|png|gif)$/i', $file)) {
             return '<a href="#" class="image-preview" data-toggle="modal" data-target="#imageModal" data-file-url="' . $file_url . '" data-id="' . $id . '">
-    <i class="icofont icofont-file-jpg"></i>
-</a>';
+                        <i class="icofont icofont-file-jpg"></i>
+                    </a>';
         } elseif (preg_match('/\.docx?$/i', $file)) {
             return '<a href="' . $file_url . '" target="_blank">Open Word Document</a>';
         }
@@ -74,7 +74,6 @@ if (!function_exists('formatStatusBalas')) {
                 ? '<span class="badge badge-success">Sudah Dibalas</span>'
                 : '<span class="badge badge-warning">Belum Dibalas</span>';
         }
-
         return '<span class="badge badge-secondary">Tidak Perlu Dibalas</span>';
     }
 }
@@ -107,20 +106,20 @@ if (!function_exists('formatAksiSuratMasuk')) {
         }
 
         // Detail
-        $dropdown .= '
-            <li>
-                <a class="dropdown-item" href="/surat-masuk/detail/' . $row->id_surat_masuk . '">
-                    <i class="icon-eye"></i> Detail
-                </a>
-            </li>';
+        // $dropdown .= '
+        //     <li>
+        //         <a class="dropdown-item" href="/surat-masuk/detail/' . $row->id_surat_masuk . '">
+        //             <i class="icon-eye"></i> Detail
+        //         </a>
+        //     </li>';
 
-        // Riwayat
         $dropdown .= '
-            <li>
-                <a class="dropdown-item" href="/riwayat/riwayat_surat_masuk/' . $row->id_surat_masuk . '">
-                    <i class="icon-clock"></i> Riwayat
-                </a>
-            </li>';
+                    <li>
+                        <a class="dropdown-item" href="' . base_url('riwayat/surat-masuk/' . $row->id_surat_masuk) . '">
+                            <i class="icon-eye"></i> Riwayat
+                        </a>
+                    </li>';
+
 
         // Arsip (jika progres surat Finish)
         if ($row->progres_surat == 'Finish') {
@@ -162,6 +161,7 @@ if (!function_exists('formatAksiSuratMasuk')) {
     }
 }
 
+// Button Aksi Surat Keluar
 if (!function_exists('formatAksiSuratKeluar')) {
     function formatAksiSuratKeluar($row)
     {

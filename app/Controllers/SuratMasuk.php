@@ -209,4 +209,16 @@ class SuratMasuk extends BaseController
         session()->setFlashdata('pesan', 'Data berhasil dihapus.');
         return redirect()->to('/suratmasuk');
     }
+
+    // Riwayat Surat Masuk
+    public function riwayat($id)
+    {
+        $data = [
+            'title'       => 'Riwayat Surat Masuk',
+            'riwayat'     => $this->riwayatSuratMasukModel->getRiwayat($id),
+            'surat_id'    => $id
+        ];
+
+        return view('riwayat/riwayat_surat_masuk', $data);
+    }
 }
