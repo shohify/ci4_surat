@@ -5,17 +5,19 @@ namespace App\Controllers\Dirops;
 use App\Models\UserModel;
 use App\Models\SuratTugasModel;
 use App\Controllers\BaseController;
+use App\Models\RiwayatSuratTugasModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\DisposisiSuratTugasModel;
 
 class SuratTugas extends BaseController
 {
-    protected $suratTugasModel, $disposisiSuratTugasModel, $userModel;
+    protected $suratTugasModel, $disposisiSuratTugasModel, $userModel, $riwayatSuratTugasModel;
     public function __construct()
     {
         $this->suratTugasModel          = new SuratTugasModel();
         $this->disposisiSuratTugasModel = new DisposisiSuratTugasModel();
         $this->userModel                = new UserModel();
+        $this->riwayatSuratTugasModel   = new RiwayatSuratTugasModel();
     }
     public function index()
     {
@@ -67,7 +69,17 @@ class SuratTugas extends BaseController
 
         // // Update kolom catatan_kadiv di surat_masuk
         // $this->suratMasukModel->updateCatatanKadiv($id_surat, $catatan_kadiv);
-
+        // Riwayat Surat Masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $riwayat = [
+            'surat_tugas_id' => $id_surat,
+            'keterangan'     => 'Surat Tugas didisposisi oleh Dirops ke Dirut',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratTugasModel->insert($riwayat);
         // // Simpan riwayat
         // $this->riwayatSuratMasukModel->insert([
         //     'surat_masuk_id' => $id_surat,

@@ -8,7 +8,8 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 20px;
+            font-size: 9pt;
+            /* margin: 20px; */
         }
 
         .header {
@@ -189,7 +190,7 @@
                 <td>6. Keterangan</td>
             </tr>
         </table>
-        <p><?= $keterangan = nl2br($surattugas->keterangan) ?></p>
+        <p style="font-size: 9pt;"><?= $keterangan = nl2br($surattugas->keterangan) ?></p>
     </div>
     <!-- Tambahan tabel untuk yang diberi tugas -->
     <table border="1" style="width: 55%; border-collapse: collapse; margin-top: 20px;">

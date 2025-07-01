@@ -6,18 +6,20 @@ use App\Models\UserModel;
 use App\Models\KaryawanModel;
 use App\Models\SuratTugasModel;
 use App\Controllers\BaseController;
+use App\Models\RiwayatSuratTugasModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\DisposisiSuratTugasModel;
 
 class SuratTugas extends BaseController
 {
-    protected $suratTugasModel, $karyawanModel, $userModel, $disposisiSuratTugasModel;
+    protected $suratTugasModel, $karyawanModel, $userModel, $disposisiSuratTugasModel, $riwayatSuratTugasModel;
     public function __construct()
     {
         $this->suratTugasModel          = new SuratTugasModel();
         $this->karyawanModel            = new KaryawanModel();
         $this->userModel                = new UserModel();
         $this->disposisiSuratTugasModel = new DisposisiSuratTugasModel();
+        $this->riwayatSuratTugasModel   = new RiwayatSuratTugasModel();
     }
     public function index()
     {
@@ -89,6 +91,17 @@ class SuratTugas extends BaseController
 
         // Simpan ID draft di session agar bisa digunakan di tahap selanjutnya
         session()->set('draft_id', $draft_id);
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $divisi = session()->get('divisi');
+        $riwayat = [
+            'surat_tugas_id' => $draft_id,
+            'keterangan'     => 'Surat Tugas dibuat oleh Kadiv ' . $divisi  . '',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratTugasModel->insert($riwayat);
 
         return redirect()->to('kadiv/surat-tugas/pilih-template');
     }
@@ -140,7 +153,10 @@ class SuratTugas extends BaseController
         // Inisialisasi mPDF dengan pengaturan margin untuk header dan footer
         $mpdf = new \Mpdf\Mpdf([
             'format' => [210, 330], //format F4
-            'margin_top' => 35,    // Margin atas untuk memberi ruang pada header 
+            'margin_top' => 31,    // Margin atas untuk memberi ruang pada header 
+            'margin_bottom' => 15, // Margin bawah untuk footer
+            'margin-left' => 10,   // Margin kiri
+            'margin-right' => 10,  // Margin kanan
         ]);
 
         // Mengatur header
@@ -350,6 +366,19 @@ class SuratTugas extends BaseController
         // Update status surat masuk
         $this->suratTugasModel->disposisi($id_surat);
 
+        // Riwayat Surat Masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $divisi = session()->get('divisi');
+        $riwayat = [
+            'surat_tugas_id' => $id_surat,
+            'keterangan'     => 'Surat Tugas didisposisi oleh Kadiv ' . $divisi  . ' ke Dirops ',
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratTugasModel->insert($riwayat);
+
         // // Update kolom catatan_kadiv di surat_masuk
         // $this->suratMasukModel->updateCatatanKadiv($id_surat, $catatan_kadiv);
 
@@ -366,5 +395,18 @@ class SuratTugas extends BaseController
 
         session()->setFlashdata('pesan', $status === 'Updated' ? 'Disposisi berhasil diperbarui!' : 'Berhasil disposisi!');
         return redirect()->to(base_url('/kadiv/surat-tugas'));
+    }
+
+    public function riwayat($id)
+    {
+
+        $data = [
+            'title'   => 'Riwayat Surat Tugas',
+            'riwayat' => $this->riwayatSuratTugasModel->getData($id),
+            'surat_id' => $id
+
+        ];
+
+        return view('riwayat/riwayat_surat_tugas', $data);
     }
 }

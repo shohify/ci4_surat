@@ -341,6 +341,9 @@ class Export extends BaseController
             // 'format' => 'Legal',
             'format' => [210, 330], //format F4
             'margin_top' => 31,
+            'margin_bottom' => 15,
+            'margin-left' => 10,
+            'margin-right' => 10
         ]);
 
         // Mengatur header

@@ -8,7 +8,7 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            font-size: 10pt;
+            font-size: 9pt;
             /* margin: 20px; */
         }
 
@@ -201,7 +201,7 @@
                 <!-- <td>: <?= $keterangan ?></td> -->
             </tr>
         </table>
-        <p><?= $keterangan ?></p>
+        <p style="font-size: 9pt;"><?= $keterangan ?></p>
     </div>
     <!-- Tambahan tabel untuk yang diberi tugas -->
     <table border="1" style="width: 55%; border-collapse: collapse; margin-top: 20px;">

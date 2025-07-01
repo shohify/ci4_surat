@@ -165,11 +165,17 @@
                                                             </a>
                                                         </li>
                                                     <?php endif; ?>
-                                                    <li>
-                                                        <a class="dropdown-item" href="/riwayat/riwayat_surat_keluar/<?= $surattugas->id_surat_tugas; ?>">
-                                                            <i class="icon-arrow-circle-left"></i> Riwayat
-                                                        </a>
-                                                    </li>
+                                                    <?php
+                                                    $role = session()->get('role');
+                                                    $divisi = session()->get('divisi');
+                                                    if ($role === 'kadiv' && $divisi === 'umum'):
+                                                    ?>
+                                                        <li>
+                                                            <a class="dropdown-item" href="/riwayat/surat-tugas/<?= $surattugas->id_surat_tugas; ?>">
+                                                                <i class="icon-arrow-circle-left"></i> Riwayat
+                                                            </a>
+                                                        </li>
+                                                    <?php endif; ?>
                                                 </ul>
                                             </div>
                                         </td>
