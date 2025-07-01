@@ -96,21 +96,22 @@
         <p><?= $konten ?></p>
 
         <!-- Bagian "Hormat Kami" dan seterusnya di sebelah kanan -->
-        <div class="right-side">
-            <p>Hormat Kami,
-            <p>PT. MITRANET SOFTWARE ONLINE</p>
-            <p>Purwokerto</p>
+        <div class="right-side" style="margin-left: auto; width: 250px; text-align: right;">
+            <p style="text-align: center;">Hormat Kami,
+            <p style="text-align: center;">PT. MITRANET SOFTWARE ONLINE</p>
+            <p style="text-align: center;">Purwokerto</p>
 
             <?php if (!empty($qrcode)) : ?>
                 <!-- Tampilkan QR code jika dokumen sudah di-approve -->
-                <p><img src="<?= $qrcode ?>" style="height: 100px;" alt="QR Code" loading="lazy">
-                </p>
+                <div style="text-align: center;">
+                    <img src="<?= $qrcode ?>" style="height: 100px;" alt="QR Code" loading="lazy">
+                </div>
             <?php else : ?>
                 <!-- Tampilkan tanda tangan gambar jika belum di-approve -->
             <?php endif; ?>
 
-            <p><?= $penerbit_nama ?></p>
-            <p><?= $penerbit_jabatan ?></p>
+            <p style="text-align: center;"><?= $penerbit_nama ?></p>
+            <p style="text-align: center;"><?= $penerbit_jabatan ?></p>
         </div>
 
     </div>
