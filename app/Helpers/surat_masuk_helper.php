@@ -174,8 +174,8 @@ if (!function_exists('formatAksiSuratKeluar')) {
         // Riwayat
         $dropdown .= '
             <li>
-                <a class="dropdown-item" href="/riwayat/riwayat_surat_keluar/' . $row->id_surat_keluar . '">
-                    <i class="icon-clock"></i> Riwayat
+                <a class="dropdown-item" href="/riwayat/surat-keluar/' . $row->id_surat_keluar . '">
+                    <i class="icon-eye"></i> Riwayat
                 </a>
             </li>';
 

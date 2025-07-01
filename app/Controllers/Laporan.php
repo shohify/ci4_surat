@@ -66,7 +66,7 @@ class Laporan extends BaseController
         foreach ($data as $row) {
             $aksi = '<ul class="action">
                         <li class="history">
-                            <a href="' . site_url('/riwayat/riwayat_surat_masuk/' . $row->id_surat_masuk) . '">
+                            <a href="' . site_url('/riwayat/surat-masuk/' . $row->id_surat_masuk) . '">
                                 <i class="icon-arrow-circle-left"></i>
                             </a>
                         </li>
