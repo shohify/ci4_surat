@@ -8,7 +8,8 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 20px;
+            font-size: 10pt;
+            /* margin: 20px; */
         }
 
         .header {
@@ -66,6 +67,7 @@
             /* Jarak dari konten sebelumnya */
             page-break-inside: avoid;
             /* Mencegah footer pecah ke halaman berikutnya */
+            overflow: hidden;
         }
 
         .footer .left-signature {

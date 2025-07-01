@@ -81,7 +81,10 @@ class Export extends BaseController
         // Inisialisasi mPDF
         $mpdf = new \Mpdf\Mpdf([
             'format' => [210, 330], // format F4
-            'margin_top' => 35,
+            'margin_top' => 31,
+            'margin_bottom' => 15,
+            'margin_left' => 10,
+            'margin_right' => 10,
         ]);
 
         // Header
