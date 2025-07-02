@@ -198,3 +198,37 @@ if (!function_exists('formatAksiSuratKeluar')) {
         return $dropdown;
     }
 }
+
+// Button Aksi Surat Keluar
+if (!function_exists('formatAksiSuratTugas')) {
+    function formatAksiSuratTugas($row)
+    {
+        $dropdown = '<div class="btn-group">';
+        $dropdown .= '<button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="icon-settings"></i> Aksi
+                    </button>';
+        $dropdown .= '<ul class="dropdown-menu">';
+
+        // Riwayat
+        $dropdown .= '
+            <li>
+                <a class="dropdown-item" href="/riwayat/surat-tugas/' . $row->id_surat_tugas . '">
+                    <i class="icon-eye"></i> Riwayat
+                </a>
+            </li>';
+
+        // Preview
+
+        $dropdown .= '
+                <li>
+                    <a class="dropdown-item preview"
+                        data-id_surat_tugas="' . $row->id_surat_tugas . '"
+                        data-tipe="surattugas">
+                        <i class="icon-eye"></i> Preview
+                    </a>
+                </li>';
+
+        $dropdown .= '</ul></div>';
+        return $dropdown;
+    }
+}

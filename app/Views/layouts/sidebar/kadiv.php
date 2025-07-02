@@ -72,6 +72,9 @@
             <ul class="sidebar-submenu">
               <li><a href="<?= base_url("laporan/surat-masuk") ?>">Surat Masuk</a></li>
               <li><a href="<?= base_url("laporan/surat-keluar") ?>">Surat Keluar</a></li>
+              <?php if (session()->get('role') == 'kadiv' && session()->get('divisi') == 'umum') : ?>
+                <li><a href="<?= base_url("laporan/surat-tugas") ?>">Surat Tugas</a></li>
+              <?php endif; ?>
             </ul>
           </li>
         </ul>

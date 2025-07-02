@@ -266,6 +266,10 @@ $routes->group('laporan', function ($routes) {
     // Surat Keluar
     $routes->get('surat-keluar', 'Laporan::surat_keluar');
     $routes->post('ajax-surat-keluar', 'Laporan::ajax_surat_keluar');
+
+    // Surat Tugas
+    $routes->get('surat-tugas', 'Laporan::surat_tugas');
+    $routes->post('ajax-surat-tugas', 'Laporan::ajax_surat_tugas');
 });
 
 // Export
@@ -277,6 +281,10 @@ $routes->group('export', function ($routes) {
     // Surat Keluar
     $routes->post('surat-keluar-pdf', 'Export::export_surat_keluar_pdf');
     $routes->post('surat-keluar-excel', 'Export::export_surat_keluar_excel');
+
+    // Surat Tugas
+    $routes->post('surat-tugas-pdf', 'Export::export_surat_tugas_pdf');
+    $routes->post('surat-tugas-excel', 'Export::export_surat_tugas_excel');
 });
 
 // Riwayat surat

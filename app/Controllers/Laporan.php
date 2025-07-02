@@ -7,14 +7,16 @@ use App\Models\SuratMasukModel;
 use App\Models\SuratKeluarModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
+use App\Models\SuratTugasModel;
 
 class Laporan extends BaseController
 {
-    protected $suratMasukModel, $suratKeluarModel, $klienModel;
+    protected $suratMasukModel, $suratKeluarModel, $suratTugasModel, $klienModel;
     public function __construct()
     {
         $this->suratMasukModel  = new SuratMasukModel();
         $this->suratKeluarModel = new SuratKeluarModel();
+        $this->suratTugasModel  = new SuratTugasModel();
         $this->klienModel       = new KlienModel();
     }
     public function surat_masuk()
@@ -93,6 +95,7 @@ class Laporan extends BaseController
         ]);
     }
 
+    // Surat Keluar
     public function surat_keluar()
     {
         $data = [
@@ -148,6 +151,68 @@ class Laporan extends BaseController
                 // 'nama_klien'    => esc($row->nama_klien),
                 'progres'       => formatProgresSuratKeluar($row->progres),
                 'aksi'          => formatAksiSuratKeluar($row),
+            ];
+        }
+
+        return $this->response->setJSON([
+            'draw' => intval($request->getPost('draw')),
+            'recordsTotal' => $recordsTotal,
+            'recordsFiltered' => $recordsFiltered,
+            'data' => $results,
+        ]);
+    }
+
+    // Surat Tugas
+    public function surat_tugas()
+    {
+        $data = [
+            'title'  => 'Laporan Surat Tugas',
+        ];
+        return view('laporan/surat_tugas', $data);
+    }
+
+    public function ajax_surat_tugas()
+    {
+        $request = service('request');
+
+        $start = $request->getPost('start');
+        $length = $request->getPost('length');
+        $search = $request->getPost('search')['value'] ?? '';
+
+        // Ambil filter tambahan dari form (pastikan name filter di form sesuai)
+        $tgl_awal   = $request->getPost('tanggal_awal');       // sama dengan di view
+        $tgl_akhir  = $request->getPost('tanggal_akhir');
+        $progres    = $request->getPost('progres');
+
+        // Panggil method model yang sudah kamu buat dengan parameter filter
+        $data = $this->suratTugasModel->getDatatablesFiltered(
+            $start,
+            $length,
+            $search,
+            $tgl_awal,
+            $tgl_akhir,
+            $progres,
+        );
+
+        $recordsTotal    = $this->suratTugasModel->countAll();
+        $recordsFiltered = $this->suratTugasModel->countFilteredFiltered(
+            $search,
+            $tgl_awal,
+            $tgl_akhir,
+            $progres,
+        );
+
+        $results = [];
+        $no = $start + 1;
+
+        foreach ($data as $row) {
+            $results[] = [
+                'no'            => $no++,
+                'created_at'    => tanggal_indo($row->created_at),
+                'no_surat'      => esc($row->no_surat),
+                'tugas'         => esc($row->tugas),
+                'progres'       => formatProgresSuratKeluar($row->progres),
+                'aksi'          => formatAksiSuratTugas($row),
             ];
         }
 

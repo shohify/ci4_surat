@@ -121,4 +121,107 @@ class SuratTugasModel extends Model
         $query = "UPDATE surat_tugas SET progres='Proses Approve'   where id_surat_tugas=$id_surat";
         return $this->db->query($query);
     }
+
+    // Loporan serverside 
+    // Method ambil data dengan filter dan paginasi (server-side DataTables)
+    public function getDatatablesFiltered($start, $length, $search, $tgl_awal, $tgl_akhir, $progres)
+    {
+        $builder = $this->db->table($this->table);
+        $builder->select('surat_tugas.*');
+        // Filter pencarian global
+        if (!empty($search)) {
+            $builder->groupStart();
+            $builder->like('no_surat', $search);
+            $builder->orLike('tugas', $search);
+            $builder->groupEnd();
+        }
+
+        // Filter tanggal terima
+        if (!empty($tgl_awal)) {
+            $builder->where('created_at >=', $tgl_awal);
+        }
+        if (!empty($tgl_akhir)) {
+            $builder->where('created_at <=', $tgl_akhir);
+        }
+
+        // Filter produk
+        if (!empty($progres)) {
+            $builder->where('progres', $progres);
+        }
+
+        // Pagination
+        $builder->limit($length, $start);
+
+        // Urut berdasarkan tanggal terima terbaru
+        $builder->orderBy('created_at', 'DESC');
+
+        return $builder->get()->getResult();
+    }
+
+    // Hitung total data tanpa filter (untuk DataTables)
+    public function countAll()
+    {
+        return $this->countAllResults(false);
+    }
+
+    // Hitung total data dengan filter (untuk DataTables)
+    public function countFilteredFiltered($search, $tgl_awal, $tgl_akhir, $progres)
+    {
+        $builder = $this->db->table($this->table);
+
+        if (!empty($search)) {
+            $builder->groupStart();
+            $builder->like('no_surat', $search);
+            $builder->orLike('tugas', $search);
+            $builder->groupEnd();
+        }
+
+        if (!empty($tgl_awal)) {
+            $builder->where('created_at >=', $tgl_awal);
+        }
+        if (!empty($tgl_akhir)) {
+            $builder->where('created_at <=', $tgl_akhir);
+        }
+
+        if (!empty($progres)) {
+            $builder->where('progres', $progres);
+        }
+
+
+        return $builder->countAllResults();
+    }
+
+    // Export data
+    public function getFiltered($tanggal_awal = null, $tanggal_akhir = null,  $progres = null)
+    {
+        // Memulai query builder
+        $builder = $this->db->table('surat_tugas');
+        $builder->select('surat_tugas.*');
+
+        // Filter berdasarkan rentang tanggal
+        if (!empty($tanggal_awal) && !empty($tanggal_akhir)) {
+            $builder->where('created_at >=', $tanggal_awal);
+            $builder->where('created_at <=', $tanggal_akhir);
+        }
+
+        if ($progres) {
+            $builder->where('progres', $progres);
+        }
+
+        // Mengambil data
+        $query = $builder->get();
+        return $query->getResult(); // <--- pastikan getResult() digunakan
+    }
+
+    public function getAll($progres = null)
+    {
+        $builder = $this->db->table('surat_tugas');
+        $builder->select('surat_tugas.*');
+
+        if (!empty($progres)) {
+            $builder->where('progres', $progres);
+        }
+
+        return $builder->get()->getResult();
+    }
 }
