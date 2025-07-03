@@ -101,10 +101,10 @@
                                             <?php elseif ($suratkeluar->progres == 'draft') : ?>
                                                 <span class="badge rounded-pill badge-primary">Draft</span>
 
-                                            <?php elseif ($suratkeluar->progres == 'Proses Disposisi') : ?>
-                                                <span class="badge rounded-pill badge-info">Proses Disposisi</span>
+                                            <?php elseif ($suratkeluar->progres == 'proses approve') : ?>
+                                                <span class="badge rounded-pill badge-info">Proses Approve</span>
 
-                                            <?php elseif ($suratkeluar->progres == 'Approve') : ?>
+                                            <?php elseif ($suratkeluar->progres == 'approve') : ?>
                                                 <span class="badge rounded-pill badge-success">Approve</span>
 
                                             <?php else : ?>

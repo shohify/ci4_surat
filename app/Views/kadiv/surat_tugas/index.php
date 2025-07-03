@@ -103,10 +103,10 @@
                                             <?php elseif ($surattugas->progres == 'draft') : ?>
                                                 <span class="badge rounded-pill badge-primary">Draft</span>
 
-                                            <?php elseif ($surattugas->progres == 'Proses Approve') : ?>
+                                            <?php elseif ($surattugas->progres == 'proses approve') : ?>
                                                 <span class="badge rounded-pill badge-info">Proses Approve</span>
 
-                                            <?php elseif ($surattugas->progres == 'Approve') : ?>
+                                            <?php elseif ($surattugas->progres == 'approve') : ?>
                                                 <span class="badge rounded-pill badge-success">Approve</span>
 
                                             <?php else : ?>
