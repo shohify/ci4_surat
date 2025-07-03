@@ -120,6 +120,9 @@ $routes->group('surat-masuk', ['filter' => 'role:sekretaris'], function ($routes
     $routes->post('balas-surat', 'Sekretaris\SuratMasuk::simpan_balasan');
     $routes->get('pilih-template', 'Sekretaris\SuratMasuk::pilih_template');
     $routes->post('simpan-balasan-final', 'Sekretaris\SuratMasuk::simpan_balasan_final');
+
+    // Surat Masuk Manual
+    $routes->post('simpan-manual', 'Sekretaris\SuratMasuk::simpan_manual');
 });
 
 // Routes Kadiv

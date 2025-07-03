@@ -40,8 +40,33 @@
             <?php if (session()->getFlashdata('alert')): ?>
                 <div class="error" data-error="<?= session()->getFlashdata('alert') ?>"></div>
             <?php endif; ?>
-
             <div class="card">
+                <div class="card-header">
+                    <h5>Balas Surat</h5>
+                </div>
+                <form class="form theme-form" action="" method="post" enctype="multipart/form-data">
+                    <?= csrf_field(); ?>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Pilih Jenis Balas</label>
+                                    <div class="col-sm-9">
+                                        <select name="jenis_balas" id="jenis_balas" class="form-control">
+                                            <option value="">-- Pilih Surat --</option>
+                                            <option value="template">Template</option>
+                                            <option value="manual">Manual</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Untuk template -->
+            <div class="card" id="form_template" style="display: none;">
                 <div class="card-header">
                     <h5>Balas Surat</h5>
                 </div>
@@ -130,6 +155,88 @@
                     </div>
                 </form>
             </div>
+            <!-- Untuk manual -->
+            <div class="card" id="form_manual" style="display: none;">
+                <div class="card-header">
+                    <h5>Balas Surat Manual</h5>
+                </div>
+                <form class="form theme-form" action="<?= base_url('surat-masuk/simpan-manual') ?>" method="post" enctype="multipart/form-data">
+                    <?= csrf_field(); ?>
+                    <input type="hidden" name="surat_masuk_id" value="<?= $suratmasuk->id_surat_masuk; ?>">
+                    <input type="hidden" name="klien_id" id="klien_id" value="<?= $suratmasuk->klien_id; ?>">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Balasan dari</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="no_surat_masuk" name="no_surat_masuk" placeholder="Nomor Surat" value="<?= $suratmasuk->no_surat; ?>" readonly>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Klien</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="nama_klien" name="nama_klien" placeholder="Nomor Surat" value="<?= $suratmasuk->nama_klien; ?>" readonly>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Nomor Surat</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Tanggal Surat</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control digits" type="date" id="tgl_surat" name="tgl_surat" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Perihal</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="perihal" name="perihal" placeholder="Perihal" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Tanggal Kirim</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control digits" type="date" id="tgl_kirim" name="tgl_kirim" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Metode Kirim</label>
+                                    <div class="col-sm-9">
+                                        <select name="metode_kirim" id="metode_kirim" class="form-control">
+                                            <option value="">Pilih</option>
+                                            <option value="Kurir">Kurir</option>
+                                            <option value="Email">Email</option>
+                                            <option value="Ekspedisi & Email">Ekspedisi & Email</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">File Surat (Scan)</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="file" id="file_scan" name="file_scan">
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Prioritas</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="prioritas" name="prioritas" placeholder="Prioritas" value="<?= $suratmasuk->prioritas_surat; ?>" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer text-end">
+                        <div class="col-sm-9 offset-sm-3">
+                            <button class="btn btn-primary" type="submit">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- Untuk manual ends -->
         </div>
     </div>
 </div>
@@ -138,6 +245,26 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('script') ?>
+<script>
+    document.getElementById('jenis_balas').addEventListener('change', function() {
+        var selectedValue = this.value;
+        var formTemplate = document.getElementById('form_template');
+        var formManual = document.getElementById('form_manual');
+
+        // Tampilkan form sesuai pilihan
+        if (selectedValue === 'template') {
+            formTemplate.style.display = 'block';
+            formManual.style.display = 'none';
+        } else if (selectedValue === 'manual') {
+            formTemplate.style.display = 'none';
+            formManual.style.display = 'block';
+        } else {
+            // Sembunyikan semua form jika tidak ada yang dipilih
+            formTemplate.style.display = 'none';
+            formManual.style.display = 'none';
+        }
+    });
+</script>
 <script>
     // get nama klien
     $('#klien_id').on('change', function() {
