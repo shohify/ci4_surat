@@ -123,7 +123,7 @@ class SuratKeluarModel extends Model
 
     public function disposisi($id_surat)
     {
-        $query = "UPDATE surat_keluar SET progres='Proses Approve'   where id_surat_keluar=$id_surat";
+        $query = "UPDATE surat_keluar SET progres='proses approve'   where id_surat_keluar=$id_surat";
         return $this->db->query($query);
     }
 

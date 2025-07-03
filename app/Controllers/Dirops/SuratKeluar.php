@@ -122,7 +122,7 @@ class SuratKeluar extends BaseController
             $kodeVerifikasi = bin2hex(random_bytes(16)); // 32 char
             $this->suratKeluarModel->update($id_surat, [
                 'qrcode' => $kodeVerifikasi,
-                'progres' => 'Approve'
+                'progres' => 'approve'
             ]);
         } else {
             $kodeVerifikasi = $surat->qrcode;
