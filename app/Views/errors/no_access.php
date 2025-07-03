@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 - Halaman Tidak Ditemukan</title>
+    <title>Akses ditolak</title>
     <link rel="icon" href="assets/images/mso.png" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
@@ -99,7 +99,7 @@
 
     <div class="container">
         <div class="icon"><img class="img-100" src="<?= base_url() ?>/assets/images/other-images/sad.png" alt=""></div>
-        <h1>403 - Akses ditolak</h1>
+        <h1>Akses ditolak</h1>
         <p>Oops! Anda tidak memiliki izin untuk mengakses halaman ini.<br>Silakan kembali ke halaman utama.</p>
         <div><a class="btn btn-danger-gradien btn-lg" href="<?= base_url("/") ?>">BACK TO HOME PAGE</a></div>
     </div>
