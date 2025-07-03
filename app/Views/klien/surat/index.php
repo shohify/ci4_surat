@@ -146,8 +146,10 @@
                                         <td><?= $suratmasuk->handler_surat; ?></td>
                                         <td>
                                             <ul class="action">
-                                                <li class="edit"> <a href="surat/edit/<?= $suratmasuk->id_surat_masuk ?>"><i class="icon-pencil-alt"></i></a></li>
-                                                <li class="delete"><a href="surat/hapus/<?= $suratmasuk->id_surat_masuk ?>" class="tombol-hapus"><i class="icon-trash"></i></a></li>
+                                                <?php if ($suratmasuk->progres_surat == 'Proses') : ?>
+                                                    <li class="edit"><a href="surat/edit/<?= $suratmasuk->id_surat_masuk ?>"><i class="icon-pencil-alt"></i></a></li>
+                                                    <li class="delete"><a href="surat/hapus/<?= $suratmasuk->id_surat_masuk ?>" class="tombol-hapus"><i class="icon-trash"></i></a></li>
+                                                <?php endif; ?>
                                                 <li class="history">
                                                     <a href="/riwayat/surat-masuk/<?= $suratmasuk->id_surat_masuk; ?>">
                                                         <i class="icon-arrow-circle-left"></i>
