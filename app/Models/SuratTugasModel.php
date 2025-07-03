@@ -118,7 +118,7 @@ class SuratTugasModel extends Model
     // Disposisi
     public function disposisi($id_surat)
     {
-        $query = "UPDATE surat_tugas SET progres='Proses Approve'   where id_surat_tugas=$id_surat";
+        $query = "UPDATE surat_tugas SET progres='proses approve'   where id_surat_tugas=$id_surat";
         return $this->db->query($query);
     }
 

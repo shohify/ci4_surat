@@ -52,7 +52,7 @@ class SuratTugas extends BaseController
             $kode_verifikasi = bin2hex(random_bytes(16)); // 32 char
             $this->suratTugasModel->update($id_surat, [
                 'qrcode' => $kode_verifikasi,
-                'progres' => 'Approve'
+                'progres' => 'approve'
             ]);
         } else {
             $kode_verifikasi = $surat->qrcode;

@@ -60,7 +60,7 @@ if (!function_exists('formatProgresSuratKeluar')) {
             'proses draft' => '<span class="badge badge-primary">Proses Draft</span>',
             'draft' => '<span class="badge badge-info">Draft</span>',
             'proses approve' => '<span class="badge badge-info">proses pprove</span>',
-            'Approve' => '<span class="badge badge-success">Approve</span>',
+            'approve' => '<span class="badge badge-success">Approve</span>',
             default => '<span class="badge badge-danger">-</span>',
         };
     }
