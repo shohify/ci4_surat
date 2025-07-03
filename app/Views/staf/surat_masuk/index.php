@@ -147,7 +147,7 @@
                                                         </a>
                                                     </li>
                                                     <li>
-                                                        <a class="dropdown-item" href="/riwayat/riwayat_surat_masuk/<?= $suratmasuk->id_surat_masuk; ?>">
+                                                        <a class="dropdown-item" href="/riwayat/surat-masuk/<?= $suratmasuk->id_surat_masuk; ?>">
                                                             <i class="icon-arrow-circle-left"></i> Riwayat
                                                         </a>
                                                     </li>
