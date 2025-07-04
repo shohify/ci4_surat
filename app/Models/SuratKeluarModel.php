@@ -40,7 +40,7 @@ class SuratKeluarModel extends Model
         'catatan_dirut',
         'tgl_kirim',
         'waktu_kirim',
-        'metod_kirim',
+        'metode_kirim',
         'tgl_approve_kadiv',
         'tgl_approve_dirops',
         'tgl_approve_dirut',
@@ -119,6 +119,18 @@ class SuratKeluarModel extends Model
             ->join('jabatan', 'jabatan.id_jabatan = karyawan.jabatan_id', 'left')
             ->where('surat_keluar.qrcode', $kodeVerifikasi)
             ->first();
+    }
+
+    //Detail Manual
+    public function getManual($id)
+    {
+        $manual = $this->db->table('surat_keluar');
+        $manual->select('surat_keluar.*');
+        $manual->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $manual->where('surat_keluar.id_surat_keluar', $id);
+        $query = $manual->get();
+
+        return $query->getResult();
     }
 
     public function disposisi($id_surat)

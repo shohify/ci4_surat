@@ -379,4 +379,14 @@ class SuratKeluar extends BaseController
         ];
         return view('riwayat/riwayat_surat_keluar', $data);
     }
+
+    // Detail Balasan Manual
+    public function detail_manual($id)
+    {
+        $data = [
+            'title' => 'Detail Surat',
+            'suratkeluars' => $this->suratKeluarModel->getManual($id)
+        ];
+        return view('sekretaris/surat_keluar/detail_manual', $data);
+    }
 }

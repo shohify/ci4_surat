@@ -238,7 +238,10 @@ $routes->group('surat-keluar', ['filter' => 'role:sekretaris'], function ($route
     $routes->post('simpan', 'Sekretaris\SuratKeluar::simpan');
     $routes->get('edit/(:segment)', 'Sekretaris\SuratKeluar::edit/$1');
     $routes->post('update/(:num)', 'Sekretaris\SuratKeluar::update/$1');
+    // detail manual
+    $routes->get('detail-surat/(:segment)', 'SuratKeluar::detail_manual/$1');
 });
+
 
 // Routes untuk preview template
 // $routes->get('pilih-template', 'Sekretaris\SuratKeluar::pilih_template');

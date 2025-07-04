@@ -91,7 +91,13 @@
                                     <tr>
                                         <td><?= $no++; ?></td>
                                         <td><?= $suratkeluar->tgl_surat; ?></td>
-                                        <td><?= $suratkeluar->no_surat; ?></td>
+                                        <td>
+                                            <?php if ($suratkeluar->jenis_surat == 'manual'): ?>
+                                                <a href="surat-keluar/detail-surat/<?= $suratkeluar->id_surat_keluar ?>"><?= $suratkeluar->no_surat; ?></a>
+                                            <?php else: ?>
+                                                <?= $suratkeluar->no_surat; ?>
+                                            <?php endif; ?>
+                                        </td>
                                         <td><?= $suratkeluar->nama_klien; ?></td>
                                         <td><?= $suratkeluar->perihal; ?></td>
                                         <td>
