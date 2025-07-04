@@ -9,19 +9,21 @@ use App\Models\SuratKeluarModel;
 use App\Controllers\BaseController;
 use App\Models\DisposisiKadivModel;
 use App\Models\RiwayatSuratMasukModel;
+use App\Models\RiwayatSuratKeluarModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratMasuk extends BaseController
 {
-    protected $suratMasukModel, $suratKeluarModel, $karyawanModel, $userModel, $disposisiModel, $riwayatSuratMasukModel;
+    protected $suratMasukModel, $suratKeluarModel, $karyawanModel, $userModel, $disposisiModel, $riwayatSuratMasukModel, $riwayatSuratKeluarModel;
     public function __construct()
     {
-        $this->suratMasukModel        = new SuratMasukModel();
-        $this->suratKeluarModel       = new SuratKeluarModel();
-        $this->karyawanModel          = new KaryawanModel();
-        $this->userModel              = new UserModel();
-        $this->disposisiModel         = new DisposisiKadivModel();
-        $this->riwayatSuratMasukModel = new RiwayatSuratMasukModel();
+        $this->suratMasukModel         = new SuratMasukModel();
+        $this->suratKeluarModel        = new SuratKeluarModel();
+        $this->karyawanModel           = new KaryawanModel();
+        $this->userModel               = new UserModel();
+        $this->disposisiModel          = new DisposisiKadivModel();
+        $this->riwayatSuratMasukModel  = new RiwayatSuratMasukModel();
+        $this->riwayatSuratKeluarModel = new RiwayatSuratKeluarModel();
     }
     public function index()
     {
@@ -203,6 +205,18 @@ class SuratMasuk extends BaseController
             $this->suratMasukModel->update($id_surat_masuk, ['status_balas' => 'sudah dibalas']);
         }
         session()->set('draft_id', $draft_id);
+
+        // Riwayat surat masuk
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+        $id_user = session()->get('id_user');
+        $riwayat = [
+            'surat_keluar_id' => $draft_id,
+            'keterangan' => 'Surat Masuk telah dibalas oleh Sekretaris dengan nomor: ' . $this->request->getPost('no_surat_masuk'),
+            'user_id'        => $id_user,
+            'created_at'     => $now
+        ];
+        $this->riwayatSuratKeluarModel->save($riwayat);
 
         return redirect()->to('surat-masuk/pilih-template');
     }
