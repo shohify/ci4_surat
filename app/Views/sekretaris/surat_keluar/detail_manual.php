@@ -35,7 +35,11 @@
                                 <table class="table table-bordered table-striped table hover">
                                     <tr>
                                         <td><strong>Balasan Dari</strong></td>
-                                        <td> <?= $suratkeluars->nomor_surat_masuk; ?></td>
+                                        <td>
+                                            <?php if ($suratkeluars->nomor_surat_masuk == null) : ?>
+                                                Surat Baru
+                                            <?php else : ?> <?= $suratkeluars->nomor_surat_masuk; ?>
+                                            <?php endif; ?> </td>
                                     </tr>
                                     <tr>
                                         <td><strong>No Surat</strong></td>

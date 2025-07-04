@@ -238,6 +238,8 @@ $routes->group('surat-keluar', ['filter' => 'role:sekretaris'], function ($route
     $routes->post('simpan', 'Sekretaris\SuratKeluar::simpan');
     $routes->get('edit/(:segment)', 'Sekretaris\SuratKeluar::edit/$1');
     $routes->post('update/(:num)', 'Sekretaris\SuratKeluar::update/$1');
+    // Simpan manual
+    $routes->post('simpan-manual', 'Sekretaris\SuratKeluar::simpan_manual');
     // detail manual
     $routes->get('detail-surat/(:segment)', 'SuratKeluar::detail_manual/$1');
 });

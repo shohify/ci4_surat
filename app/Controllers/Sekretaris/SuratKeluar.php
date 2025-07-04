@@ -427,4 +427,74 @@ class SuratKeluar extends BaseController
 
         return redirect()->to('/surat-keluar');
     }
+
+    // Simpan surat manual
+    public function simpan_manual()
+    {
+        $user_id_input = session()->get('id_user');
+        // Validasi hanya untuk username (wajib & unik)
+        $validationRules = [
+            'file_scan' => [
+                'label' => 'file',
+                'rules' => 'uploaded[file_scan]|max_size[file_scan,25600]|mime_in[file_scan,application/pdf]',
+                'errors' => [
+                    'uploaded' => '{field} harus diunggah.',
+                    'max_size' => '{field} maksimal 25MB.',
+                    'mime_in' => '{field} harus berupa  pdf.'
+                ]
+            ]
+        ];
+
+        if (!$this->validate($validationRules)) {
+            // Ambil semua error dan kirim ke flashdata
+            $validation = \Config\Services::validation();
+            $errors = $validation->getErrors();
+            session()->setFlashdata('validation_errors', $errors);
+            session()->setFlashdata('swal_error', 'Data gagal ditambahkan!');
+
+            return redirect()->back()->withInput();
+        }
+
+        //Upload file
+        $file = $this->request->getFile('file_scan');
+        $nama_file = null;
+
+        if ($file && $file->isValid() && !$file->hasMoved()) {
+            $nama_file = $file->getRandomName();
+            $file->move('file/surat_keluar/manual', $nama_file);
+        }
+
+        $surat_masuk_id = $this->request->getPost('surat_masuk_id');
+
+        date_default_timezone_set('Asia/Jakarta');
+        $created_at = date('Y-m-d H:i:s');
+        $data = [
+            'surat_masuk_id'    => $surat_masuk_id,
+            'klien_id'          => $this->request->getPost('klien_id_manual'),
+            'nama_klien'        => $this->request->getPost('nama_klien_manual'),
+            'no_surat'          => $this->request->getPost('no_surat'),
+            'tgl_surat'         => $this->request->getPost('tgl_surat'),
+            'perihal'           => $this->request->getPost('perihal'),
+            'tgl_kirim'         => $this->request->getPost('tgl_kirim'),
+            'metode_kirim'      => $this->request->getPost('metode_kirim'),
+            'user_id_input'     => $user_id_input,
+            'file_scan'         => $nama_file,
+            'created_at'        => $created_at,
+            'jenis_surat'       => 'manual',
+            'progres'           => 'approve',
+        ];
+        // dd($data);
+
+        // Cek jika nomor surat sudah ada
+        if ($this->suratKeluarModel->where('no_surat', $data['no_surat'])->first()) {
+            session()->setFlashdata('alert', 'Nomor surat sudah ada!');
+            return redirect()->back()->withInput();
+        }
+
+        // Simpan ke database
+        $this->suratKeluarModel->insert($data);
+
+
+        return redirect()->to('surat-keluar')->with('pesan', 'Berhasil tambah data!');
+    }
 }

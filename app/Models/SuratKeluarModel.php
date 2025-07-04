@@ -57,6 +57,7 @@ class SuratKeluarModel extends Model
         $data = $this->db->table('surat_keluar');
         $data->select('surat_keluar.*');
         $data->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $data->orderBy('created_at', 'desc');
         $query = $data->get();
 
         return $query->getResult();
