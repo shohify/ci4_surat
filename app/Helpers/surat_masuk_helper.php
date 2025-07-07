@@ -59,7 +59,7 @@ if (!function_exists('formatProgresSuratKeluar')) {
         return match ($progres) {
             'proses draft' => '<span class="badge badge-primary">Proses Draft</span>',
             'draft' => '<span class="badge badge-info">Draft</span>',
-            'proses approve' => '<span class="badge badge-info">proses pprove</span>',
+            'proses approve' => '<span class="badge badge-info">Proses Approve</span>',
             'approve' => '<span class="badge badge-success">Approve</span>',
             default => '<span class="badge badge-danger">-</span>',
         };
