@@ -340,7 +340,7 @@ class Export extends BaseController
         $mpdf = new \Mpdf\Mpdf([
             // 'format' => 'Legal',
             'format' => [210, 330], //format F4
-            'margin_top' => 31,
+            'margin_top' => 35,
             'margin_bottom' => 15,
             'margin-left' => 10,
             'margin-right' => 10
@@ -351,10 +351,10 @@ class Export extends BaseController
         <table width='100%' style='font-family: Arial, sans-serif;'>
             <tr>
                 <th rowspan='3'>
-                    <img src='assets/images/mso.png' style='height: 60px;' alt='Logo Perusahaan' />
+                    <img src='assets/images/mso.png' style='height: 80px;' alt='Logo Perusahaan' />
                 </th>
                 <td>
-                    <h2>PT. Mitranet Software Online</h2>
+                    <h1>PT. Mitranet Software Online</h1>
                     <p>IT Consultant & Software Development</p>
                 </td>
             </tr>

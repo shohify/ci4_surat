@@ -196,12 +196,17 @@
                 <td>: <?= $lpj ?></td>
             </tr>
             <tr>
-                <td>6. Keterangan</td>
-                <!-- <td>: </td> -->
-                <!-- <td>: <?= $keterangan ?></td> -->
+                <td colspan="2">6. Keterangan</td>
+            </tr>
+            <tr>
+                <td colspan="2" style="font-size: 9pt; padding-left: 15px;">
+                    <?= $keterangan ?>
+                </td>
             </tr>
         </table>
-        <p style="font-size: 9pt;"><?= $keterangan ?></p>
+        <!-- <p style="font-size: 9pt; margin: 0 0 0; margin-left: 15px;"><?= $keterangan ?></p> -->
+
+        <!-- <p style="font-size: 9pt;"><?= $keterangan ?></p> -->
     </div>
     <!-- Tambahan tabel untuk yang diberi tugas -->
     <table border="1" style="width: 55%; border-collapse: collapse; margin-top: 20px;">
