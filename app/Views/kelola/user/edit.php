@@ -107,6 +107,16 @@
                                             </select>
                                         </div>
                                     </div>
+                                    <div class="mb-3 row" id="jabatan_klien" style="display: none;">
+                                        <label class="col-sm-3 col-form-label">Jabatan</label>
+                                        <div class="col-sm-9">
+                                            <select class="js-example-basic-single col-sm-12" id="jabatan" name="jabatan">
+                                                <option value="">-- Pilih Jabatan --</option>
+                                                <option value="dirut" <?= ($user->jabatan == 'dirut') ? 'selected' : '' ?>>Dirut</option>
+                                                <option value="pic" <?= ($user->jabatan == 'pic') ? 'selected' : '' ?>>PIC</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                     <div class="mb-3 row">
                                         <label class="col-sm-3 col-form-label">Divisi</label>
                                         <div class="col-sm-9">
@@ -177,9 +187,14 @@
         function toggleKlienField() {
             if ($('#role').val().toLowerCase() === 'klien') {
                 $('#klien').show();
+                $('#jabatan_klien').show();
+
             } else {
                 $('#klien').hide();
                 $('#klien_id').val('');
+
+                $('#jabatan_klien').hide();
+                $('#jabatan').val('');
             }
         }
 

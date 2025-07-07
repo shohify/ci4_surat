@@ -18,6 +18,7 @@ class UserModel extends Model
         'password',
         'role',
         'divisi',
+        'jabatan',
         'nama_user',
         'email',
         'no_hp',

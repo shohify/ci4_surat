@@ -42,6 +42,11 @@ class User extends Migration
                 'constraint'     => '50',
                 'null'           => true,
             ],
+            'jabatan'            => [
+                'type'           => 'VARCHAR',
+                'constraint'     => '50',
+                'null'           => true,
+            ],
             'nama_user'          => [
                 'type'           => 'VARCHAR',
                 'constraint'     => '100',

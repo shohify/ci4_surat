@@ -115,7 +115,8 @@ class User extends BaseController
                 'status_user'  => 'Aktif',
                 'role'         => $this->request->getPost('role'),
                 'klien_id'     => $this->request->getPost('klien_id'),
-                'divisi'       => $this->request->getPost('divisi')
+                'divisi'       => $this->request->getPost('divisi'),
+                'jabatan'      => $this->request->getPost('jabatan'),
             ]);
 
             session()->setFlashdata('pesan', 'Data berhasil ditambahkan.');
@@ -180,7 +181,8 @@ class User extends BaseController
             'tgl_register' => $this->request->getPost('tgl_register'),
             'role'         => $this->request->getPost('role'),
             'klien_id'     => $this->request->getPost('klien_id'),
-            'divisi'       => $this->request->getPost('divisi')
+            'divisi'       => $this->request->getPost('divisi'),
+            'jabatan'      => $this->request->getPost('jabatan'),
         ];
 
         // Jika password diisi, hash dan simpan
