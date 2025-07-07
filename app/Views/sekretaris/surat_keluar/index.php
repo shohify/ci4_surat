@@ -74,6 +74,7 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
+                                    <th>Created At</th>
                                     <th>Tgl Surat</th>
                                     <th>No Surat</th>
                                     <th>Bpr/Klien</th>
@@ -84,71 +85,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php
-                                $no = 1;
-                                foreach ($suratkeluars as $suratkeluar) :
-                                ?>
-                                    <tr>
-                                        <td><?= $no++; ?></td>
-                                        <td><?= $suratkeluar->tgl_surat; ?></td>
-                                        <td>
-                                            <?php if ($suratkeluar->jenis_surat == 'manual'): ?>
-                                                <a href="surat-keluar/detail-surat/<?= $suratkeluar->id_surat_keluar ?>"><?= $suratkeluar->no_surat; ?></a>
-                                            <?php else: ?>
-                                                <?= $suratkeluar->no_surat; ?>
-                                            <?php endif; ?>
-                                        </td>
-                                        <td><?= $suratkeluar->nama_klien; ?></td>
-                                        <td><?= $suratkeluar->perihal; ?></td>
-                                        <td>
-                                            <?php if ($suratkeluar->progres == 'proses draft') : ?>
-                                                <span class="badge rounded-pill badge-info">Proses Draft</span>
 
-                                            <?php elseif ($suratkeluar->progres == 'draft') : ?>
-                                                <span class="badge rounded-pill badge-primary">Draft</span>
-
-                                            <?php elseif ($suratkeluar->progres == 'proses approve') : ?>
-                                                <span class="badge rounded-pill badge-info">Proses Approve</span>
-
-                                            <?php elseif ($suratkeluar->progres == 'approve') : ?>
-                                                <span class="badge rounded-pill badge-success">Approve</span>
-
-                                            <?php else : ?>
-                                            <?php endif; ?>
-                                        </td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    <i class="icon-settings"></i> Aksi
-                                                </button>
-                                                <ul class="dropdown-menu">
-                                                    <?php if ($suratkeluar->progres == 'proses draft' || $suratkeluar->progres == 'draft' || $suratkeluar->progres == 'revisi-1' || $suratkeluar->progres == 'revisi-2' || $suratkeluar->progres == 'revisi-3') : ?>
-                                                        <li>
-                                                            <a class="dropdown-item" href="surat-keluar/edit/<?= $suratkeluar->id_surat_keluar ?>">
-                                                                <i class="icon-pencil-alt"></i> Edit
-                                                            </a>
-                                                        </li>
-                                                    <?php endif; ?>
-                                                    <?php if ($suratkeluar->jenis_surat != 'manual') : ?>
-                                                        <li>
-                                                            <a class="dropdown-item preview"
-                                                                data-id_surat_keluar="<?= $suratkeluar->id_surat_keluar; ?>"
-                                                                data-template="<?= $suratkeluar->template ?? '' ?>"
-                                                                data-tipe="suratkeluar">
-                                                                <i class="icon-eye"></i> Preview
-                                                            </a>
-                                                        </li>
-                                                    <?php endif; ?>
-                                                    <li>
-                                                        <a class="dropdown-item" href="/riwayat/surat-keluar/<?= $suratkeluar->id_surat_keluar; ?>">
-                                                            <i class="icon-arrow-circle-left"></i> Riwayat
-                                                        </a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
@@ -188,6 +125,59 @@
 <script src="<?= base_url() ?>/assets/js/datatable/datatables/datatable.custom.js"></script>
 <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
 
+<!-- JS serverside -->
+<script>
+    $(document).ready(function() {
+        if ($.fn.DataTable.isDataTable('#basic-1')) {
+            $('#basic-1').DataTable().clear().destroy();
+        }
+        $('#basic-1').DataTable({
+            "processing": true,
+            "serverSide": true,
+            "responsive": true,
+            "ajax": {
+                "url": "<?= site_url('surat-keluar/ajax-surat-keluar') ?>",
+                "type": "POST"
+            },
+            "columns": [{
+                    "data": "no"
+                },
+                {
+                    "data": "created_at"
+                },
+                {
+                    "data": "tgl_surat"
+                },
+                {
+                    "data": "no_surat"
+                },
+                {
+                    "data": "nama_klien"
+                },
+                {
+                    "data": "perihal"
+                },
+                {
+                    "data": "progres"
+                },
+                {
+                    "data": "aksi"
+                }
+            ],
+            "order": [
+                [1, 'desc']
+            ],
+            "columnDefs": [{
+                "targets": 0,
+                "orderable": false,
+                "searchable": false,
+                "render": function(data, type, row, meta) {
+                    return data;
+                }
+            }]
+        });
+    });
+</script>
 
 <script>
     $(document).on('click', '.preview', function(e) {

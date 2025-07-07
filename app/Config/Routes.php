@@ -231,6 +231,7 @@ $routes->group('surattugas', ['filter' => 'role:kadiv'], function ($routes) {
 // Routes Surat Keluar Sekretaris
 $routes->group('surat-keluar', ['filter' => 'role:sekretaris'], function ($routes) {
     $routes->get('', 'Sekretaris\SuratKeluar::index');
+    $routes->post('ajax-surat-keluar', 'Sekretaris\SuratKeluar::ajax_surat_keluar');
     $routes->get('tambah', 'Sekretaris\SuratKeluar::tambah');
     $routes->post('simpan-draft', 'Sekretaris\SuratKeluar::simpan_draft');
     $routes->get('pilih-template', 'Sekretaris\SuratKeluar::pilih_template');

@@ -161,7 +161,7 @@ if (!function_exists('formatAksiSuratMasuk')) {
     }
 }
 
-// Button Aksi Surat Keluar
+// Button Aksi Surat Keluar Lapaoran
 if (!function_exists('formatAksiSuratKeluar')) {
     function formatAksiSuratKeluar($row)
     {
@@ -180,6 +180,52 @@ if (!function_exists('formatAksiSuratKeluar')) {
             </li>';
 
         // Preview
+        // Preview
+        if ($row->jenis_surat != 'manual') {
+            $template = isset($row->template) ? $row->template : ''; // 👈 Fix di sini
+            $dropdown .= '
+                <li>
+                    <a class="dropdown-item preview"
+                        data-id_surat_keluar="' . $row->id_surat_keluar . '"
+                        data-template="' . $template . '"
+                        data-tipe="suratkeluar">
+                        <i class="icon-eye"></i> Preview
+                    </a>
+                </li>';
+        }
+
+        $dropdown .= '</ul></div>';
+        return $dropdown;
+    }
+}
+
+// Button Aksi Surat Keluar View
+if (!function_exists('formatAksiSuratKeluar2')) {
+    function formatAksiSuratKeluar2($row)
+    {
+        $dropdown = '<div class="btn-group">';
+        $dropdown .= '<button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="icon-settings"></i> Aksi
+                    </button>';
+        $dropdown .= '<ul class="dropdown-menu">';
+
+        //Edit
+        if ($row->progres == 'proses draft' || $row->progres == 'draft' || $row->progres == 'revisi-1' || $row->progres == 'revisi-2' || $row->progres == 'revisi-3') {
+            $dropdown .= '
+                    <li>
+                        <a class="dropdown-item" href="surat-keluar/edit/' . $row->id_surat_keluar . '">
+                            <i class="icon-pencil-alt"></i> Edit
+                        </a>
+                    </li>';
+        }
+        // Riwayat
+        $dropdown .= '
+            <li>
+                <a class="dropdown-item" href="/riwayat/surat-keluar/' . $row->id_surat_keluar . '">
+                    <i class="icon-eye"></i> Riwayat
+                </a>
+            </li>';
+
         // Preview
         if ($row->jenis_surat != 'manual') {
             $template = isset($row->template) ? $row->template : ''; // 👈 Fix di sini

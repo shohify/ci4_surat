@@ -23,10 +23,48 @@ class SuratKeluar extends BaseController
     {
         $data = [
             'title'        => 'Surat Keluar',
-            'suratkeluars' => $this->suratKeluarModel->getData(),
+            // 'suratkeluars' => $this->suratKeluarModel->getData(),
         ];
 
         return view('sekretaris/surat_keluar/index', $data);
+    }
+
+    public function ajax_surat_keluar()
+    {
+        $request = service('request');
+        $list = $this->suratKeluarModel->getDataTablesResult();
+        $data = [];
+        $no = $request->getPost('start');
+
+        foreach ($list as $row) {
+
+            $no_surat = '';
+            if ($row->jenis_surat == 'manual') {
+                $no_surat = '<a href="/surat-keluar/detail-surat/' . $row->id_surat_keluar . '">' . htmlspecialchars($row->no_surat) . '</a>';
+            } else {
+                $no_surat = htmlspecialchars($row->no_surat);
+            }
+            $no++;
+
+            $data[] = [
+                'no'            => $no,
+                'created_at'    => tanggal_indo($row->created_at),
+                'tgl_surat'     => $row->tgl_surat,
+                'no_surat'      => $no_surat,
+                'nama_klien'    => $row->nama_klien,
+                'perihal'       => $row->perihal,
+                'lampiran'      => $row->lampiran,
+                'progres'       => formatProgresSuratKeluar($row->progres),
+                'aksi'          => formatAksiSuratKeluar2($row),
+            ];
+        }
+
+        return $this->response->setJSON([
+            "draw" => intval($request->getPost('draw')),
+            "recordsTotal" => $this->suratKeluarModel->countAllData(),
+            "recordsFiltered" => $this->suratKeluarModel->countFiltered(),
+            "data" => $data,
+        ]);
     }
 
     public function tambah()
