@@ -89,8 +89,11 @@ class SuratKeluar extends BaseController
         // // Log user
         // log_user($userId, 'approve', "$namaUser ($role) menyetujui surat keluar");
 
-        // Kirim notifikasi hanya jika semua pihak sudah approve (opsional)
-        // $this->cekSemuaApprovalSelesaiDanKirimNotif($id_surat);
+        kirim_notif_surat_keluar_ke_klien(
+            $surat['no_surat'],
+            $surat['perihal'],
+            $surat['klien_id'],
+        );
 
         session()->setFlashdata('pesan', 'Berhasil approve surat.');
         return redirect()->to(base_url('dirut/surat-keluar'));

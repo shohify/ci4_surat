@@ -391,7 +391,10 @@ class SuratTugas extends BaseController
         //     'created_at'     => date('Y-m-d H:i:s')
         // ]);
 
-        // kirim_notif_disposisi_surat_masuk($id_user, $id_surat);
+        kirim_notif_disposisi_surat_tugas(
+            $id_user,
+            $id_surat
+        );
 
         session()->setFlashdata('pesan', $status === 'Updated' ? 'Disposisi berhasil diperbarui!' : 'Berhasil disposisi!');
         return redirect()->to(base_url('/kadiv/surat-tugas'));

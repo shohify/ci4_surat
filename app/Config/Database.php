@@ -51,6 +51,24 @@ class Database extends Config
         ],
     ];
 
+    public $wa_db = [
+        'DSN'      => '',
+        'hostname' => '10.252.0.12',
+        'username' => 'usr_shohi',
+        'password' => 'Shohi234**',
+        'database' => 'whatsapp',
+        'DBDriver' => 'MySQLi',
+        'DBPrefix' => '',
+        'pConnect' => false,
+        'charset'  => 'utf8',
+        'DBCollat' => 'utf8_general_ci',
+        'swapPre'  => '',
+        'encrypt'  => false,
+        'compress' => false,
+        'strictOn' => false,
+        'failover' => [],
+    ];
+
     //    /**
     //     * Sample database connection for SQLite3.
     //     *

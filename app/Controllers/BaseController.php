@@ -53,6 +53,7 @@ abstract class BaseController extends Controller
 
         helper('surat_masuk');
         helper('tanggal');
+        helper('notif');
         // Preload any models, libraries, etc, here.
 
         // E.g.: $this->session = service('session');
