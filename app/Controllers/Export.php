@@ -474,12 +474,12 @@ class Export extends BaseController
         <thead>
             <tr>
                 <th>No</th>
-                <th>Tanggal</th>
-                <th>Nomor Surat</th>
+                <th>Tgl Surat</th>
+                <th>No Surat</th>
                 <th>BPR/Klien</th>
                 <th>Perihal</th>
-                <th>Prioritas</th>
                 <th>Progres</th>
+                <th>Tgl Terima</th>
             </tr>
         </thead>
         <tbody>');
@@ -490,12 +490,12 @@ class Export extends BaseController
             $mpdf->WriteHTML('
         <tr>
             <td>' . $no . '</td>
-            <td>' . tanggal_indo($data->tgl_terima) . '</td>
+            <td>' . date('d/m/Y', strtotime($data->tgl_surat)) . '</td>
             <td>' . $data->no_surat . '</td>
             <td>' . $data->nama_klien . '</td>
             <td>' . $data->perihal . '</td>
-            <td>' . $data->prioritas_surat . '</td>
             <td>' . $data->progres_surat . '</td>
+            <td>' . date('d/m/Y', strtotime($data->tgl_terima)) . '</td>
         </tr>');
 
             $no++;
@@ -536,14 +536,14 @@ class Export extends BaseController
 
         // Header kolom
         $sheet->setCellValue('A4', 'No')
-            ->setCellValue('B4', 'Tanggal Surat')
-            ->setCellValue('C4', 'Tanggal Terima')
-            ->setCellValue('D4', 'No Surat')
-            ->setCellValue('E4', 'BPR/Klien')
-            ->setCellValue('F4', 'Perihal')
-            ->setCellValue('G4', 'Status Surat')
-            ->setCellValue('H4', 'Progres Surat')
-            ->setCellValue('I4', 'Handler');
+            ->setCellValue('B4', 'Tgl Surat')
+            ->setCellValue('C4', 'No Surat')
+            ->setCellValue('D4', 'BPR/Klien')
+            ->setCellValue('E4', 'Perihal')
+            ->setCellValue('F4', 'Progres')
+            // ->setCellValue('G4', 'Status Surat')
+            ->setCellValue('G4', 'Handler')
+            ->setCellValue('H4', 'Tgl Terima');
 
 
         // Ambil data berdasarkan kondisi filter
@@ -559,14 +559,14 @@ class Export extends BaseController
         $no = 1;
         foreach ($query as $data) {
             $sheet->setCellValue('A' . $row, $no);
-            $sheet->setCellValue('B' . $row, $data->tgl_surat);
-            $sheet->setCellValue('C' . $row, $data->tgl_terima);
-            $sheet->setCellValue('D' . $row, $data->no_surat);
-            $sheet->setCellValue('E' . $row, $data->nama_klien);
-            $sheet->setCellValue('F' . $row, $data->perihal);
-            $sheet->setCellValue('G' . $row, $data->status_surat);
-            $sheet->setCellValue('H' . $row, $data->progres_surat);
-            $sheet->setCellValue('I' . $row, $data->handler_surat);
+            $sheet->setCellValue('B' . $row, date('d/m/Y', strtotime($data->tgl_surat)));
+            $sheet->setCellValue('C' . $row, $data->no_surat);
+            $sheet->setCellValue('D' . $row, $data->nama_klien);
+            $sheet->setCellValue('E' . $row, $data->perihal);
+            // $sheet->setCellValue('G' . $row, $data->status_surat);
+            $sheet->setCellValue('F' . $row, $data->progres_surat);
+            $sheet->setCellValue('G' . $row, $data->handler_surat);
+            $sheet->setCellValue('H' . $row, date('d/m/Y', strtotime($data->tgl_terima)));
 
             $no++;
             $row++;
