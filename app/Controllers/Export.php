@@ -656,9 +656,9 @@ class Export extends BaseController
             <tr>
                 <th>No</th>
                 <th>Tgl Surat</th>
-                <th>Nomor Surat</th>
-                <th>BPR/Klien</th>
+                <th>No Surat</th>
                 <th>Perihal</th>
+                <th>BPR/Klien</th>
                 <th>Progres</th>
             </tr>
         </thead>
@@ -670,10 +670,10 @@ class Export extends BaseController
             $mpdf->WriteHTML('
         <tr>
             <td>' . $no . '</td>
-            <td>' . tanggal_indo($data->tgl_surat) . '</td>
+            <td>' . date('d/m/Y', strtotime($data->tgl_surat)) . '</td>
             <td>' . $data->no_surat . '</td>
-            <td>' . $data->nama_klien . '</td>
             <td>' . $data->perihal . '</td>
+            <td>' . $data->nama_klien . '</td>
             <td>' . $data->progres . '</td>
         </tr>');
 
@@ -715,7 +715,7 @@ class Export extends BaseController
 
         // Header kolom
         $sheet->setCellValue('A4', 'No')
-            ->setCellValue('B4', 'Tanggal Surat')
+            ->setCellValue('B4', 'Tgl Surat')
             ->setCellValue('C4', 'No Surat')
             ->setCellValue('D4', 'BPR/Klien')
             ->setCellValue('E4', 'Perihal')
@@ -735,7 +735,7 @@ class Export extends BaseController
         $no = 1;
         foreach ($query as $data) {
             $sheet->setCellValue('A' . $row, $no);
-            $sheet->setCellValue('B' . $row, $data->tgl_surat);
+            $sheet->setCellValue('B' . $row, date('d/m/Y', strtotime($data->tgl_surat)));
             $sheet->setCellValue('C' . $row, $data->no_surat);
             $sheet->setCellValue('D' . $row, $data->nama_klien);
             $sheet->setCellValue('E' . $row, $data->perihal);

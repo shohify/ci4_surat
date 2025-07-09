@@ -231,10 +231,10 @@ class SuratKeluarModel extends Model
 
         // Filter tanggal terima
         if (!empty($tgl_awal)) {
-            $builder->where('surat_keluar.created_at >=', $tgl_awal);
+            $builder->where('surat_keluar.tgl_surat >=', $tgl_awal);
         }
         if (!empty($tgl_akhir)) {
-            $builder->where('surat_keluar.created_at <=', $tgl_akhir);
+            $builder->where('surat_keluar.tgl_surat <=', $tgl_akhir);
         }
 
         // Filter klien
@@ -251,7 +251,7 @@ class SuratKeluarModel extends Model
         $builder->limit($length, $start);
 
         // Urut berdasarkan tanggal terima terbaru
-        $builder->orderBy('surat_keluar.created_at', 'DESC');
+        $builder->orderBy('surat_keluar.tgl_surat', 'DESC');
 
         return $builder->get()->getResult();
     }
@@ -277,10 +277,10 @@ class SuratKeluarModel extends Model
         }
 
         if (!empty($tgl_awal)) {
-            $builder->where('surat_keluar.created_at >=', $tgl_awal);
+            $builder->where('surat_keluar.tgl_surat >=', $tgl_awal);
         }
         if (!empty($tgl_akhir)) {
-            $builder->where('surat_keluar.created_at <=', $tgl_akhir);
+            $builder->where('surat_keluar.tgl_surat <=', $tgl_akhir);
         }
 
         if (!empty($klien_id)) {
@@ -302,11 +302,12 @@ class SuratKeluarModel extends Model
         $builder = $this->db->table('surat_keluar');
         $builder->select('surat_keluar.*, klien.nama_klien');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $builder->orderBy('surat_keluar.tgl_surat', 'ASC');
 
         // Filter berdasarkan rentang tanggal
         if (!empty($tanggal_awal) && !empty($tanggal_akhir)) {
-            $builder->where('surat_keluar.created_at >=', $tanggal_awal);
-            $builder->where('surat_keluar.created_at <=', $tanggal_akhir);
+            $builder->where('surat_keluar.tgl_surat >=', $tanggal_awal);
+            $builder->where('surat_keluar.tgl_surat <=', $tanggal_akhir);
         }
 
         if ($nama_klien) {
@@ -327,6 +328,7 @@ class SuratKeluarModel extends Model
         $builder = $this->db->table('surat_keluar');
         $builder->select('surat_keluar.*, klien.nama_klien');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $builder->orderBy('surat_keluar.tgl_surat', 'ASC');
 
         if (!empty($nama_klien)) {
             $builder->like('klien.nama_klien', $nama_klien);

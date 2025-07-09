@@ -134,11 +134,11 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>Created at</th>
-                                    <!-- <th>BPR/Klien</th> -->
-                                    <th>No Surat</th>
                                     <th>Tgl Surat</th>
+                                    <!-- <th>Created at</th> -->
+                                    <th>No Surat</th>
                                     <th>Perihal</th>
+                                    <th>BPR/Klien</th>
                                     <th>Progres</th>
                                     <th>Action</th>
                                 </tr>
@@ -212,16 +212,19 @@
                     searchable: false
                 },
                 {
-                    data: 'created_at'
+                    data: 'tgl_surat'
                 },
+                // {
+                //     data: 'created_at'
+                // },
                 {
                     data: 'no_surat'
                 },
                 {
-                    data: 'tgl_surat'
+                    data: 'perihal'
                 },
                 {
-                    data: 'perihal'
+                    data: 'nama_klien'
                 },
                 {
                     data: 'progres'

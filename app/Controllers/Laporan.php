@@ -149,7 +149,7 @@ class Laporan extends BaseController
                 'no_surat'      => esc($row->no_surat),
                 'tgl_surat'     => tanggal_indo($row->tgl_surat),
                 'perihal'       => esc($row->perihal),
-                // 'nama_klien'    => esc($row->nama_klien),
+                'nama_klien'    => esc($row->nama_klien),
                 'progres'       => formatProgresSuratKeluar($row->progres),
                 'aksi'          => formatAksiSuratKeluar($row),
             ];
