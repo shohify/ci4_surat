@@ -474,11 +474,11 @@ class SuratKeluar extends BaseController
         $validationRules = [
             'file_scan' => [
                 'label' => 'file',
-                'rules' => 'uploaded[file_scan]|max_size[file_scan,25600]|mime_in[file_scan,application/pdf]',
+                'rules' => 'uploaded[file_scan]|max_size[file_scan,25600]|mime_in[file_scan,application/pdf,image/jpeg,image/jpg,image/png]',
                 'errors' => [
                     'uploaded' => '{field} harus diunggah.',
                     'max_size' => '{field} maksimal 25MB.',
-                    'mime_in' => '{field} harus berupa  pdf.'
+                    'mime_in' => '{field} harus berupa  pdf/jpeg/jpg/png.'
                 ]
             ]
         ];
