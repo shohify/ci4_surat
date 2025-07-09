@@ -150,10 +150,11 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>Tanggal</th>
                                     <th>File</th>
-                                    <th>BPR/Klien</th>
+                                    <th>Tgl Terima</th>
+                                    <th>Tgl Surat</th>
                                     <th>No Surat</th>
+                                    <th>BPR/Klien</th>
                                     <th>Perihal</th>
                                     <th>Status</th>
                                     <th>Progres</th>
@@ -242,18 +243,21 @@
                     searchable: false
                 },
                 {
-                    data: 'tgl_terima'
-                },
-                {
                     data: 'file',
                     orderable: false,
                     searchable: false
                 },
                 {
-                    data: 'nama_klien'
+                    data: 'tgl_terima'
+                },
+                {
+                    data: 'tgl_surat'
                 },
                 {
                     data: 'no_surat'
+                },
+                {
+                    data: 'nama_klien'
                 },
                 {
                     data: 'perihal'
@@ -274,7 +278,7 @@
                 }
             ],
             order: [
-                [1, 'desc']
+                [2, 'asc']
             ]
         });
 

@@ -269,8 +269,8 @@ class SuratMasukModel extends Model
         // Pagination
         $builder->limit($length, $start);
 
-        // Urut berdasarkan tanggal terima terbaru
-        $builder->orderBy('surat_masuk.tgl_terima', 'DESC');
+        // Urut berdasarkan tanggal ascending
+        $builder->orderBy('surat_masuk.tgl_terima', 'ASC');
 
         return $builder->get()->getResult();
     }

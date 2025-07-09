@@ -75,11 +75,12 @@ class Laporan extends BaseController
                     </ul>';
             $results[] = [
                 'no'            => $no++,
-                'tgl_terima'    => tanggal_indo($row->tgl_terima),
                 'file'          => formatFilePreview($row->file, $row->id_surat_masuk),
+                'tgl_terima'    => tanggal_indo($row->tgl_terima),
+                'tgl_surat'     => date('d/m/Y', strtotime($row->tgl_surat)),
                 'no_surat'      => esc($row->no_surat),
-                'perihal'       => esc($row->perihal),
                 'nama_klien'    => esc($row->nama_klien),
+                'perihal'       => esc($row->perihal),
                 'status_surat'  => formatStatusSurat($row->status_surat),
                 'progres_surat' => formatProgresSurat($row->progres_surat),
                 'status_balas'  => formatStatusBalas($row->butuh_balas, $row->status_balas),
