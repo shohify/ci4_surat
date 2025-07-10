@@ -340,31 +340,30 @@ class Export extends BaseController
         $mpdf = new \Mpdf\Mpdf([
             // 'format' => 'Legal',
             'format' => [210, 330], //format F4
-            'margin_top' => 35,
+            'margin_top' => 0,
             'margin_bottom' => 15,
             'margin-left' => 10,
             'margin-right' => 10
         ]);
 
         // Mengatur header
-        $mpdf->SetHTMLHeader("
-        <table width='100%' style='font-family: Arial, sans-serif;'>
-            <tr>
-                <th rowspan='3'>
-                    <img src='assets/images/mso.png' style='height: 80px;' alt='Logo Perusahaan' />
-                </th>
-                <td>
-                    <h1>PT. Mitranet Software Online</h1>
-                    <p>IT Consultant & Software Development</p>
-                </td>
-            </tr>
-        </table>
-        <hr>
-    ");
+        //     $mpdf->SetHTMLHeader("
+        //     <table width='100%' style='font-family: Arial, sans-serif;'>
+        //         <tr>
+        //             <th rowspan='3'>
+        //                 <img src='assets/images/mso.png' style='height: 80px;' alt='Logo Perusahaan' />
+        //             </th>
+        //             <td>
+        //                 <h1>PT. Mitranet Software Online</h1>
+        //                 <p>IT Consultant & Software Development</p>
+        //             </td>
+        //         </tr>
+        //     </table>
+        //     <hr>
+        // ");
 
         // Mengatur footer
         $mpdf->SetHTMLFooter("
-        <hr>
         <table width='100%' style='font-size: 10px;'>
             <tr>
                 <td style='text-align: left;'>

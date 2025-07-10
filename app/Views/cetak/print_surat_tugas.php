@@ -7,8 +7,8 @@
     <title>Surat Perintah Perjalanan Kerja</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            font-size: 9pt;
+            font-family: Calibri;
+            font-size: 10pt;
             /* margin: 20px; */
         }
 
@@ -30,7 +30,7 @@
 
         .content {
             margin-top: -20px;
-            font-size: 11pt;
+            font-size: 10pt;
             /* margin-bottom: 20px; */
         }
 
@@ -101,9 +101,22 @@
 </head>
 
 <body>
+    <table width='100%' style='font-family: Calibri, sans-serif;'>
+        <tr>
+            <th rowspan='3'>
+                <img src='assets/images/mso.png' style='height: 80px;' alt='Logo Perusahaan' />
+            </th>
+            <td>
+                <h1>PT. Mitranet Software Online</h1>
+                <p>IT Consultant & Software Development</p>
+            </td>
+        </tr>
+    </table>
     <div class="subheader">
-        <p> <b>SURAT PERINTAH PERJALANAN KERJA </b></p>
-        <p>Nomor: <?= $no_surat ?></p>
+        <p><b><u>SURAT PERINTAH PERJALANAN KERJA</u></b>
+            <br>
+            Nomor : <?= $no_surat ?>
+        </p>
     </div>
 
     <div class="content">
@@ -166,6 +179,12 @@
                     &#9744; Pesawat
                     &#9744; Bus/Travel</td>
             </tr>
+            <tr>
+                <td>&nbsp;&nbsp;&nbsp; e. Beban Biaya </td>
+                <td> : &#9744; MSO
+                    &#9744; BPR/KOSPIN : Rp. ...................
+                </td>
+            </tr>
 
             <tr>
                 <td>4. Waktu & Tanggal Bertugas</td>
@@ -199,7 +218,7 @@
                 <td colspan="2">6. Keterangan</td>
             </tr>
             <tr>
-                <td colspan="2" style="font-size: 9pt; padding-left: 15px;">
+                <td colspan="2" style="font-size: 10pt; padding-left: 35px;">
                     <?= $keterangan ?>
                 </td>
             </tr>
@@ -250,7 +269,7 @@
         </div>
 
         <!-- Tanda tangan kanan -->
-        <div class="right-signature" style="margin-top: -395px; margin-left: auto; width: 190px; text-align: right;">
+        <div class="right-signature" style="margin-top: -390px; margin-left: 420px; width: 190px; text-align: center;">
             <p>Purwokerto, <?= tanggal_indo($tgl_bertugas) ?></p>
             <p>PT. Mitranet Software Online</p>
 
