@@ -49,7 +49,7 @@ class SuratKeluar extends BaseController
             $data[] = [
                 'no'            => $no,
                 'created_at'    => tanggal_indo($row->created_at),
-                'tgl_surat'     => $row->tgl_surat,
+                'tgl_surat'     => date('d/m/Y', strtotime($row->tgl_surat)),
                 'no_surat'      => $no_surat,
                 'nama_klien'    => $row->nama_klien,
                 'perihal'       => $row->perihal,

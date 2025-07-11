@@ -97,7 +97,7 @@
                                             <?php endif; ?>
                                         </td>
                                         <td><?= $disposisiatas->nama_klien; ?></td>
-                                        <td><?= $disposisiatas->tgl_surat; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($disposisiatas->tgl_surat)); ?></td>
                                         <td>
                                             <a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal"
                                                 data-id="<?= $disposisiatas->id_surat_masuk; ?>">
@@ -220,7 +220,7 @@
                                             <?php endif; ?>
                                         </td>
                                         <td><?= $disposisibawahan->nama_klien; ?></td>
-                                        <td><?= $disposisibawahan->tgl_surat; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($disposisibawahan->tgl_surat)); ?></td>
                                         <td>
                                             <a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal"
                                                 data-id="<?= $disposisibawahan->id_surat_masuk; ?>">

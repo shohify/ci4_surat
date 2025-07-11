@@ -102,7 +102,7 @@
                                             <?php endif; ?>
                                         </td>
                                         <td><?= $suratmasuk->nama_klien; ?></td>
-                                        <td><?= $suratmasuk->tgl_surat; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($suratmasuk->tgl_surat)); ?></td>
                                         <td>
                                             <a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal"
                                                 data-id="<?= $suratmasuk->id_surat_masuk; ?>">

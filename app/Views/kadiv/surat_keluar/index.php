@@ -90,7 +90,7 @@
                                 ?>
                                     <tr>
                                         <td><?= $no++; ?></td>
-                                        <td><?= $suratkeluar->tgl_surat; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($suratkeluar->tgl_surat)); ?></td>
                                         <td><?= $suratkeluar->no_surat; ?></td>
                                         <td><?= $suratkeluar->nama_klien; ?></td>
                                         <td><?= $suratkeluar->perihal; ?></td>

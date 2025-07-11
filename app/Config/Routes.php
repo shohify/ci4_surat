@@ -15,7 +15,7 @@ $routes->group('/', ['filter' => 'login'], function ($routes) {
 });
 
 // Route Kelola data
-$routes->group('kelola', ['filter' => 'role:superadmin'], function ($routes) {
+$routes->group('kelola', ['filter' => 'role:superadmin', 'filter' => 'login'], function ($routes) {
     // Role
     $routes->get('role', 'Role::index');
     $routes->post('tambah-role', 'Role::tambah');
@@ -98,7 +98,7 @@ $routes->group('wilayah', function ($routes) {
 // });
 
 // Route Klien
-$routes->group('klien', ['filter' => 'role:klien'], function ($routes) {
+$routes->group('klien', ['filter' => 'role:klien', 'filter' => 'login'], function ($routes) {
     $routes->get('surat', 'Klien\SuratMasuk::index');
     $routes->get('surat/tambah', 'Klien\SuratMasuk::tambah');
     $routes->post('surat/simpan', 'Klien\SuratMasuk::simpan');
@@ -110,7 +110,7 @@ $routes->group('klien', ['filter' => 'role:klien'], function ($routes) {
 });
 
 // Route Surat Masuk Sekretaris
-$routes->group('surat-masuk', ['filter' => 'role:sekretaris'], function ($routes) {
+$routes->group('surat-masuk', ['filter' => 'role:sekretaris', 'filter' => 'login'], function ($routes) {
     $routes->get('', 'Sekretaris\SuratMasuk::index');
     $routes->post('ajax-surat-masuk', 'Sekretaris\SuratMasuk::ajax_surat_masuk');
     $routes->post('disposisi-kadiv', 'Sekretaris\SuratMasuk::disposisi_kadiv');
@@ -126,7 +126,7 @@ $routes->group('surat-masuk', ['filter' => 'role:sekretaris'], function ($routes
 });
 
 // Routes Kadiv
-$routes->group('kadiv', ['filter' => 'role:kadiv'], function ($routes) {
+$routes->group('kadiv', ['filter' => 'role:kadiv', 'filter' => 'login'], function ($routes) {
     // Surat Masuk
     $routes->get('surat-masuk', 'Kadiv\SuratMasuk::index');
     $routes->post('surat-masuk/disposisi-atas', 'Kadiv\SuratMasuk::disposisi_keatasan');
@@ -152,7 +152,7 @@ $routes->group('kadiv', ['filter' => 'role:kadiv'], function ($routes) {
 });
 
 // Routes Surat  Dirops
-$routes->group('dirops', ['filter' => 'role:dirops'], function ($routes) {
+$routes->group('dirops', ['filter' => 'role:dirops', 'filter' => 'login'], function ($routes) {
     $routes->get('surat-masuk', 'Dirops\SuratMasuk::index');
     $routes->post('surat-masuk/disposisi-atas', 'Dirops\SuratMasuk::disposisi_keatasan');
     $routes->post('surat-masuk/disposisi-bawah', 'Dirops\SuratMasuk::disposisi_kebawahan');
@@ -168,7 +168,7 @@ $routes->group('dirops', ['filter' => 'role:dirops'], function ($routes) {
 });
 
 // Routes Surat Masuk Dirut
-$routes->group('dirut', ['filter' => 'role:dirut'], function ($routes) {
+$routes->group('dirut', ['filter' => 'role:dirut', 'filter' => 'login'], function ($routes) {
     $routes->get('surat-masuk', 'Dirut\SuratMasuk::index');
     $routes->post('surat-masuk/disposisi-bawah', 'Dirut\SuratMasuk::disposisi_kebawahan');
 
@@ -182,13 +182,13 @@ $routes->group('dirut', ['filter' => 'role:dirut'], function ($routes) {
 });
 
 // Routes Surat Masuk Staf
-$routes->group('staf', ['filter' => 'role:staf'], function ($routes) {
+$routes->group('staf', ['filter' => 'role:staf', 'filter' => 'login'], function ($routes) {
     $routes->get('surat-masuk', 'Staf\SuratMasuk::index');
     $routes->post('surat-masuk/finish', 'Staf\SuratMasuk::finish_surat');
 });
 
 // Tambah Surat Masuk
-$routes->group('suratmasuk', ['filter' => 'role:sekretaris, kadiv, dirops'], function ($routes) {
+$routes->group('suratmasuk', ['filter' => 'role:sekretaris, kadiv, dirops', 'filter' => 'login'], function ($routes) {
     $routes->get('', 'SuratMasuk::index');
     $routes->get('tambah', 'SuratMasuk::tambah');
     $routes->post('simpan', 'SuratMasuk::simpan');
@@ -199,7 +199,7 @@ $routes->group('suratmasuk', ['filter' => 'role:sekretaris, kadiv, dirops'], fun
 $routes->post('produk/getProdukByPerusahaan', 'Produk::get_produk_by_perusahaan');
 
 // Tambah surat keluar
-$routes->group('suratkeluar', ['filter' => 'role:kadiv, dirops'], function ($routes) {
+$routes->group('suratkeluar', ['filter' => 'role:kadiv, dirops', 'filter' => 'login'], function ($routes) {
     $routes->get('', 'SuratKeluar::index');
     $routes->get('tambah', 'SuratKeluar::tambah');
     $routes->post('simpan-draft', 'SuratKeluar::simpan_draft');
@@ -214,7 +214,7 @@ $routes->group('suratkeluar', ['filter' => 'role:kadiv, dirops'], function ($rou
 });
 
 // Tambah Surat Tugas
-$routes->group('surattugas', ['filter' => 'role:kadiv'], function ($routes) {
+$routes->group('surattugas', ['filter' => 'role:kadiv', 'filter' => 'login'], function ($routes) {
     $routes->get('', 'SuratTugas::index');
     $routes->get('tambah', 'SuratTugas::tambah');
     $routes->post('simpan-draft', 'SuratTugas::simpan_draft');
@@ -229,7 +229,7 @@ $routes->group('surattugas', ['filter' => 'role:kadiv'], function ($routes) {
 
 
 // Routes Surat Keluar Sekretaris
-$routes->group('surat-keluar', ['filter' => 'role:sekretaris'], function ($routes) {
+$routes->group('surat-keluar', ['filter' => 'role:sekretaris', 'filter' => 'login'], function ($routes) {
     $routes->get('', 'Sekretaris\SuratKeluar::index');
     $routes->post('ajax-surat-keluar', 'Sekretaris\SuratKeluar::ajax_surat_keluar');
     $routes->get('tambah', 'Sekretaris\SuratKeluar::tambah');
