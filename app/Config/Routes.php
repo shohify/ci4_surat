@@ -202,6 +202,7 @@ $routes->post('produk/getProdukByPerusahaan', 'Produk::get_produk_by_perusahaan'
 $routes->group('suratkeluar', ['filter' => 'role:kadiv, dirops', 'filter' => 'login'], function ($routes) {
     $routes->get('', 'SuratKeluar::index');
     $routes->get('tambah', 'SuratKeluar::tambah');
+    $routes->post('simpan-manual', 'SuratKeluar::simpan_manual');
     $routes->post('simpan-draft', 'SuratKeluar::simpan_draft');
     $routes->get('pilih-template', 'SuratKeluar::pilih_template');
     $routes->get('preview-template/(:segment)', 'SuratKeluar::preview_template/$1');
@@ -211,6 +212,10 @@ $routes->group('suratkeluar', ['filter' => 'role:kadiv, dirops', 'filter' => 'lo
     $routes->get('edit/(:segment)', 'SuratKeluar::edit/$1');
     $routes->post('update/(:num)', 'SuratKeluar::update/$1');
     $routes->get('hapus/(:num)', 'SuratKeluar::hapus/$1');
+    // edit manual upload
+    $routes->get('edit-surat/(:segment)', 'SuratKeluar::edit_manual/$1');
+    $routes->post('update-manual/(:num)', 'SuratKeluar::update_manual/$1');
+    $routes->get('hapus-manual/(:num)', 'SuratKeluar::hapus_manual/$1');
 });
 
 // Tambah Surat Tugas

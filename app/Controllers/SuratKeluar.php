@@ -305,7 +305,7 @@ class SuratKeluar extends BaseController
         if ($lampiran && $lampiran->isValid() && !$lampiran->hasMoved() && $lampiran->getSize() > 0) {
             $validationRules['file_lampiran'] = [
                 'label' => 'Lampiran',
-                'rules' => 'max_size[foto,25600]|mime_in[foto,image/jpeg,image/jpg,image/png]',
+                'rules' => 'max_size[file_lampiran,25600]|mime_in[file_lampiran,image/jpeg,image/jpg,image/png]',
                 'errors' => [
                     'max_size' => '{field} maksimal 25MB.',
                     'mime_in'  => '{field} harus berupa gambar jpeg/jpg/png.'
@@ -357,6 +357,146 @@ class SuratKeluar extends BaseController
         return redirect()->to('/suratkeluar');
     }
 
+    //Manual
+    public function simpan_manual()
+    {
+        $user_id_input = session()->get('id_user');
+        // Validasi hanya untuk username (wajib & unik)
+        $validationRules = [
+            'file_scan' => [
+                'label' => 'file',
+                'rules' => 'uploaded[file_scan]|max_size[file_scan,25600]|mime_in[file_scan,application/pdf,image/jpeg,image/jpg,image/png]',
+                'errors' => [
+                    'uploaded' => '{field} harus diunggah.',
+                    'max_size' => '{field} maksimal 25MB.',
+                    'mime_in' => '{field} harus berupa  pdf/jpeg/jpg/png.'
+                ]
+            ]
+        ];
+
+        if (!$this->validate($validationRules)) {
+            // Ambil semua error dan kirim ke flashdata
+            $validation = \Config\Services::validation();
+            $errors = $validation->getErrors();
+            session()->setFlashdata('validation_errors', $errors);
+            session()->setFlashdata('swal_error', 'Data gagal ditambahkan!');
+
+            return redirect()->back()->withInput();
+        }
+
+        //Upload file
+        $file = $this->request->getFile('file_scan');
+        $nama_file = null;
+
+        if ($file && $file->isValid() && !$file->hasMoved()) {
+            $nama_file = $file->getRandomName();
+            $file->move('file/surat_keluar/manual', $nama_file);
+        }
+
+        $surat_masuk_id = $this->request->getPost('surat_masuk_id');
+
+        date_default_timezone_set('Asia/Jakarta');
+        $created_at = date('Y-m-d H:i:s');
+        $data = [
+            'surat_masuk_id'    => $surat_masuk_id,
+            'klien_id'          => $this->request->getPost('klien_id_manual'),
+            'nama_klien'        => $this->request->getPost('nama_klien_manual'),
+            'no_surat'          => $this->request->getPost('no_surat'),
+            'tgl_surat'         => $this->request->getPost('tgl_surat'),
+            'perihal'           => $this->request->getPost('perihal'),
+            'tgl_kirim'         => $this->request->getPost('tgl_kirim'),
+            'metode_kirim'      => $this->request->getPost('metode_kirim'),
+            'prioritas'         => $this->request->getPost('prioritas'),
+            'user_id_input'     => $user_id_input,
+            'file_scan'         => $nama_file,
+            'created_at'        => $created_at,
+            'jenis_surat'       => 'manual',
+            'progres'           => 'approve',
+        ];
+        // dd($data);
+
+        // Cek jika nomor surat sudah ada
+        if ($this->suratKeluarModel->where('no_surat', $data['no_surat'])->first()) {
+            session()->setFlashdata('alert', 'Nomor surat sudah ada!');
+            return redirect()->back()->withInput();
+        }
+
+        // Simpan ke database
+        $this->suratKeluarModel->insert($data);
+
+
+        return redirect()->to('suratkeluar')->with('pesan', 'Berhasil tambah data!');
+    }
+
+    public function edit_manual($id)
+    {
+        $data = [
+            'title'       => 'Edit Surat Keluar',
+            'kliens' => $this->klienModel->getAllKlien(),
+            'suratkeluars' => $this->suratKeluarModel->getSurat($id),
+        ];
+        return view('surat_keluar/edit_manual', $data);
+    }
+
+    public function update_manual($id)
+    {
+        $lampiran_lama   = $this->suratKeluarModel->find($id);
+        $lampiran        = $this->request->getFile('file_scan');
+        $validationRules = [];
+
+        // Validasi hanya jika upload gambar baru
+        if ($lampiran && $lampiran->isValid() && !$lampiran->hasMoved() && $lampiran->getSize() > 0) {
+            $validationRules['file_scan'] = [
+                'label' => 'Lampiran',
+                'rules' => 'max_size[file_scan,25600]|mime_in[file_scan,image/jpeg,image/jpg,image/png,application/pdf]',
+                'errors' => [
+                    'max_size' => '{field} maksimal 25MB.',
+                    'mime_in'  => '{field} harus berupa gambar jpeg/jpg/png/pdf.'
+                ]
+            ];
+        }
+
+        // Jalankan validasi jika ada
+        if (!empty($validationRules) && !$this->validate($validationRules)) {
+            $errors = \Config\Services::validation()->getErrors();
+            session()->setFlashdata('validation_errors', $errors);
+            session()->setFlashdata('swal_error', 'Data gagal diperbarui!');
+            return redirect()->to('/suratkeluar/edit-surat/' . $id)->withInput();
+        }
+
+        $nama_file = $lampiran_lama->file_scan; // Default: pakai logo lama
+
+        // Jika upload gambar baru
+        if ($lampiran && $lampiran->isValid() && !$lampiran->hasMoved() && $lampiran->getSize() > 0) {
+            // Hapus logo lama (jika ada)
+            if (!empty($lampiran_lama->file_scan) && file_exists(FCPATH . 'file/surat_keluar/manual/' . $lampiran_lama->file_scan)) {
+                unlink(FCPATH . 'file/surat_keluar/manual/' . $lampiran_lama->file_scan);
+            }
+
+            // Simpan logo baru
+            $nama_file = $lampiran->getRandomName();
+            $lampiran->move('file/surat_keluar/manual', $nama_file);
+        }
+
+        $data = [
+            'no_surat'      => $this->request->getPost('no_surat'),
+            'tgl_surat'     => $this->request->getPost('tgl_surat'),
+            'perihal'       => $this->request->getPost('perihal'),
+            'prioritas'     => $this->request->getPost('prioritas'),
+            'klien_id'      => $this->request->getPost('klien_id'),
+            'nama_klien'    => $this->request->getPost('nama_klien'),
+            'tgl_kirim'     => $this->request->getPost('tgl_kirim'),
+            'metode_kirim'  => $this->request->getPost('metode_kirim'),
+            'file_scan'     => $nama_file,
+
+        ];
+
+        $this->suratKeluarModel->update($id, $data);
+
+        session()->setFlashdata('pesan', 'Data berhasil diperbarui.');
+        return redirect()->to('suratkeluar');
+    }
+
     public function hapus($id)
     {
         $surat = $this->suratKeluarModel->find($id);
@@ -367,6 +507,19 @@ class SuratKeluar extends BaseController
         $this->suratKeluarModel->delete($id);
         session()->setFlashdata('pesan', 'Data berhasil dihapus.');
         return redirect()->to('/suratkeluar');
+    }
+
+    //Hapus surat manual
+    public function hapus_manual($id)
+    {
+        $surat = $this->suratKeluarModel->find($id);
+        $file = $surat->file_scan;
+        if ($file && file_exists(FCPATH . 'file/surat_keluar/manual/' . $file)) {
+            unlink(FCPATH . 'file/surat_keluar/manual/' . $file);
+        }
+        $this->suratKeluarModel->delete($id);
+        session()->setFlashdata('pesan', 'Data berhasil dihapus.');
+        return redirect()->to('suratkeluar');
     }
 
     //Riwayat Surat Keluar

@@ -42,7 +42,7 @@
             <?php endif; ?>
             <div class="card">
                 <div class="card-header">
-                    <h5>Balas Surat</h5>
+                    <h5>Tambah Surat</h5>
                 </div>
                 <form class="form theme-form" action="" method="post" enctype="multipart/form-data">
                     <?= csrf_field(); ?>
@@ -50,7 +50,7 @@
                         <div class="row">
                             <div class="col">
                                 <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Pilih Jenis Balas</label>
+                                    <label class="col-sm-3 col-form-label">Pilih</label>
                                     <div class="col-sm-9">
                                         <select name="jenis_balas" id="jenis_balas" class="form-control">
                                             <option value="">-- Pilih Surat --</option>
@@ -161,7 +161,7 @@
             <!-- Untuk manual -->
             <div class="card" id="form_manual" style="display: none;">
                 <div class="card-header">
-                    <h5>Balas Surat Manual</h5>
+                    <h5>Tambah Surat Manual</h5>
                 </div>
                 <form class="form theme-form" action="<?= base_url('surat-keluar/simpan-manual') ?>" method="post" enctype="multipart/form-data">
                     <?= csrf_field(); ?>
