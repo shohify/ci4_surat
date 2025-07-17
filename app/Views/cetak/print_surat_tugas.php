@@ -206,7 +206,7 @@
                 <td> : <?= $jam_tugas ?></td>
             </tr>
             <tr>
-                <td>&nbsp;&nbsp;&nbsp; a. Tanggal & Jam Kembali</td>
+                <td>&nbsp;&nbsp;&nbsp; e. Tanggal & Jam Kembali</td>
                 <td> : <?= tanggal_indo($tgl_kembali) ?> Jam <?= $jam_kembali ?></td>
             </tr>
 
