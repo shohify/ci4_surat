@@ -222,7 +222,7 @@
                             <div class="col">
                                 <div class="mb-3">
                                     <label class="form-label">Catatan</label>
-                                    <textarea class="form-control" name="catatan_dirops" id="catatan_dirops"></textarea>
+                                    <textarea class="form-control" name="catatan_dirut" id="catatan_dirut"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -299,7 +299,7 @@
     });
 </script>
 
-
+<!-- Form action -->
 <script>
     function submitFormAction(actionType) {
         let form = document.getElementById('form-disposisi');

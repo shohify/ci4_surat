@@ -40,107 +40,136 @@
             <?php if (session()->getFlashdata('alert')): ?>
                 <div class="error" data-error="<?= session()->getFlashdata('alert') ?>"></div>
             <?php endif; ?>
+            <div class="card">
+                <div class="card-header">
+                    <h5>Catatan</h5>
+                </div>
+                <?php foreach ($suratkeluars as $surat) : ?>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Catatan Kadiv</label>
+                                    <div class="col-sm-9">
+                                        <textarea name="catatan_kadiv" id="catatan_kadiv" class="form-control" rows="3"><?= $surat->catatan_kadiv; ?></textarea>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Catatan Dirops</label>
+                                    <div class="col-sm-9">
+                                        <textarea name="catatan_dirops" id="catatan_dirops" class="form-control" rows="3"><?= $surat->catatan_dirops; ?></textarea>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Catatan Dirut</label>
+                                    <div class="col-sm-9">
+                                        <textarea name="catatan_dirut" id="catatan_dirut" class="form-control" rows="3"><?= $surat->catatan_dirut; ?></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
 
             <div class="card">
                 <div class="card-header">
                     <h5>Edit Surat</h5>
                 </div>
-                <?php foreach ($suratkeluars as $surat) : ?>
-                    <form class="form theme-form" method="POST" action="<?= base_url('surat-keluar/update/' . $surat->id_surat_keluar) ?>" enctype="multipart/form-data">
-                        <?= csrf_field(); ?>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Nomor Surat</label>
-                                        <div class="col-sm-9">
-                                            <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" value="<?= $surat->no_surat; ?>" required>
-                                        </div>
+                <form class="form theme-form" method="POST" action="<?= base_url('surat-keluar/update/' . $surat->id_surat_keluar) ?>" enctype="multipart/form-data">
+                    <?= csrf_field(); ?>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Nomor Surat</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" value="<?= $surat->no_surat; ?>" required>
                                     </div>
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Tanggal Surat</label>
-                                        <div class="col-sm-9">
-                                            <input class="form-control digits" type="date" id="tgl_surat" name="tgl_surat" value="<?= $surat->tgl_surat; ?>" required>
-                                        </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Tanggal Surat</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control digits" type="date" id="tgl_surat" name="tgl_surat" value="<?= $surat->tgl_surat; ?>" required>
                                     </div>
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Lampiran</label>
-                                        <div class="col-sm-9">
-                                            <input class="form-control" type="text" id="lampiran" name="lampiran" placeholder="Lampiran" value="<?= $surat->lampiran; ?>" required>
-                                        </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Lampiran</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="lampiran" name="lampiran" placeholder="Lampiran" value="<?= $surat->lampiran; ?>" required>
                                     </div>
-                                    <div class="mb-3 row">
-                                        <small class="ml-3" style="color:red; font-size:17px;">* File lampiran opotional, diisi jika ada lampiran*</small>
-                                        <label class="col-sm-3 col-form-label">File Lampiran</label>
-                                        <div class="col-sm-9">
-                                            <input class="form-control" type="file" id="file_lampiran" name="file_lampiran">
-                                        </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <small class="ml-3" style="color:red; font-size:17px;">* File lampiran opotional, diisi jika ada lampiran*</small>
+                                    <label class="col-sm-3 col-form-label">File Lampiran</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="file" id="file_lampiran" name="file_lampiran">
                                     </div>
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Perihal</label>
-                                        <div class="col-sm-9">
-                                            <input class="form-control" type="text" id="perihal" name="perihal" placeholder="Perihal" value="<?= $surat->perihal; ?>" required>
-                                        </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Perihal</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="perihal" name="perihal" placeholder="Perihal" value="<?= $surat->perihal; ?>" required>
                                     </div>
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Prioritas</label>
-                                        <div class="col-sm-9">
-                                            <select class="js-example-basic-single col-sm-12" id="prioritas" name="prioritas">
-                                                <option value="">-- Pilih Prioritas --</option>
-                                                <option value="biasa">Biasa</option>
-                                                <option value="segera">Segera</option>
-                                                <option value="mendesak">Mendesak</option>
-                                            </select>
-                                        </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Prioritas</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="prioritas" name="prioritas">
+                                            <option value="">-- Pilih Prioritas --</option>
+                                            <option value="biasa">Biasa</option>
+                                            <option value="segera">Segera</option>
+                                            <option value="mendesak">Mendesak</option>
+                                        </select>
                                     </div>
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Klien</label>
-                                        <div class="col-sm-9">
-                                            <select class="js-example-basic-single col-sm-12" id="klien_id" name="klien_id">
-                                                <option value="">-- Pilih Klien --</option>
-                                                <?php foreach ($kliens as $klien): ?>
-                                                    <option value="<?= $klien->id_klien ?>" <?= ($klien->id_klien == $surat->klien_id) ? 'selected' : '' ?> data-nama="<?= $klien->nama_klien ?>">
-                                                        <?= $klien->no_klien . ' - ' . $klien->nama_klien ?></option>
-                                                <?php endforeach; ?>
-                                            </select>
-                                        </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Klien</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="klien_id" name="klien_id">
+                                            <option value="">-- Pilih Klien --</option>
+                                            <?php foreach ($kliens as $klien): ?>
+                                                <option value="<?= $klien->id_klien ?>" <?= ($klien->id_klien == $surat->klien_id) ? 'selected' : '' ?> data-nama="<?= $klien->nama_klien ?>">
+                                                    <?= $klien->no_klien . ' - ' . $klien->nama_klien ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
                                     </div>
-                                    <input type="hidden" name="nama_klien" id="nama_klien">
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Tempat</label>
-                                        <div class="col-sm-9">
-                                            <input class="form-control" type="text" id="tempat" name="tempat" placeholder="Tempat" value="<?= $surat->tempat; ?>">
-                                        </div>
+                                </div>
+                                <input type="hidden" name="nama_klien" id="nama_klien">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Tempat</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="tempat" name="tempat" placeholder="Tempat" value="<?= $surat->tempat; ?>">
                                     </div>
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Penerbit</label>
-                                        <div class="col-sm-9">
-                                            <select class="js-example-basic-single col-sm-12" id="penerbit_id" name="penerbit_id" required>
-                                                <option value="">-- Pilih Penerbit --</option>
-                                                <?php foreach ($pejabats as $pejabat): ?>
-                                                    <option value="<?= $pejabat->id_karyawan ?>" <?= ($pejabat->id_karyawan == $surat->penerbit_id) ? 'selected' : '' ?>>
-                                                        <?= $pejabat->nama_lengkap . ' (' . $pejabat->nama_jabatan . ')'; ?>
-                                                    </option>
-                                                <?php endforeach; ?>
-                                            </select>
-                                        </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Penerbit</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="penerbit_id" name="penerbit_id" required>
+                                            <option value="">-- Pilih Penerbit --</option>
+                                            <?php foreach ($pejabats as $pejabat): ?>
+                                                <option value="<?= $pejabat->id_karyawan ?>" <?= ($pejabat->id_karyawan == $surat->penerbit_id) ? 'selected' : '' ?>>
+                                                    <?= $pejabat->nama_lengkap . ' (' . $pejabat->nama_jabatan . ')'; ?>
+                                                </option>
+                                            <?php endforeach; ?>
+                                        </select>
                                     </div>
-                                    <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Konten Surat</label>
-                                        <div class="col-sm-9">
-                                            <textarea name="konten" id="konten" class="form-control"><?= $surat->konten; ?></textarea>
-                                        </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Konten Surat</label>
+                                    <div class="col-sm-9">
+                                        <textarea name="konten" id="konten" class="form-control"><?= $surat->konten; ?></textarea>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="card-footer text-end">
-                            <div class="col-sm-9 offset-sm-3">
-                                <button class="btn btn-primary" type="submit">Submit</button>
-                            </div>
+                    </div>
+                    <div class="card-footer text-end">
+                        <div class="col-sm-9 offset-sm-3">
+                            <button class="btn btn-primary" type="submit">Submit</button>
                         </div>
-                    </form>
-                <?php endforeach; ?>
+                    </div>
+                </form>
+            <?php endforeach; ?>
             </div>
         </div>
     </div>

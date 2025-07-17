@@ -238,7 +238,7 @@
                             <div class="col">
                                 <div class="mb-3">
                                     <label class="form-label">Catatan</label>
-                                    <textarea class="form-control" name="catatan_dirops" id="catatan_dirops"></textarea>
+                                    <textarea class="form-control" name="catatan_kadiv" id="catatan_kadiv"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -348,7 +348,7 @@
         if (actionType === 'disposisi-atas') {
             form.action = '/kadiv/surat-keluar/disposisi';
         } else if (actionType === 'catatan') {
-            form.action = '/kadiv/surat-kelaur/catatan';
+            form.action = '/kadiv/surat-keluar/catatan';
         } else if (actionType === 'approve') {
             form.action = '/kadiv/surat-keluar/approve';
         }

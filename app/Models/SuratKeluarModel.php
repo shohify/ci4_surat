@@ -192,10 +192,31 @@ class SuratKeluarModel extends Model
         return $query->getResult();
     }
 
+    //Disposisi
     public function disposisi($id_surat)
     {
         $query = "UPDATE surat_keluar SET progres='proses approve'   where id_surat_keluar=$id_surat";
         return $this->db->query($query);
+    }
+
+
+    //CATATAN
+    public function updateCatatanKadiv($id, $catatan_kadiv)
+    {
+        $query = "UPDATE surat_keluar SET catatan_kadiv = ? , progres = 'revisi-1' WHERE id_surat_keluar = $id";
+        return $this->db->query($query, [$catatan_kadiv]);
+    }
+
+    public function updateCatatanDirops($id, $catatan_dirops)
+    {
+        $query = "UPDATE surat_keluar SET catatan_dirops = ? , progres = 'revisi-2' WHERE id_surat_keluar = $id";
+        return $this->db->query($query, [$catatan_dirops]);
+    }
+
+    public function updateCatatanDirut($id, $catatan_dirut)
+    {
+        $query = "UPDATE surat_keluar SET catatan_dirut = ? , progres = 'revisi-3' WHERE id_surat_keluar = $id";
+        return $this->db->query($query, [$catatan_dirut]);
     }
 
     //DATA KLIEN

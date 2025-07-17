@@ -62,6 +62,9 @@ if (!function_exists('formatProgresSuratKeluar')) {
             'proses approve' => '<span class="badge badge-info">Proses Approve</span>',
             'approve' => '<span class="badge badge-success">Approve</span>',
             'finish' => '<span class="badge badge-success">Finish</span>',
+            'revisi-1' => '<span class="badge badge-warning">Revisi 1</span>',
+            'revisi-2' => '<span class="badge badge-warning">Revisi 2</span>',
+            'revisi-3' => '<span class="badge badge-warning">Revisi 3</span>',
             default => '<span class="badge badge-danger">-</span>',
         };
     }

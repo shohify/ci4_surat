@@ -15,4 +15,11 @@ class DisposisiSuratKeluarModel extends Model
         'surat_keluar_id',
         'user_id',
     ];
+
+    public function hapus($id)
+    {
+        return $this->db->table('disposisi_surat_keluar')
+            ->where('surat_keluar_id', $id)
+            ->delete();
+    }
 }

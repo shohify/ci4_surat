@@ -134,6 +134,7 @@ $routes->group('kadiv', ['filter' => 'role:kadiv', 'filter' => 'login'], functio
 
     // Surat Keluar
     $routes->get('surat-keluar', 'Kadiv\SuratKeluar::index');
+    $routes->post('surat-keluar/catatan', 'Kadiv\SuratKeluar::catatan');
     $routes->post('surat-keluar/disposisi', 'Kadiv\SuratKeluar::disposisi');
     $routes->post('surat-keluar/approve', 'Kadiv\SuratKeluar::approve');
 
@@ -159,6 +160,7 @@ $routes->group('dirops', ['filter' => 'role:dirops', 'filter' => 'login'], funct
 
     // Surat Keluar
     $routes->get('surat-keluar', 'Dirops\SuratKeluar::index');
+    $routes->post('surat-keluar/catatan', 'Dirops\SuratKeluar::catatan');
     $routes->post('surat-keluar/disposisi', 'Dirops\SuratKeluar::disposisi');
     $routes->post('surat-keluar/approve', 'Dirops\SuratKeluar::approve');
 
@@ -174,6 +176,7 @@ $routes->group('dirut', ['filter' => 'role:dirut', 'filter' => 'login'], functio
 
     // Surat Keluar
     $routes->get('surat-keluar', 'Dirut\SuratKeluar::index');
+    $routes->post('surat-keluar/catatan', 'Dirut\SuratKeluar::catatan');
     $routes->post('surat-keluar/approve', 'Dirut\SuratKeluar::approve');
 
     // Surat Tugas

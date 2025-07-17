@@ -32,6 +32,52 @@ class SuratKeluar extends BaseController
         return view('dirops/surat_keluar/index', $data);
     }
 
+    public function catatan()
+    {
+        $validation = \Config\Services::validation();
+        $validation->setRules([
+            'catatan_dirops' => 'required'
+        ]);
+
+        if (!$validation->withRequest($this->request)->run()) {
+            return redirect()
+                ->to(base_url('dirops/surat-keluar'))
+                ->with('alert', 'Catatan wajib diisi');
+        }
+
+        // Ambil input
+        $id = $this->request->getPost('id_surat_keluar');
+        $catatan = $this->request->getPost('catatan_dirops');
+
+        // Update catatan pada surat keluar
+        $this->suratKeluarModel->updateCatatanDirops($id, $catatan);
+        // Hapus disposisi surat keluar
+        $this->disposisiSuratKeluarModel->hapus($id);
+
+        // Ambil data user dari session
+        $session = session();
+        $user_id = $session->get('id_user');
+        // $namaUser = $session->get('nama_user');
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+
+        // Buat riwayat surat keluar
+        $this->riwayatSuratKeluarModel->save([
+            'surat_keluar_id' => $id,
+            'keterangan'      => 'Surat Keluar diberi catatan oleh Dirops',
+            'created_at'      => $now,
+            'user_id'         => $user_id,
+        ]);
+
+        // Log user
+        // $details = sprintf('%s memberikan catatan: "%s" pada surat keluar', $namaUser, $catatanKadiv);
+        // log_user($userId, 'create', $details);
+
+        return redirect()
+            ->to('dirops/surat-keluar')
+            ->with('pesan', 'Berhasil beri catatan');
+    }
+
     public function disposisi()
     {
         $validation = \Config\Services::validation();
@@ -91,10 +137,10 @@ class SuratKeluar extends BaseController
         //     'created_at'     => date('Y-m-d H:i:s')
         // ]);
 
-        kirim_notif_disposisi_surat_keluar(
-            $id_user,
-            $id_surat
-        );
+        // kirim_notif_disposisi_surat_keluar(
+        //     $id_user,
+        //     $id_surat
+        // );
 
         session()->setFlashdata('pesan',  'Berhasil disposisi!');
         return redirect()->to(base_url('/dirops/surat-keluar'));
@@ -160,11 +206,11 @@ class SuratKeluar extends BaseController
 
         // // Log user
         // log_user($userId, 'approve', "$namaUser ($role) menyetujui surat keluar");
-        kirim_notif_surat_keluar_ke_klien(
-            $surat['no_surat'],
-            $surat['perihal'],
-            $surat['klien_id'],
-        );
+        // kirim_notif_surat_keluar_ke_klien(
+        //     $surat['no_surat'],
+        //     $surat['perihal'],
+        //     $surat['klien_id'],
+        // );
 
         session()->setFlashdata('pesan', 'Berhasil approve surat.');
         return redirect()->to(base_url('dirops/surat-keluar'));

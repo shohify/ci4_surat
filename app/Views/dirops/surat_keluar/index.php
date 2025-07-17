@@ -339,6 +339,7 @@
 </script>
 
 
+<!-- form action -->
 <script>
     function submitFormAction(actionType) {
         let form = document.getElementById('form-disposisi');
@@ -347,7 +348,7 @@
         if (actionType === 'disposisi-atas') {
             form.action = '/dirops/surat-keluar/disposisi';
         } else if (actionType === 'catatan') {
-            form.action = '/dirops/surat-kelaur/catatan';
+            form.action = '/dirops/surat-keluar/catatan';
         } else if (actionType === 'approve') {
             form.action = '/dirops/surat-keluar/approve';
         }
