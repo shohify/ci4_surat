@@ -219,6 +219,15 @@ if (!function_exists('formatAksiSuratKeluar2')) {
                         </a>
                     </li>';
         }
+        //Edit Manual
+        if ($row->jenis_surat == 'manual') {
+            $dropdown .= '
+                    <li>
+                        <a class="dropdown-item" href="surat-keluar/edit-surat/' . $row->id_surat_keluar . '">
+                            <i class="icon-pencil-alt"></i> Edit
+                        </a>
+                    </li>';
+        }
         // Riwayat
         $dropdown .= '
             <li>
