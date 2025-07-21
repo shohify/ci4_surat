@@ -103,32 +103,51 @@ class Export extends BaseController
         <hr>
     ");
 
-        // Footer
         $mpdf->SetHTMLFooter("
-        <hr style='margin: 5px 0;'>
-        <table style='font-size: 10px; margin-top: -10px;'>
+    <div style='margin: 0; padding: 0;'>
+        <hr style='margin: 0; padding: 0;'> <!-- Hapus margin agar nempel ke atas -->
+
+        <table style='width: 100%; margin: 0; padding: 0; border: none;'>
             <tr>
-                <td style='text-align: left; padding-right: 10px;'>
-                    <b>Jalan Gerilya Tengah, Komplek Perum Griya Karang Indah Blok B4-5</b><br>
-                    Purwokerto, Jawa Tengah 53142<br>
-                    Telepon: (0281) 623 789 | Fax: (0281) 657 789<br>
-                    Email: official@msodc.co.id | Website: <a href='http://www.msodc.co.id'>www.msodc.co.id</a>
+                <!-- Logo bagian kiri -->
+                <td style='width: 60%; text-align: left; vertical-align: top; padding: 0; margin: 0;'>
+                    <div style='margin: 0; padding: 0;'>
+                        <img src='assets/logo_produk_mso/MBS ONLINE.png' style='height: 60px; margin-right: 5px; vertical-align: middle;'>
+                        <img src='assets/logo_produk_mso/MOBILE BANKING.png' style='height: 60px; margin-right: 5px; vertical-align: middle;'>
+                        <img src='assets/logo_produk_mso/API GATEWAY.png' style='height: 60px; margin-right: 5px; vertical-align: middle;'>
+                        <img src='assets/logo_produk_mso/VA.png' style='height: 60px; margin-right: 5px; vertical-align: middle;'>
+                        <img src='assets/logo_produk_mso/Onemitra Pay.png' style='height: 60px; vertical-align: middle;'>
+                    </div>
                 </td>
-                <td style='text-align: right; padding-left: 10px;'>
-                    <table border='1' style='border-collapse: collapse; width: 100%; text-align: center;'>
-                        <tr>
-                            <td colspan='3' style='height: 20px; font-weight: bold;'>Paraf</td>
-                        </tr>
-                        <tr>
-                            <td style='height: 30px;'></td>
-                            <td style='height: 30px;'></td>
-                            <td style='height: 30px;'></td>
-                        </tr>
+
+                <!-- Alamat bagian kanan -->
+                <td style='width: 72%; text-align: right; vertical-align: top; padding: 0; margin: 0;'>
+                    <table style='text-align: left; padding: 0; margin: 0; border: none;'>
+                        <tr><td style='padding: 0;'><b>Jalan Gerilya Tengah, Komplek Perum Griya Karang Indah Blok B4-5</b></td></tr>
+                        <tr><td style='padding: 0;'>Purwokerto, Jawa Tengah 53142</td></tr>
+                        <tr><td style='padding: 0;'>Telepon: (0281) 623 789 | Fax: (0281) 657 789</td></tr>
+                        <tr><td style='padding: 0;'>Email: official@msodc.co.id | Website: <a href='http://www.msodc.co.id'>www.msodc.co.id</a></td></tr>
                     </table>
                 </td>
+                <!-- Baris terpisah untuk kolom paraf -->
+                <tr>
+                    <td colspan='2' style='text-align: right; padding-top: 10px;'>
+                        <table border='1' style='border-collapse: collapse; text-align: center; width: 200px; float: right;'>
+                            <tr>
+                                <td colspan='3' style='height: 20px; font-weight: bold;'>Paraf</td>
+                            </tr>
+                            <tr>
+                                <td style='height: 30px; width: 33.33%;'></td>
+                                <td style='height: 30px; width: 33.33%;'></td>
+                                <td style='height: 30px; width: 33.33%;'></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
             </tr>
         </table>
-    ");
+    </div>
+");
 
         // Konten utama (HTML untuk isi surat)
         $html = view('cetak/print_backdate', [
@@ -212,32 +231,51 @@ class Export extends BaseController
         <hr>
     ");
 
-        // Mengatur footer
         $mpdf->SetHTMLFooter("
-        <hr style='margin: 5px 0;'> <!-- Sesuaikan jarak atas dan bawah garis -->
-        <table style='font-size: 10px; margin-top: -10px;'> <!-- Kurangi jarak tabel dari garis -->
+    <div style='margin: 0; padding: 0;'>
+        <hr style='margin: 0; padding: 0;'> <!-- Hapus margin agar nempel ke atas -->
+
+        <table style='width: 100%; margin: 0; padding: 0; border: none;'>
             <tr>
-                <td style='text-align: left; padding-right: 10px;'>
-                    <b>Jalan Gerilya Tengah, Komplek Perum Griya Karang Indah Blok B4-5</b><br>
-                    Purwokerto, Jawa Tengah 53142<br>
-                    Telepon: (0281) 623 789 | Fax: (0281) 657 789<br>
-                    Email: official@msodc.co.id | Website: <a href='http://www.msodc.co.id'>www.msodc.co.id</a>
+                <!-- Logo bagian kiri -->
+                <td style='width: 60%; text-align: left; vertical-align: top; padding: 0; margin: 0;'>
+                    <div style='margin: 0; padding: 0;'>
+                        <img src='assets/logo_produk_mso/MBS ONLINE.png' style='height: 60px; margin-right: 5px; vertical-align: middle;'>
+                        <img src='assets/logo_produk_mso/MOBILE BANKING.png' style='height: 60px; margin-right: 5px; vertical-align: middle;'>
+                        <img src='assets/logo_produk_mso/API GATEWAY.png' style='height: 60px; margin-right: 5px; vertical-align: middle;'>
+                        <img src='assets/logo_produk_mso/VA.png' style='height: 60px; margin-right: 5px; vertical-align: middle;'>
+                        <img src='assets/logo_produk_mso/Onemitra Pay.png' style='height: 60px; vertical-align: middle;'>
+                    </div>
                 </td>
-                <td style='text-align: right; padding-left: 10px;'>
-                    <table border='1' style='border-collapse: collapse; width: 100%; text-align: center;'>
-                        <tr>
-                            <td colspan='3' style='height: 20px; font-weight: bold;'>Paraf</td>
-                        </tr>
-                        <tr>
-                            <td style='height: 30px;'></td>
-                            <td style='height: 30px;'></td>
-                            <td style='height: 30px;'></td>
-                        </tr>
+
+                <!-- Alamat bagian kanan -->
+                <td style='width: 72%; text-align: right; vertical-align: top; padding: 0; margin: 0;'>
+                    <table style='text-align: left; padding: 0; margin: 0; border: none;'>
+                        <tr><td style='padding: 0;'><b>Jalan Gerilya Tengah, Komplek Perum Griya Karang Indah Blok B4-5</b></td></tr>
+                        <tr><td style='padding: 0;'>Purwokerto, Jawa Tengah 53142</td></tr>
+                        <tr><td style='padding: 0;'>Telepon: (0281) 623 789 | Fax: (0281) 657 789</td></tr>
+                        <tr><td style='padding: 0;'>Email: official@msodc.co.id | Website: <a href='http://www.msodc.co.id'>www.msodc.co.id</a></td></tr>
                     </table>
                 </td>
+                <!-- Baris terpisah untuk kolom paraf -->
+                <tr>
+                    <td colspan='2' style='text-align: right; padding-top: 10px;'>
+                        <table border='1' style='border-collapse: collapse; text-align: center; width: 200px; float: right;'>
+                            <tr>
+                                <td colspan='3' style='height: 20px; font-weight: bold;'>Paraf</td>
+                            </tr>
+                            <tr>
+                                <td style='height: 30px; width: 33.33%;'></td>
+                                <td style='height: 30px; width: 33.33%;'></td>
+                                <td style='height: 30px; width: 33.33%;'></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
             </tr>
         </table>
-    ");
+    </div>
+");
 
 
         // Konten utama dokumen
