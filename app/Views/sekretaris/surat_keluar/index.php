@@ -200,7 +200,7 @@
                 if (response.pdf) {
                     // 2. Siapkan konten modal, TAPI JANGAN TAMPILKAN DULU
                     $('#previewModal .modal-body').html(
-                        `<embed src="data:application/pdf;base64,${response.pdf}" type="application/pdf" width="100%" height="500px">`
+                        `<iframe src="data:application/pdf;base64,${response.pdf}" type="application/pdf" width="100%" height="500px">`
                     );
                     $('#download-pdf').attr('href', `data:application/pdf;base64,${response.pdf}`);
                     $('#download-pdf').attr('download', response.filename);
