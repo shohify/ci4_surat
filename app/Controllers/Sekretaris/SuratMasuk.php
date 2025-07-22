@@ -156,8 +156,10 @@ class SuratMasuk extends BaseController
             }
             if (!in_array($file_lampiran->getMimeType(), [
                 'application/pdf',
-                'application/zip',
-                'application/rar',
+                'application/X-zip',
+                // 'application/x-zip-compressed',
+                'application/x-rar',
+                // 'application/x-rar-compressed',
                 'image/jpg',
                 'image/jpeg',
                 'image/png',
