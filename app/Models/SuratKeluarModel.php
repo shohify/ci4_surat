@@ -323,7 +323,7 @@ class SuratKeluarModel extends Model
         $builder = $this->db->table('surat_keluar');
         $builder->select('surat_keluar.*, klien.nama_klien');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
-        $builder->orderBy('surat_keluar.tgl_surat', 'ASC');
+        $builder->orderBy('surat_keluar.tgl_surat', 'DESC');
 
         // Filter berdasarkan rentang tanggal
         if (!empty($tanggal_awal) && !empty($tanggal_akhir)) {
@@ -349,7 +349,7 @@ class SuratKeluarModel extends Model
         $builder = $this->db->table('surat_keluar');
         $builder->select('surat_keluar.*, klien.nama_klien');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
-        $builder->orderBy('surat_keluar.tgl_surat', 'ASC');
+        $builder->orderBy('surat_keluar.tgl_surat', 'DESC');
 
         if (!empty($nama_klien)) {
             $builder->like('klien.nama_klien', $nama_klien);

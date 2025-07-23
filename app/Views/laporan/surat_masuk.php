@@ -151,7 +151,6 @@
                                 <tr>
                                     <th>No</th>
                                     <th>File</th>
-                                    <th>Tgl Terima</th>
                                     <th>Tgl Surat</th>
                                     <th>No Surat</th>
                                     <th>BPR/Klien</th>
@@ -159,6 +158,7 @@
                                     <th>Status</th>
                                     <th>Progres</th>
                                     <th>Status Balas</th>
+                                    <th>Tgl Terima</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -248,9 +248,6 @@
                     searchable: false
                 },
                 {
-                    data: 'tgl_terima'
-                },
-                {
                     data: 'tgl_surat'
                 },
                 {
@@ -270,6 +267,9 @@
                 },
                 {
                     data: 'status_balas'
+                },
+                {
+                    data: 'tgl_terima'
                 },
                 {
                     data: 'aksi',

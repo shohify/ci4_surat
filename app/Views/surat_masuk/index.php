@@ -120,7 +120,7 @@
                                                 <span>Tidak ada file</span>
                                             <?php endif; ?>
                                         </td>
-                                        <td><?= $suratmasuk->tgl_surat; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($suratmasuk->tgl_surat)); ?></td>
                                         <td><?= $suratmasuk->no_surat; ?></td>
                                         <td><?= $suratmasuk->nama_klien; ?></td>
                                         <td><?= $suratmasuk->perihal; ?></td>
