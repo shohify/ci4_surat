@@ -146,19 +146,21 @@
                                                     <i class="icon-settings"></i> Aksi
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                            href=""
-                                                            data-bs-toggle="modal"
-                                                            data-original-title="test"
-                                                            data-bs-target="#modal-disposisi"
-                                                            data-id_surat_masuk="<?= $suratmasuk->id_surat_masuk; ?>"
-                                                            data-tgl_surat="<?= $suratmasuk->tgl_surat; ?>"
-                                                            data-no_surat="<?= $suratmasuk->no_surat; ?>"
-                                                            data-perihal="<?= $suratmasuk->perihal; ?>">
-                                                            <i class="icon-pencil-alt"></i> Disposisi
-                                                        </a>
-                                                    </li>
+                                                    <?php if ($suratmasuk->status_disposisi_dirut == 'belum disposisi') : ?>
+                                                        <li>
+                                                            <a class="dropdown-item"
+                                                                href=""
+                                                                data-bs-toggle="modal"
+                                                                data-original-title="test"
+                                                                data-bs-target="#modal-disposisi"
+                                                                data-id_surat_masuk="<?= $suratmasuk->id_surat_masuk; ?>"
+                                                                data-tgl_surat="<?= $suratmasuk->tgl_surat; ?>"
+                                                                data-no_surat="<?= $suratmasuk->no_surat; ?>"
+                                                                data-perihal="<?= $suratmasuk->perihal; ?>">
+                                                                <i class="icon-pencil-alt"></i> Disposisi
+                                                            </a>
+                                                        </li>
+                                                    <?php endif; ?>
                                                     <li>
                                                         <a class="dropdown-item" href="/riwayat/surat-masuk/<?= $suratmasuk->id_surat_masuk; ?>">
                                                             <i class="icon-arrow-circle-left"></i> Riwayat
