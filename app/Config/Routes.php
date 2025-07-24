@@ -137,6 +137,7 @@ $routes->group('kadiv', ['filter' => 'role:kadiv', 'filter' => 'login'], functio
     $routes->post('surat-keluar/catatan', 'Kadiv\SuratKeluar::catatan');
     $routes->post('surat-keluar/disposisi', 'Kadiv\SuratKeluar::disposisi');
     $routes->post('surat-keluar/approve', 'Kadiv\SuratKeluar::approve');
+    $routes->post('surat-keluar/update-status', 'Kadiv\SuratKeluar::update_status');
 
     $routes->get('surat-tugas', 'SuratTugas::index');
     $routes->get('surat-tugas/generate-nomor-surat', 'SuratTugas::generate_nomor_surat');
@@ -163,6 +164,7 @@ $routes->group('dirops', ['filter' => 'role:dirops', 'filter' => 'login'], funct
     $routes->post('surat-keluar/catatan', 'Dirops\SuratKeluar::catatan');
     $routes->post('surat-keluar/disposisi', 'Dirops\SuratKeluar::disposisi');
     $routes->post('surat-keluar/approve', 'Dirops\SuratKeluar::approve');
+    $routes->post('surat-keluar/update-status', 'Dirops\SuratKeluar::update_status');
 
     // Surat Tugas
     $routes->get('surat-tugas', 'Dirops\SuratTugas::index');

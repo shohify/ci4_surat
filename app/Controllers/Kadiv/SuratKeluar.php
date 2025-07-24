@@ -79,6 +79,7 @@ class SuratKeluar extends BaseController
 
     public function disposisi()
     {
+        $id_surat = $this->request->getPost('id_surat_keluar');
         $validation = \Config\Services::validation();
         $validation->setRules([
             'id_surat_keluar' => 'required',
@@ -89,19 +90,25 @@ class SuratKeluar extends BaseController
             ],
         ]);
 
+        $surat = $this->suratKeluarModel->find($id_surat);
+
         if (!$validation->withRequest($this->request)->run()) {
             $errors = $validation->getErrors();
             session()->setFlashdata('alert', implode(' ', $errors));
             return redirect()->to(base_url('/kadiv/surat-keluar'))->withInput();
         }
 
-        $id_surat = $this->request->getPost('id_surat_keluar');
+        if ($surat->status == 'belum dibaca') {
+            session()->setFlashdata('alert', 'Disposisi gagal, harap baca surat terlebih dahulu dengan klik preview.');
+            return redirect()->to(base_url('/kadiv/surat-keluar'));
+        }
+
         $id_user = $this->request->getPost('namadirops');
 
         // Ambil user;
         $user = $this->userModel->find($id_user);
         if (!$user) {
-            session()->setFlashdata('error', 'User tidak ditemukan.');
+            session()->setFlashdata('alert', 'User tidak ditemukan.');
             return redirect()->to(base_url('/kadiv/surat-keluar'));
         }
 
@@ -113,7 +120,7 @@ class SuratKeluar extends BaseController
 
         $this->disposisiSuratKeluarModel->insert($data);
 
-        // Update status surat masuk
+        // Diposisisi
         $this->suratKeluarModel->disposisi($id_surat);
 
 
@@ -197,15 +204,6 @@ class SuratKeluar extends BaseController
         ];
         $this->riwayatSuratKeluarModel->insert($riwayat);
 
-        // Simpan riwayat
-        // $this->riwayatSuratKeluarModel->save([
-        //     'surat_keluar_id' => $id_surat,
-        //     'status'          => 'Approved',
-        //     'keterangan'      => "Disetujui oleh $role",
-        //     'created_at'      => $now,
-        //     'user_id'         => $userId,
-        // ]);
-
         // // Log user
         // log_user($userId, 'approve', "$namaUser ($role) menyetujui surat keluar");
 
@@ -217,5 +215,49 @@ class SuratKeluar extends BaseController
 
         session()->setFlashdata('pesan', 'Berhasil approve surat.');
         return redirect()->to(base_url('kadiv/surat-keluar'));
+    }
+
+    public function update_status()
+    {
+        // Ambil ID dari request
+        $id = $this->request->getPost('id_surat_keluar');
+
+        if ($id) {
+            $model = new SuratKeluarModel();
+
+            $suratKeluar = $model->find($id);
+
+            // Cek jika status surat belum "sudah dibaca"
+            if ($suratKeluar->status !== 'sudah dibaca') {
+                // Update status surat menjadi "sudah dibaca"
+                $update = $model->update($id, ['status' => 'sudah dibaca']);
+
+                if ($update) {
+                    //riwayat surat
+                    $id_user = session()->get('id_user');
+                    date_default_timezone_set('Asia/Jakarta');
+                    $created_at = date('Y-m-d H:i:s');
+                    $riwayatData = [
+                        'surat_keluar_id' => $id,
+                        'keterangan' => 'Surat Keluar telah dibaca oleh Kadiv',
+                        'created_at' => $created_at,
+                        'user_id' => $id_user,
+                    ];
+                    $this->riwayatSuratKeluarModel->save($riwayatData);
+
+                    // //log user
+                    // $details = $nama_user . ' telah membaca surat keluar';
+                    // $action = 'dibaca';
+
+                    // log_user($id_user, $action, $details);
+
+                    return $this->response->setJSON(['success' => true]);
+                }
+            } else {
+                // Jika status sudah "sudah dibaca", kembalikan response success tanpa menambahkan riwayat dan log
+                return $this->response->setJSON(['success' => true, 'message' => 'Status surat sudah dibaca.']);
+            }
+        }
+        return $this->response->setJSON(['success' => false, 'message' => 'Gagal memperbarui status surat.']);
     }
 }

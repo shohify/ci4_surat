@@ -22,4 +22,11 @@ class DisposisiSuratKeluarModel extends Model
             ->where('surat_keluar_id', $id)
             ->delete();
     }
+
+    public function sudahDisposisi($idSurat, $idUser): bool
+    {
+        return $this->where('surat_keluar_id', $idSurat)
+            ->where('user_id', $idUser)
+            ->countAllResults() > 0;
+    }
 }

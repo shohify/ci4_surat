@@ -78,7 +78,7 @@
                                     <th>No Surat</th>
                                     <th>Bpr/Klien</th>
                                     <th>Perihal</th>
-                                    <!-- <th>Status</th> -->
+                                    <th>Status</th>
                                     <th>Progres</th>
                                     <th>Action</th>
                                 </tr>
@@ -94,6 +94,14 @@
                                         <td><?= $suratkeluar->no_surat; ?></td>
                                         <td><?= $suratkeluar->nama_klien; ?></td>
                                         <td><?= $suratkeluar->perihal; ?></td>
+                                        <td class="status">
+                                            <?php if ($suratkeluar->status == 'belum dibaca') : ?>
+                                                <span class="badge rounded-pill badge-danger">Belum Dibaca</span>
+                                            <?php elseif ($suratkeluar->status == 'sudah dibaca') : ?>
+                                                <span class="badge rounded-pill badge-success">Sudah dibaca</span>
+                                            <?php else : ?>
+                                            <?php endif; ?>
+                                        </td>
                                         <td>
                                             <?php if ($suratkeluar->progres == 'proses draft') : ?>
                                                 <span class="badge rounded-pill badge-info">Proses Draft</span>
@@ -424,6 +432,37 @@
     // 4. Sembunyikan loader setelah modal benar-benar ditampilkan
     $('#previewModal').on('shown.bs.modal', function() {
         $('#lottie-loader-overlay').addClass('hidden');
+    });
+
+    // Update status surat keluar
+    $(document).on('click', '.preview', function(e) {
+        e.preventDefault();
+
+        // Ambil ID dan tipe
+        var suratKeluarId = $(this).data('id_surat_keluar');
+
+        // Pastikan hanya memproses tipe 'keluar'
+        $.ajax({
+            url: '<?= base_url('kadiv/surat-keluar/update-status') ?>',
+            type: 'POST',
+            data: {
+                id_surat_keluar: suratKeluarId
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert('Berhasil membaca surat.');
+
+                    // Update badge hanya pada tabel surat keluar
+                    var row = $('a[data-id_surat_keluar="' + suratKeluarId + '"]').closest('tr');
+                    row.find('.status').html('<span class="badge rounded-pill badge-success">Sudah dibaca</span>');
+                } else {
+                    alert('Gagal membaca surat.');
+                }
+            },
+            error: function() {
+                alert('Terjadi kesalahan saat memproses permintaan.');
+            }
+        });
     });
 </script>
 <!-- <script>

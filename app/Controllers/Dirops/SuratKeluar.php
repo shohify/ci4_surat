@@ -80,6 +80,7 @@ class SuratKeluar extends BaseController
 
     public function disposisi()
     {
+        $id_surat = $this->request->getPost('id_surat_keluar');
         $validation = \Config\Services::validation();
         $validation->setRules([
             'id_surat_keluar' => 'required',
@@ -96,20 +97,31 @@ class SuratKeluar extends BaseController
             return redirect()->to(base_url('/dirops/surat-keluar'))->withInput();
         }
 
-        $id_surat = $this->request->getPost('id_surat_keluar');
-        $id_user = $this->request->getPost('namadirut');
+        $surat = $this->suratKeluarModel->find($id_surat);
+        if ($surat->status == 'belum dibaca') {
+            session()->setFlashdata('alert', 'Disposisi gagal, harap baca surat terlebih dahulu dengan klik preview.');
+            return redirect()->to(base_url('/dirops/surat-keluar'));
+        }
+
+        $id_user_dirut = $this->request->getPost('namadirut');
 
         // Ambil user;
-        $user = $this->userModel->find($id_user);
+        $user = $this->userModel->find($id_user_dirut);
         if (!$user) {
-            session()->setFlashdata('error', 'User tidak ditemukan.');
+            session()->setFlashdata('alert', 'User tidak ditemukan.');
+            return redirect()->to(base_url('/dirops/surat-keluar'));
+        }
+
+        // Cek jika disposisi ke user ini sudah ada
+        if ($this->disposisiSuratKeluarModel->sudahDisposisi($id_surat, $id_user_dirut)) {
+            session()->setFlashdata('alert', 'Surat ini sudah didisposisikan ke user tersebut.');
             return redirect()->to(base_url('/dirops/surat-keluar'));
         }
 
         // Simpan atau update catatan;
         $data = [
             'surat_keluar_id' => $id_surat,
-            'user_id' => $id_user
+            'user_id' => $id_user_dirut
         ];
 
         $this->disposisiSuratKeluarModel->insert($data);
@@ -123,19 +135,11 @@ class SuratKeluar extends BaseController
         $id_user = session()->get('id_user');
         $riwayat = [
             'surat_keluar_id' => $id_surat,
-            'keterangan'     => 'Surat Keluar didisposisi oleh Dirops ke Dirut',
-            'user_id'        => $id_user,
-            'created_at'     => $now
+            'keterangan'      => 'Surat Keluar didisposisi oleh Dirops ke Dirut',
+            'user_id'         => $id_user,
+            'created_at'      => $now
         ];
         $this->riwayatSuratKeluarModel->insert($riwayat);
-        // // Simpan riwayat
-        // $this->riwayatSuratMasukModel->insert([
-        //     'surat_masuk_id' => $id_surat,
-        //     'status'         => $status,
-        //     'keterangan'     => 'dirops ' . ($status === 'Updated' ? 'memperbarui' : 'memberikan') . ' catatan',
-        //     'user_id'        => $id_user,
-        //     'created_at'     => date('Y-m-d H:i:s')
-        // ]);
 
         // kirim_notif_disposisi_surat_keluar(
         //     $id_user,
@@ -214,5 +218,48 @@ class SuratKeluar extends BaseController
 
         session()->setFlashdata('pesan', 'Berhasil approve surat.');
         return redirect()->to(base_url('dirops/surat-keluar'));
+    }
+
+    public function update_status()
+    {
+        // Ambil ID dari request
+        $id = $this->request->getPost('id_surat_keluar');
+
+        if ($id) {
+
+            $suratKeluar = $this->suratKeluarModel->find($id);
+
+            // Cek jika status surat belum "sudah dibaca"
+            if ($suratKeluar->status !== 'sudah dibaca') {
+                // Update status surat menjadi "sudah dibaca"
+                $update = $this->suratKeluarModel->update($id, ['status' => 'sudah dibaca']);
+
+                if ($update) {
+                    //riwayat surat
+                    $id_user = session()->get('id_user');
+                    date_default_timezone_set('Asia/Jakarta');
+                    $created_at = date('Y-m-d H:i:s');
+                    $riwayatData = [
+                        'surat_keluar_id' => $id,
+                        'keterangan' => 'Surat Keluar telah dibaca oleh Dirops',
+                        'created_at' => $created_at,
+                        'user_id' => $id_user,
+                    ];
+                    $this->riwayatSuratKeluarModel->save($riwayatData);
+
+                    // //log user
+                    // $details = $nama_user . ' telah membaca surat keluar';
+                    // $action = 'dibaca';
+
+                    // log_user($id_user, $action, $details);
+
+                    return $this->response->setJSON(['success' => true]);
+                }
+            } else {
+                // Jika status sudah "sudah dibaca", kembalikan response success tanpa menambahkan riwayat dan log
+                return $this->response->setJSON(['success' => true, 'message' => 'Status surat sudah dibaca.']);
+            }
+        }
+        return $this->response->setJSON(['success' => false, 'message' => 'Gagal memperbarui status surat.']);
     }
 }

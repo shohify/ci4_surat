@@ -92,8 +92,8 @@ class SuratKeluar extends BaseController
             }
             if (!in_array($file_lampiran->getMimeType(), [
                 'application/pdf',
-                'application/zip',
-                'application/rar',
+                'application/x-zip',
+                'application/x-rar',
                 'image/jpg',
                 'image/jpeg',
                 'image/png',
@@ -414,7 +414,7 @@ class SuratKeluar extends BaseController
         if ($lampiran && $lampiran->isValid() && !$lampiran->hasMoved() && $lampiran->getSize() > 0) {
             $validationRules['file_lampiran'] = [
                 'label' => 'Lampiran',
-                'rules' => 'max_size[foto,25600]|mime_in[foto,image/jpeg,image/jpg,image/png]',
+                'rules' => 'max_size[foto,25600]|mime_in[file_lampiran,image/jpeg,image/jpg,image/png,application/x-rar,application/x-zip]',
                 'errors' => [
                     'max_size' => '{field} maksimal 25MB.',
                     'mime_in'  => '{field} harus berupa gambar jpeg/jpg/png.'
