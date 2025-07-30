@@ -139,15 +139,15 @@ $routes->group('kadiv', ['filter' => 'role:kadiv', 'filter' => 'login'], functio
     $routes->post('surat-keluar/approve', 'Kadiv\SuratKeluar::approve');
     $routes->post('surat-keluar/update-status', 'Kadiv\SuratKeluar::update_status');
 
-    $routes->get('surat-tugas', 'SuratTugas::index');
+    $routes->get('surat-tugas', 'SuratTugas::index', ['filter' => 'divisi:umum']);
     $routes->get('surat-tugas/generate-nomor-surat', 'SuratTugas::generate_nomor_surat');
     $routes->get('surat-tugas/tambah', 'SuratTugas::tambah', ['filter' => 'divisi:umum']);
     $routes->post('surat-tugas/simpan-draft', 'SuratTugas::simpan_draft');
-    $routes->get('surat-tugas/pilih-template', 'SuratTugas::pilih_template');
+    $routes->get('surat-tugas/pilih-template', 'SuratTugas::pilih_template', ['filter' => 'divisi:umum']);
     $routes->get('surat-tugas/preview-template/(:segment)', 'SuratTugas::preview_template/$1');
     $routes->post('surat-tugas/preview', 'SuratTugas::preview');
     $routes->post('surat-tugas/simpan-draft-final', 'SuratTugas::simpan_draft_final');
-    $routes->get('surat-tugas/edit/(:segment)', 'SuratTugas::edit/$1');
+    $routes->get('surat-tugas/edit/(:segment)', 'SuratTugas::edit/$1', ['filter' => 'divisi:umum']);
     $routes->post('surat-tugas/update/(:num)', 'SuratTugas::update/$1');
     $routes->get('surat-tugas/hapus/(:num)', 'SuratTugas::hapus/$1');
     $routes->post('surat-tugas/disposisi', 'SuratTugas::disposisi');
@@ -193,7 +193,7 @@ $routes->group('staf', ['filter' => 'role:staf', 'filter' => 'login'], function 
 });
 
 // Tambah Surat Masuk
-$routes->group('suratmasuk', ['filter' => 'role:sekretaris, kadiv, dirops', 'filter' => 'login'], function ($routes) {
+$routes->group('suratmasuk', ['filter' => 'role:sekretaris,kadiv,dirops', 'filter' => 'login'], function ($routes) {
     $routes->get('', 'SuratMasuk::index');
     $routes->get('tambah', 'SuratMasuk::tambah');
     $routes->post('simpan', 'SuratMasuk::simpan');
@@ -204,7 +204,7 @@ $routes->group('suratmasuk', ['filter' => 'role:sekretaris, kadiv, dirops', 'fil
 $routes->post('produk/getProdukByPerusahaan', 'Produk::get_produk_by_perusahaan');
 
 // Tambah surat keluar
-$routes->group('suratkeluar', ['filter' => 'role:kadiv, dirops', 'filter' => 'login'], function ($routes) {
+$routes->group('suratkeluar', ['filter' => 'role:kadiv,dirops', 'filter' => 'login'], function ($routes) {
     $routes->get('', 'SuratKeluar::index');
     $routes->get('tambah', 'SuratKeluar::tambah');
     $routes->post('simpan-manual', 'SuratKeluar::simpan_manual');
@@ -224,15 +224,15 @@ $routes->group('suratkeluar', ['filter' => 'role:kadiv, dirops', 'filter' => 'lo
 });
 
 // Tambah Surat Tugas
-$routes->group('surattugas', ['filter' => 'role:kadiv', 'filter' => 'login'], function ($routes) {
-    $routes->get('', 'SuratTugas::index');
-    $routes->get('tambah', 'SuratTugas::tambah');
+$routes->group('surattugas', ['filter' => 'role:kadiv',  'filter' => 'login'], function ($routes) {
+    $routes->get('', 'SuratTugas::index', ['filter' => 'divisi:umum']);
+    $routes->get('tambah', 'SuratTugas::tambah', ['filter' => 'divisi:umum']);
     $routes->post('simpan-draft', 'SuratTugas::simpan_draft');
-    $routes->get('pilih-template', 'SuratTugas::pilih_template');
+    $routes->get('pilih-template', 'SuratTugas::pilih_template', ['filter' => 'divisi:umum']);
     $routes->get('preview-template/(:segment)', 'SuratTugas::preview_template/$1');
     $routes->post('tugas', 'SuratTugas::preview_surat_tugas');
     $routes->post('simpan-draft-final', 'SuratTugas::simpan_draft_final');
-    $routes->get('edit/(:segment)', 'SuratTugas::edit/$1');
+    $routes->get('edit/(:segment)', 'SuratTugas::edit/$1', ['filter' => 'divisi:umum']);
     $routes->post('update/(:num)', 'SuratTugas::update/$1');
     $routes->get('hapus/(:num)', 'SuratTugas::hapus/$1');
 });

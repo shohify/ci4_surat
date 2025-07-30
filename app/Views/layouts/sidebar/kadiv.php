@@ -46,7 +46,9 @@
             <ul class="sidebar-submenu">
               <li><a href="<?= base_url("kadiv/surat-masuk") ?>">Surat Masuk</a></li>
               <li><a href="<?= base_url("kadiv/surat-keluar") ?>">Surat Keluar</a></li>
-              <li><a href="<?= base_url("kadiv/surat-tugas") ?>">Surat Tugas</a></li>
+              <?php if (session()->get('role') == 'kadiv' && session()->get('divisi') == 'umum') : ?>
+                <li><a href="<?= base_url("kadiv/surat-tugas") ?>">Surat Tugas</a></li>
+              <?php endif; ?>
             </ul>
           </li>
 
