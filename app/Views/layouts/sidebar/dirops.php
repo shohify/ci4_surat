@@ -49,6 +49,20 @@
               <li><a href="<?= base_url("dirops/surat-tugas") ?>">Surat Tugas</a></li>
             </ul>
           </li>
+          <!-- List Surat -->
+          <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
+            <label class="badge badge-light-secondary"></label><a class="sidebar-link sidebar-title" href="#">
+              <svg class="stroke-icon">
+                <use href="<?= base_url() ?>/assets/svg/icon-sprite.svg#stroke-file"></use>
+              </svg>
+              <svg class="fill-icon">
+                <use href="<?= base_url() ?>/assets/svg/icon-sprite.svg#fill-file"></use>
+              </svg> <span> List </span> </a>
+            <ul class="sidebar-submenu">
+              <li><a href="<?= base_url("list/surat-masuk") ?>">Surat Masuk</a></li>
+              <!-- <li><a href="<?= base_url("list/surat-keluar") ?>">Surat Keluar</a></li> -->
+            </ul>
+          </li>
           <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a class="sidebar-link sidebar-title" href="#">
               <svg class="stroke-icon">
                 <use href="<?= base_url() ?>/assets/svg/icon-sprite.svg#stroke-email"></use>

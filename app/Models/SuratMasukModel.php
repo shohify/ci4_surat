@@ -113,6 +113,67 @@ class SuratMasukModel extends Model
         return $this->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left')->countAllResults();
     }
 
+    // LIST SURAT MASUK
+    public function getDatatablesList()
+    {
+        $request = service('request');
+        $search = $request->getPost('search')['value'] ?? null;
+        $order = $request->getPost('order');
+        $columns = $request->getPost('columns');
+
+        $builder = $this->select('surat_masuk.id_surat_masuk, surat_masuk.surat_dari, surat_masuk.no_surat, surat_masuk.tgl_surat, 
+        surat_masuk.tgl_terima, surat_masuk.perihal, surat_masuk.produk, surat_masuk.perusahaan, 
+        surat_masuk.tujuan_surat, surat_masuk.handler_surat, surat_masuk.status_surat, 
+        surat_masuk.progres_surat, surat_masuk.tags, surat_masuk.input_by, surat_masuk.file, 
+        surat_masuk.butuh_balas, surat_masuk.status_balas, klien.nama_klien')
+            ->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left');
+
+        if ($search) {
+            $builder->groupStart()
+                ->like('surat_masuk.no_surat', $search)
+                ->orLike('surat_masuk.perihal', $search)
+                ->orLike('klien.nama_klien', $search)
+                ->groupEnd();
+        }
+
+        // Default order
+        $orderField = 'surat_masuk.tgl_terima';
+        $orderDir = 'desc';
+
+        if ($order && isset($order[0]['column']) && isset($order[0]['dir']) && isset($columns[$order[0]['column']]['data'])) {
+            $orderField = $columns[$order[0]['column']]['data'];
+            $orderDir = $order[0]['dir'];
+        }
+
+        $builder->orderBy($orderField, $orderDir);
+        return $builder;
+    }
+
+    public function getDataTablesResultList()
+    {
+        $builder = $this->getDatatables();
+
+        // Cast ke int agar tidak error
+        $length = isset($_POST['length']) ? (int)$_POST['length'] : 10;
+        $start  = isset($_POST['start']) ? (int)$_POST['start'] : 0;
+
+        if ($length != -1) {
+            $builder->limit($length, $start);
+        }
+
+        return $builder->get()->getResult();
+    }
+
+    public function countFilteredList()
+    {
+        return $this->getDatatables()->countAllResults(false);
+    }
+
+    public function countAllDataList()
+    {
+        return $this->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left')->countAllResults();
+    }
+
     public function disposisiKeKadiv($id_surat, $nama_user)
     {
 

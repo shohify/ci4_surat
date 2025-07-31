@@ -221,4 +221,48 @@ class SuratMasuk extends BaseController
 
         return view('riwayat/riwayat_surat_masuk', $data);
     }
+
+    // LIST SURAT MASUK
+    public function list()
+    {
+        $data = [
+            'title' => 'Surat Masuk'
+        ];
+
+        return view('kelola/list/surat_masuk', $data);
+    }
+
+    public function ajax_list_surat_masuk()
+    {
+        $request = service('request');
+        $model = new SuratMasukModel();
+        $list = $model->getDataTablesResultList();
+        $data = [];
+        $no = $request->getPost('start');
+
+        foreach ($list as $row) {
+            $no++;
+
+            $data[] = [
+                'no'            => $no,
+                'tgl_terima'    => tanggal_indo($row->tgl_terima),
+                'file'          => formatFilePreview($row->file, $row->id_surat_masuk),
+                'nama_klien'    => $row->nama_klien,
+                'no_surat'      => '<a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal" data-id="' . $row->id_surat_masuk . '">' . $row->no_surat . '</a>',
+                'perihal'       => $row->perihal,
+                'status_surat'  => formatStatusSurat($row->status_surat),
+                'progres_surat' => formatProgresSurat($row->progres_surat),
+                'status_balas'  => formatStatusBalas($row->butuh_balas, $row->status_balas),
+                'handler_surat' => $row->handler_surat,
+                'tags'          => $row->tags,
+            ];
+        }
+
+        return $this->response->setJSON([
+            "draw" => intval($request->getPost('draw')),
+            "recordsTotal" => $model->countAllDataList(),
+            "recordsFiltered" => $model->countFilteredList(),
+            "data" => $data,
+        ]);
+    }
 }
