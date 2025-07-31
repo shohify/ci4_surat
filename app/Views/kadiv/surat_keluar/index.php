@@ -134,20 +134,22 @@
                                                             </a>
                                                         </li>
                                                     <?php endif; ?>
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                            href="#"
-                                                            data-bs-toggle="modal"
-                                                            data-original-title="test"
-                                                            data-bs-target="#modal-disposisi"
-                                                            data-id_surat_keluar="<?= $suratkeluar->id_surat_keluar; ?>"
-                                                            data-tgl_surat="<?= $suratkeluar->tgl_surat; ?>"
-                                                            data-no_surat="<?= $suratkeluar->no_surat; ?>"
-                                                            data-perihal="<?= $suratkeluar->perihal; ?>"
-                                                            data-penerbit_id="<?= $suratkeluar->penerbit_id; ?>">
-                                                            <i class="icon-pencil-alt"></i> Disposisi
-                                                        </a>
-                                                    </li>
+                                                    <?php if ($suratkeluar->jenis_surat != 'manual' && $suratkeluar->progres === 'draft') : ?>
+                                                        <li>
+                                                            <a class="dropdown-item"
+                                                                href="#"
+                                                                data-bs-toggle="modal"
+                                                                data-original-title="test"
+                                                                data-bs-target="#modal-disposisi"
+                                                                data-id_surat_keluar="<?= $suratkeluar->id_surat_keluar; ?>"
+                                                                data-tgl_surat="<?= $suratkeluar->tgl_surat; ?>"
+                                                                data-no_surat="<?= $suratkeluar->no_surat; ?>"
+                                                                data-perihal="<?= $suratkeluar->perihal; ?>"
+                                                                data-penerbit_id="<?= $suratkeluar->penerbit_id; ?>">
+                                                                <i class="icon-pencil-alt"></i> Disposisi
+                                                            </a>
+                                                        </li>
+                                                    <?php endif; ?>
                                                     <li>
                                                         <a class="dropdown-item" href="/riwayat/surat-keluar/<?= $suratkeluar->id_surat_keluar; ?>">
                                                             <i class="icon-arrow-circle-left"></i> Riwayat

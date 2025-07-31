@@ -73,6 +73,7 @@ class SuratKeluar extends BaseController
 
         // Siapkan data (baik dengan atau tanpa file)
         $id_user = session()->get('id_user');
+        $divisi  = session()->get('divisi');
         $data = [
             'tgl_surat'     => $this->request->getPost('tgl_surat'),
             'no_surat'      => $this->request->getPost('no_surat'),
@@ -85,7 +86,8 @@ class SuratKeluar extends BaseController
             'penerbit_id'   => $this->request->getPost('penerbit_id'),
             'file_lampiran' => $new_file_lampiran,
             'progres'       => 'proses draft',
-            'user_id_input' => $id_user
+            'user_id_input' => $id_user,
+            'divisi'        => $divisi
         ];
 
         // Cek jika nomor surat sudah ada
@@ -397,6 +399,7 @@ class SuratKeluar extends BaseController
 
         date_default_timezone_set('Asia/Jakarta');
         $created_at = date('Y-m-d H:i:s');
+        $divisi = session()->get('divisi');
         $data = [
             'surat_masuk_id'    => $surat_masuk_id,
             'klien_id'          => $this->request->getPost('klien_id_manual'),
@@ -412,6 +415,7 @@ class SuratKeluar extends BaseController
             'created_at'        => $created_at,
             'jenis_surat'       => 'manual',
             'progres'           => 'approve',
+            'divisi'            => $divisi
         ];
         // dd($data);
 

@@ -103,19 +103,25 @@ class SuratKeluar extends BaseController
             return redirect()->to(base_url('/kadiv/surat-keluar'));
         }
 
-        $id_user = $this->request->getPost('namadirops');
+        $id_user_dirops = $this->request->getPost('namadirops');
 
         // Ambil user;
-        $user = $this->userModel->find($id_user);
+        $user = $this->userModel->find($id_user_dirops);
         if (!$user) {
             session()->setFlashdata('alert', 'User tidak ditemukan.');
             return redirect()->to(base_url('/kadiv/surat-keluar'));
         }
 
+        // Cek jika disposisi ke user ini sudah ada
+        if ($this->disposisiSuratKeluarModel->sudahDisposisi($id_surat, $id_user_dirops)) {
+            session()->setFlashdata('alert', 'Surat ini sudah didisposisikan ke user tersebut.');
+            return redirect()->to(base_url('/dirops/surat-keluar'));
+        }
+
         // Simpan atau update catatan;
         $data = [
             'surat_keluar_id' => $id_surat,
-            'user_id' => $id_user
+            'user_id' => $id_user_dirops
         ];
 
         $this->disposisiSuratKeluarModel->insert($data);

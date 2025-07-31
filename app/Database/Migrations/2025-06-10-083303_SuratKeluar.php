@@ -163,6 +163,11 @@ class SuratKeluar extends Migration
                 'type'           => 'INT',
                 'null'           => true
             ],
+            'divisi'             => [
+                'type'           => 'VARCHAR',
+                'constraint'     => 50,
+                'null'           => true
+            ],
         ]);
 
         $this->forge->addKey('id_surat_keluar', true);

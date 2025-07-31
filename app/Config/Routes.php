@@ -230,6 +230,8 @@ $routes->group('suratkeluar', ['filter' => 'role:kadiv,dirops'], function ($rout
     $routes->get('edit-surat/(:segment)', 'SuratKeluar::edit_manual/$1');
     $routes->post('update-manual/(:num)', 'SuratKeluar::update_manual/$1');
     $routes->get('hapus-manual/(:num)', 'SuratKeluar::hapus_manual/$1');
+    // detail manual
+    $routes->get('detail-surat/(:segment)', 'SuratKeluar::detail_manual/$1');
 });
 
 // Tambah Surat Tugas

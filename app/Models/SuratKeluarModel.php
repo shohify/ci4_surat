@@ -47,11 +47,11 @@ class SuratKeluarModel extends Model
         'tgl_arsip',
         'created_at',
         'updated_at',
-        'user_id_input'
+        'user_id_input',
+        'divisi'
 
     ];
 
-    // Serverside Datatable
     // SERVERSIDE DATATABLE
     public function getDatatables()
     {
@@ -60,8 +60,11 @@ class SuratKeluarModel extends Model
         $order = $request->getPost('order');
         $columns = $request->getPost('columns');
 
+        $divisi = session()->get('divisi');
+
         $builder = $this->select('surat_keluar.*, klien.nama_klien')
-            ->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+            ->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left')
+            ->where('surat_keluar.divisi', $divisi);
 
         if ($search) {
             $builder->groupStart()
@@ -121,12 +124,16 @@ class SuratKeluarModel extends Model
         return $query->getResult();
     }
 
+    // DATA DRAFT KADIV
     public function getDataDraft()
     {
+        $divisi = session()->get('divisi');
+
         $data = $this->db->table('surat_keluar');
         $data->select('surat_keluar.*');
-        $data->where('progres', 'Draft');
+        // $data->where('progres', 'draft');
         $data->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $data->where('surat_keluar.divisi', $divisi);
         $query = $data->get();
 
         return $query->getResult();
@@ -147,14 +154,17 @@ class SuratKeluarModel extends Model
         return $query->getResult();
     }
 
+    // TAMBAH SURAT
     public function getSuratByUser()
     {
         $id_user = session()->get('id_user');
+        $divisi  = session()->get('divisi');
 
         $surat = $this->db->table('surat_keluar');
         $surat->select('surat_keluar.*');
         $surat->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
         $surat->where('surat_keluar.user_id_input', $id_user);
+        $surat->where('surat_keluar.divisi', $divisi);
         $query = $surat->get();
 
         return $query->getResult();

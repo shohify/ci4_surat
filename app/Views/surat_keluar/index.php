@@ -92,7 +92,7 @@
                                         <td><?= date('d/m/Y', strtotime($suratkeluar->tgl_surat)); ?></td>
                                         <td>
                                             <?php if ($suratkeluar->jenis_surat == 'manual') : ?>
-                                                <a href="surat-keluar/detail-surat/<?= $suratkeluar->id_surat_keluar ?>">
+                                                <a href="suratkeluar/detail-surat/<?= $suratkeluar->id_surat_keluar ?>">
                                                     <?= $suratkeluar->no_surat; ?>
                                                 </a>
                                             <?php else : ?>
