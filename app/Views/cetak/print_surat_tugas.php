@@ -7,31 +7,47 @@
     <title>Surat Perintah Perjalanan Kerja</title>
     <style>
         body {
-            font-family: Calibri;
+            font-family: Calibri, sans-serif;
             font-size: 10pt;
-            /* margin: 20px; */
+            margin: 0;
         }
 
         .header {
-            text-align: center;
-            font-weight: bold;
-            font-size: 14pt;
+            width: 100%;
+            font-family: Calibri, sans-serif;
         }
 
-        .header img {
-            width: 100px;
+        .header table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .header th,
+        .header td {
+            vertical-align: top;
+            padding: 5px;
+        }
+
+        .header h1 {
+            font-size: 14pt;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .header p {
+            margin: 2px 0;
+            font-size: 10pt;
         }
 
         .subheader {
             text-align: center;
-            font-size: 12pt;
-            margin-top: -10px;
+            font-size: 10pt;
+            margin-top: 0;
         }
 
         .content {
-            margin-top: -20px;
+            margin-top: -10px;
             font-size: 10pt;
-            /* margin-bottom: 20px; */
         }
 
         .content table {
@@ -42,73 +58,75 @@
 
         .content table td {
             vertical-align: top;
-            padding: 5px;
+            padding: 2px 5px;
         }
 
         .checkbox {
             display: inline-block;
-            width: 20px;
-            height: 20px;
+            width: 15px;
+            height: 15px;
             border: 1px solid black;
             text-align: center;
-            line-height: 20px;
+            line-height: 15px;
             margin-right: 5px;
+            vertical-align: middle;
         }
+
 
         .footer {
             font-size: 11pt;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            /* Membagi elemen kiri dan kanan */
-            align-items: flex-start;
-            /* Menjaga elemen tetap rata atas */
-            margin-top: 40px;
-            /* Jarak dari konten sebelumnya */
+            margin-top: 20px;
             page-break-inside: avoid;
-            /* Mencegah footer pecah ke halaman berikutnya */
-            overflow: hidden;
+            position: relative;
+            height: 150px;
         }
 
         .footer .left-signature {
             text-align: center;
             width: 45%;
-            /* Lebar elemen kiri */
-            margin-top: 20px;
-            /* Menggeser elemen lebih ke bawah */
+            position: absolute;
+            left: 0;
+            top: 10px;
         }
 
         .footer .right-signature {
-            text-align: right;
-            width: 100%;
-            /* Lebar elemen kanan */
-            margin-top: -140px;
-            margin-left: auto;
-            /* Menggeser elemen lebih ke atas */
+            text-align: center;
+            width: 45%;
+            position: absolute;
+            right: 0;
+            top: 0;
         }
 
-        .right-signature img {
-            height: 80px;
-            margin: 5px 0;
-            /* Jarak vertikal antara teks dan gambar */
+        .signature-space {
+            height: 60px;
         }
 
         .footer p {
-            margin: 0 0;
-            /* Mengatur jarak antar paragraf */
+            margin: 5px 0;
+        }
+
+        /* --- STYLE BARU UNTUK FOOTER PER HALAMAN --- */
+        .page-footer {
+            position: fixed;
+            bottom: 5px;
+            /* Atur jarak dari bawah */
+            left: 10px;
+            width: 100%;
+            font-size: 9pt;
+            text-align: right;
         }
     </style>
 </head>
 
 <body>
-    <table width='100%' style='font-family: Calibri, sans-serif;'>
+    <table width='100%' style='font-family: Calibri, sans-serif;' class='header'>
         <tr>
             <th rowspan='3'>
                 <img src='assets/images/mso.png' style='height: 80px;' alt='Logo Perusahaan' />
             </th>
             <td>
                 <h1>PT. Mitranet Software Online</h1>
-                <p>IT Consultant & Software Development</p>
+                <h2>IT Consultan & Software Development</h2>
             </td>
         </tr>
     </table>
@@ -138,26 +156,12 @@
                     ?>
                 </td>
             </tr>
-
-            <!-- <tr>
-                <td>1. Nama</td>
-                <td>:
-                    <?php
-                    $no = 1;
-                    // Menampilkan anggota dengan format 1) Nama Anggota
-                    foreach ($anggota as $anggota_item) {
-                        echo $no . ') ' . trim($anggota_item) . '<br>';
-                        $no++;
-                    }
-                    ?>
-                </td>
-            </tr> -->
             <tr>
                 <td>2. Unit Kerja</td>
                 <td>: <?= $unit_kerja ?></td>
             </tr>
             <tr>
-                <td>3. Tujuan Perjalanan Dinas</td>
+                <td colspan="2">3. Tujuan Perjalanan Dinas</td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; a. Nama tempat yang dituju</td>
@@ -172,22 +176,44 @@
                 <td> : <?= $tugas ?></td>
             </tr>
             <tr>
-                <td>&nbsp;&nbsp;&nbsp; d. Perjalanan dinas menggunakan</td>
-                <td> : &#9744; AVANZA
-                    &#9744; XENIA
-                    &#9744; KeretaApi
-                    &#9744; Pesawat
-                    &#9744; Bus/Travel</td>
+                <td colspan="2">
+                    <div> &nbsp;&nbsp;&nbsp; d. Perjalanan dinas menggunakan</div>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="width: 40px;"></td>
+                                <td>
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td>1) Kendaraan Operasional</td>
+                                                <td>&#9744; AVANZA</td>
+                                                <td>&#9744; XENIA</td>
+                                                <td>&#9744; </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2) Kendaraan Umum</td>
+                                                <td>&#9744; Kereta Api</td>
+                                                <td>&#9744; Pesawat</td>
+                                                <td>&#9744; Bus/Travel</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; e. Beban Biaya </td>
-                <td> : &#9744; MSO
+                <td> : &#9744; MSO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     &#9744; BPR/KOSPIN : Rp. ...................
                 </td>
             </tr>
 
             <tr>
-                <td>4. Waktu & Tanggal Bertugas</td>
+                <td colspan="2">4. Waktu & Tanggal Bertugas</td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; a. Tanggal & Jam Berangkat</td>
@@ -209,24 +235,21 @@
                 <td>&nbsp;&nbsp;&nbsp; e. Tanggal & Jam Kembali</td>
                 <td> : <?= tanggal_indo($tgl_kembali) ?> Jam <?= $jam_kembali ?></td>
             </tr>
-
             <tr>
                 <td>5. Laporan Pertanggung Jawaban</td>
                 <td>: <?= $lpj ?></td>
             </tr>
             <tr>
-                <td colspan="2">6. Keterangan</td>
+                <td colspan="2">6. Keterangan lain-lain</td>
             </tr>
             <tr>
-                <td colspan="2" style="font-size: 10pt; padding-left: 35px;">
+                <td colspan="2" style="font-size: 10pt; padding-left: 40px;">
                     <?= $keterangan ?>
                 </td>
             </tr>
         </table>
-        <!-- <p style="font-size: 9pt; margin: 0 0 0; margin-left: 15px;"><?= $keterangan ?></p> -->
-
-        <!-- <p style="font-size: 9pt;"><?= $keterangan ?></p> -->
     </div>
+
     <!-- Tambahan tabel untuk yang diberi tugas -->
     <table border="1" style="width: 55%; border-collapse: collapse; margin-top: 20px;">
         <tr>
@@ -250,14 +273,16 @@
             </tr>
         <?php endfor; ?>
 
-        <tr>
-            <td colspan="3" style="text-align: left; padding: 8px;">Laporan:</td>
-        </tr>
-        <tr>
-            <td style="width: 5%; text-align: center; padding: 8px; border-right: 1px solid #000;">1</td> <!-- Add vertical border -->
-            <td style="padding: 8px;"><?= $laporan ?></td>
-            <td></td>
-        </tr>
+        <?php if ($show_laporan): ?>
+            <tr>
+                <td colspan="3" style="text-align: left; padding: 8px;">Laporan:</td>
+            </tr>
+            <tr>
+                <td style="width: 5%; text-align: center; padding: 8px; border-right: 1px solid #000;">1</td>
+                <td style="padding: 8px;"><?= $laporan ?></td>
+                <td></td>
+            </tr>
+        <?php endif; ?>
     </table>
 
     <div class="footer" style="page-break-inside: avoid; display: flex; flex-wrap: wrap; margin-top: 20px;">
@@ -269,15 +294,12 @@
         </div>
 
         <!-- Tanda tangan kanan -->
-        <div class="right-signature" style="margin-top: -390px; margin-left: 420px; width: 190px; text-align: center;">
+        <div class="right-signature" style="margin-top:<?= $signature_margin_top ?>; margin-left: 450px; width: 30%; text-align: center;">
             <p>Purwokerto, <?= tanggal_indo($tgl_bertugas) ?></p>
             <p>PT. Mitranet Software Online</p>
 
             <?php if (!empty($qrcode)) : ?>
-                <!-- Bungkus QR code dalam div untuk membuatnya rata tengah -->
-                <div style="text-align: center;">
-                    <img src="<?= $qrcode ?>" style="height: 100px;" alt="QR Code" loading="lazy">
-                </div>
+                <p><img src="<?= $qrcode ?>" style="height: 100px;" alt="QR Code" loading="lazy"></p>
             <?php endif; ?>
 
             <!-- Buat wrapper inline-block agar bisa rata tengah terhadap container -->
@@ -288,6 +310,12 @@
         </div>
 
     </div>
+    <!-- --- ELEMEN BARU UNTUK MENAMPILKAN FOOTER --- -->
+    <!-- Elemen ini akan menampilkan teks yang dikirim dari controller -->
+    <div class="page-footer">
+        <?= $keterangan_lembar ?>
+    </div>
+
 </body>
 
 </html>

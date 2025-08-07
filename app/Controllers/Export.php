@@ -379,7 +379,7 @@ class Export extends BaseController
             // 'format' => 'Legal',
             'format' => [210, 330], //format F4
             'margin_top' => 0,
-            'margin_bottom' => 15,
+            'margin_bottom' => 20,
             'margin-left' => 10,
             'margin-right' => 10
         ]);
@@ -404,7 +404,7 @@ class Export extends BaseController
         $mpdf->SetHTMLFooter("
         <table width='100%' style='font-size: 10px;'>
             <tr>
-                <td style='text-align: left;'>
+                <td style='text-align: center;'>
                     Jalan Gerilya Tengah, Komplek Perum Griya Karang Indah Blok B4-5 Purwokerto, Jawa Tengah 53142
                     <br>Telepon: (0281) 623 789 | Fax: (0281) 657 789
                 </td>
@@ -414,7 +414,7 @@ class Export extends BaseController
     ");
 
         // Konten utama dokumen
-        $html = view('cetak/print_surat_tugas', [
+        $data = [
             'no_surat'      => $no_surat,
             'unit_kerja'    => $unit_kerja,
             'tempat'        => $tempat_dituju,
@@ -432,16 +432,52 @@ class Export extends BaseController
             'jam_berangkat' => $jam_berangkat,
             'jam_kembali'   => $jam_kembali,
             'laporan'       => $laporan
-        ]);
+        ];
 
-        // Menulis konten ke dalam PDF
-        $mpdf->WriteHTML($html);
+        // Definisikan teks KETERANGAN untuk setiap halaman
+        $keterangan_halaman = [
+            'Lembar 1 untuk Arsip ' . $surattugas->tempat,
+            'Lembar 2 untuk Arsip PT. MITRANET SOFTWARE ONLINE',
+            'Lembar 3 untuk Arsip Pegawai'
+        ];
 
-        // Menyimpan PDF ke dalam string base64
+        // Loop untuk membuat 3 halaman
+        foreach ($keterangan_halaman as $index => $keterangan_text) {
+            // Tambahkan teks keterangan ke data yang akan dikirim ke view
+            $data['keterangan_lembar'] = $keterangan_text;
+
+            // BARU: Tentukan apakah tabel laporan harus ditampilkan.
+            // Akan bernilai false untuk halaman pertama (index 0), dan true untuk halaman selanjutnya.
+            $data['show_laporan'] = ($index > 0);
+
+            // Tentukan nilai margin-top untuk tanda tangan kanan
+            // Jika halaman pertama (index 0), margin -350px. Jika tidak, -420px.
+            $data['signature_margin_top'] = ($index == 0) ? '-350px' : '-420px';
+
+            // Render view menjadi HTML
+            $html = view('cetak/print_surat_tugas', $data);
+
+            // Tulis HTML ke PDF
+            $mpdf->WriteHTML($html);
+
+            // Tambahkan halaman baru jika ini bukan halaman terakhir
+            if ($index < count($keterangan_halaman) - 1) {
+                $mpdf->AddPage();
+            }
+        }
+
+        // --- Proses Output (Sama seperti sebelumnya) ---
         $pdfContent = base64_encode($mpdf->Output('', 'S'));
+        return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Tugas_{$data['no_surat']}.pdf"]);
 
-        // Mengembalikan respons JSON untuk AJAX
-        return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Tugas_{$no_surat}.pdf"]);
+        // // Menulis konten ke dalam PDF
+        // $mpdf->WriteHTML($html);
+
+        // // Menyimpan PDF ke dalam string base64
+        // $pdfContent = base64_encode($mpdf->Output('', 'S'));
+
+        // // Mengembalikan respons JSON untuk AJAX
+        // return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Tugas_{$no_surat}.pdf"]);
     }
 
 
