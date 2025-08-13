@@ -202,7 +202,7 @@ $routes->group('staf', ['filter' => 'role:staf'], function ($routes) {
 });
 
 // Tambah Surat Masuk
-$routes->group('suratmasuk', ['filter' => 'role:sekretaris,kadiv,dirops'], function ($routes) {
+$routes->group('suratmasuk', ['filter' => 'role:sekretaris,kadiv,dirops,staf'], function ($routes) {
     $routes->get('', 'SuratMasuk::index');
     $routes->get('tambah', 'SuratMasuk::tambah');
     $routes->post('simpan', 'SuratMasuk::simpan');

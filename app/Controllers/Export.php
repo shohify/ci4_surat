@@ -378,7 +378,7 @@ class Export extends BaseController
         $mpdf = new \Mpdf\Mpdf([
             // 'format' => 'Legal',
             'format' => [210, 330], //format F4
-            'margin_top' => 0,
+            'margin_top' => 1,
             'margin_bottom' => 20,
             'margin-left' => 10,
             'margin-right' => 10
