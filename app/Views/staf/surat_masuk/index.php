@@ -2,6 +2,30 @@
 
 <?= $this->section('css') ?>
 <link rel="stylesheet" type="text/css" href="<?= base_url() ?>/assets/css/vendors/datatables.css">
+<style>
+    #lottie-loader-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Tambahkan backdrop blur */
+        backdrop-filter: blur(5px);
+        background-color: rgba(255, 255, 255, 0.3);
+        /* bisa diubah ke hitam rgba(0,0,0,0.3) */
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1060;
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* Class untuk menyembunyikan elemen */
+    .hidden {
+        display: none !important;
+    }
+</style>
 <?= $this->endSection() ?>
 
 <?= $this->section('main-content') ?>
@@ -167,6 +191,10 @@
     </div>
 </div>
 <!-- Container-fluid Ends-->
+<!-- animasi -->
+<div id="lottie-loader-overlay" class="hidden">
+    <dotlottie-player src="https://lottie.host/76b2e413-aa9e-4831-a747-ebf842fcf8c0/JtDR6u8OzR.lottie" background="transparent" speed="1" style="width: 300px; height: 300px" loop autoplay></dotlottie-player>
+</div>
 
 <!-- Modal Disposisi Kebawahan -->
 <div class="modal fade bd-example-modal-lg" id="modal-finish" tabindex=" -1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
@@ -259,6 +287,7 @@
 <?= $this->section('script') ?>
 <script src="<?= base_url() ?>/assets/js/datatable/datatables/jquery.dataTables.min.js"></script>
 <script src="<?= base_url() ?>/assets/js/datatable/datatables/datatable.custom.js"></script>
+<script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
 
 <script>
     $('#modal-finish').on('show.bs.modal', function(event) {
@@ -277,6 +306,64 @@
 </script>
 <!-- Preview -->
 <script>
+    $(document).ready(function() {
+        const lottieLoader = $('#lottie-loader-overlay');
+
+        // Untuk preview file PDF
+        $(document).on('click', '.preview-file', function(e) {
+            e.preventDefault();
+            var fileUrl = $(this).data('file-url');
+
+            // 1. Tampilkan Lottie Loader
+            lottieLoader.removeClass('hidden');
+
+            // 2. Set source file dan tampilkan modal
+            $('#filePreview').attr('src', fileUrl);
+            $('#previewModal').modal('show');
+        });
+
+        // Untuk preview gambar
+        $(document).on('click', '.image-preview', function(e) {
+            e.preventDefault();
+            var fileUrl = $(this).data('file-url');
+
+            // 1. Tampilkan Lottie Loader
+            lottieLoader.removeClass('hidden');
+
+            // 2. Set source file dan tampilkan modal
+            $('#modalImage').attr('src', fileUrl);
+            $('#imageModal').modal('show');
+        });
+
+
+        // --- BAGIAN PENTING UNTUK MENYEMBUNYIKAN LOADER ---
+
+        // 3. Sembunyikan Lottie Loader SETELAH modal PDF selesai ditampilkan
+        $('#previewModal').on('shown.bs.modal', function() {
+            lottieLoader.addClass('hidden');
+        });
+
+        // 3. Sembunyikan Lottie Loader SETELAH modal Gambar selesai ditampilkan
+        $('#imageModal').on('shown.bs.modal', function() {
+            lottieLoader.addClass('hidden');
+        });
+
+
+        // Hapus backdrop kalau modal ditutup (Kode Anda sebelumnya, ini sudah bagus)
+        $('#previewModal').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').remove();
+            // Kosongkan src agar tidak memutar file di background
+            $('#filePreview').attr('src', '');
+        });
+
+        $('#imageModal').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').remove();
+            // Kosongkan src agar tidak memutar file di background
+            $('#modalImage').attr('src', '');
+        });
+    });
+</script>
+<!-- <script>
     $(document).ready(function() {
         // Untuk preview file PDF
         $(document).on('click', '.preview-file', function(e) {
@@ -305,6 +392,6 @@
             $('.modal-backdrop').remove();
         });
     });
-</script>
+</script> -->
 
 <?= $this->endSection() ?>
