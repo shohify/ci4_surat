@@ -4,7 +4,7 @@
 <head>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: Cambria, sans-serif;
         }
 
         .content {
@@ -43,8 +43,8 @@
             text-align: right;
             page-break-inside: avoid;
             display: inline-block;
-            margin-top: 20px;
-            margin-bottom: 100px;
+            margin-top: -50px;
+            /* margin-bottom: 100px; */
             /* Tambahkan jarak ke bawah */
             width: 100%;
         }
@@ -56,14 +56,13 @@
 </head>
 
 <body>
-    <div style="font-family: Arial, sans-serif;">
+    <div style="font-family: Cambria, sans-serif;">
         <table class="header-table" width="100%">
             <tr>
                 <td width="63%"></td>
                 <td width="37%" style="text-align: left;">Purwokerto, <?= tanggal_indo($tanggal) ?></td>
             </tr>
         </table>
-        <br>
         <table style="font-size: 11pt; width: 100%; border-collapse: collapse;">
             <tr>
                 <!-- Kolom kiri (Nomor, Lampiran, Perihal) -->
@@ -104,7 +103,10 @@
             </tr>
         </table>
 
-        <p><?= $content ?></p>
+        <div style="margin-left: 12%; text-align: justify; font-size: 11pt;">
+            <?= $content ?>
+        </div>
+        <!-- <p><?= $content ?></p> -->
 
         <!-- Bagian "Hormat Kami" dan seterusnya di sebelah kanan -->
         <div class="right-side" style="margin-left: auto; width: 250px; text-align: right;">
@@ -121,9 +123,26 @@
                 <!-- Tampilkan tanda tangan gambar jika belum di-approve -->
             <?php endif; ?>
 
-            <p style="text-align: center;">SOBIRIN, SE</p>
-            <p style="text-align: center;">DIREKTUR UTAMA</p>
+            <p style="text-align: center;"><?= $penerbit_nama ?></p>
+            <p style="text-align: center;"><?= $penerbit_jabatan ?></p>
         </div>
+        <!-- Bagian "Hormat Kami" dan seterusnya di sebelah kanan
+        <div class="right-side">
+            <p>Hormat Kami,
+            <p>PT. MITRANET SOFTWARE ONLINE</p>
+            <p>Purwokerto</p>
+
+            <?php if (!empty($qrcode)) : ?>
+                Tampilkan QR code jika dokumen sudah di-approve
+                <p><img src="<?= $qrcode ?>" style="height: 100px;" alt="QR Code" loading="lazy">
+                </p>
+            <?php else : ?>
+                Tampilkan tanda tangan gambar jika belum di-approve
+            <?php endif; ?>
+
+            <p>SOBIRIN, S.E</p>
+            <p>DIREKTUR UTAMA</p>
+        </div> -->
 
     </div>
 </body>

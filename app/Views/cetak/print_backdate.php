@@ -4,11 +4,38 @@
 <head>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: Cambria, sans-serif;
+        }
+
+        .header {
+            width: 100%;
+            font-family: Cambria, sans-serif;
+        }
+
+        .header table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .header th,
+        .header td {
+            vertical-align: top;
+            padding: 5px;
+        }
+
+        .header h1 {
+            font-size: 10pt;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .header p {
+            margin: 2px 0;
+            font-size: 10pt;
         }
 
         .content {
-            margin-top: 20px;
+            /* margin-top: 20px; */
             text-align: left;
         }
 
@@ -43,11 +70,12 @@
             text-align: right;
             page-break-inside: avoid;
             display: inline-block;
-            margin-top: 20px;
-            margin-bottom: 100px;
+            margin-top: -50px;
+            /* margin-bottom: 100px; */
             /* Tambahkan jarak ke bawah */
             width: 100%;
         }
+
 
         .right-side p {
             margin: 0 0;
@@ -56,44 +84,63 @@
 </head>
 
 <body>
-    <div style="font-family: Arial, sans-serif;">
-        <table class="header-table" width="100%">
+    <div style="font-family: Cambria, sans-serif;">
+        <!-- <table width='100%' style='font-family: Cambria, sans-serif;' class='header'>
             <tr>
-                <td width="63%"></td>
-                <td width="37%" style="text-align: left;">Purwokerto, <?= tanggal_indo($tgl_surat) ?></td>
+                <th rowspan='3'>
+                    <img src='assets/images/mso.png' style='height: 60px;' alt='Logo Perusahaan' />
+                </th>
+                <td>
+                    <h2>PT. Mitranet Software Online</h2>
+                    <h3>IT Consultan & Software Development</h3>
+                </td>
+            </tr>
+        </table> -->
+        <table class="header-table" width="100%" style="padding-top: 10px;">
+            <tr>
+                <td width="65%"></td>
+                <td width="35%" style="text-align: left;">Purwokerto, <?= tanggal_indo($tgl_surat) ?></td>
             </tr>
         </table>
-        <br>
-        <table style="font-size: 11pt; width: 60%; border-collapse: collapse;">
+        <table style="width: 100%; font-size: 11pt; border-collapse: collapse; margin-top: 15px;">
             <tr>
-                <td style="width: 20%; text-align: left;">Nomor</td>
-                <td style="width: 5%;">:</td>
-                <td style="width: 75%;"><?= $no_surat ?></td>
-            </tr>
-            <tr>
-                <td style="text-align: left;">Lampiran</td>
-                <td>:</td>
-                <td><?= $lampiran ?></td>
-            </tr>
-            <tr>
-                <td style="text-align: left;">Perihal</td>
-                <td>:</td>
-                <td><b><?= $perihal ?></b></td>
-            </tr>
-        </table>
-        <br>
+                <!-- Kolom kiri -->
+                <td style="width: 65%; vertical-align: top;">
+                    <table style="width: 100%; font-size: 11pt; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 20%; padding: 0;">Nomor</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><?= $no_surat ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0;">Lampiran</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><?= $lampiran ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0;">Perihal</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><b><?= $perihal ?></b></td>
+                        </tr>
+                    </table>
+                </td>
 
-        <!-- Membuat dua kolom, kiri untuk teks "Kepada Yth." dan kanan untuk "Purwokerto" -->
-        <table width="100%">
-            <tr>
-                <td width="63%"></td>
-                <td style="width: 37%; text-align: left;">
-                    <p>Kepada Yth.<br>Direktur<br><?= $nama_klien ?><br>Di<br><?= $tempat ?></p>
+                <!-- Kolom kanan, disejajarkan tepat dengan Perihal -->
+                <td style="width: 35%; vertical-align: baseline; text-align: left; padding-top: 60px;">
+                    <p>Kepada Yth.<br>
+                        Direktur<br>
+                        <?= $nama_klien ?><br><br>
+                        Di<br>
+                        <?= $tempat ?>
+                    </p>
                 </td>
             </tr>
         </table>
 
-        <p><?= $konten ?></p>
+
+        <div style="margin-left: 10%; text-align: justify; font-size: 11pt;">
+            <?= $konten ?>
+        </div>
 
         <!-- Bagian "Hormat Kami" dan seterusnya di sebelah kanan -->
         <div class="right-side" style="margin-left: auto; width: 250px; text-align: right;">

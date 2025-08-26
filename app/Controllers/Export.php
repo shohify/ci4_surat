@@ -80,7 +80,8 @@ class Export extends BaseController
 
         // Inisialisasi mPDF
         $mpdf = new \Mpdf\Mpdf([
-            'format' => [210, 330], // format F4
+            // 'format' => [210, 330], // format F4
+            'format' => [210, 297],
             'margin_top' => 31,
             'margin_bottom' => 15,
             'margin_left' => 10,
@@ -89,7 +90,7 @@ class Export extends BaseController
 
         // Header
         $mpdf->SetHTMLHeader("
-        <table width='100%' style='font-family: Arial, sans-serif;'>
+        <table width='100%' style='font-family: Cambria, sans-serif;'>
             <tr>
                 <th rowspan='3'>
                     <img src='assets/images/mso.png' style='height: 60px;' alt='Logo Perusahaan' />
@@ -100,7 +101,6 @@ class Export extends BaseController
                 </td>
             </tr>
         </table>
-        <hr>
     ");
 
         $mpdf->SetHTMLFooter("
@@ -163,6 +163,10 @@ class Export extends BaseController
             'penerbit_jabatan' => $penerbit_jabatan,
         ]);
 
+        //Tambahkan 2 baris ini untuk menaikkan limit PCRE
+        ini_set('pcre.backtrack_limit', 2000000);
+        ini_set('pcre.recursion_limit', 2000000);
+
         $mpdf->WriteHTML($html);
 
         // Encode hasil PDF sebagai base64 untuk dikembalikan via AJAX
@@ -217,7 +221,7 @@ class Export extends BaseController
 
         // Mengatur header
         $mpdf->SetHTMLHeader("
-        <table width='100%' style='font-family: Arial, sans-serif;'>
+        <table width='100%' style='font-family: Cambria, sans-serif;'>
             <tr>
                 <th rowspan='3'>
                     <img src='assets/images/mso.png' style='height: 60px;' alt='Logo Perusahaan' />
@@ -288,6 +292,10 @@ class Export extends BaseController
             'content'  => $content,
             'qrcode'   => $qrImageBase64,
         ]);
+
+        //Tambahkan 2 baris ini untuk menaikkan limit PCRE
+        ini_set('pcre.backtrack_limit', 2000000);
+        ini_set('pcre.recursion_limit', 2000000);
 
         $mpdf->WriteHTML($html);
 

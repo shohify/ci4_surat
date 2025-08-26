@@ -202,7 +202,7 @@
                 'bulletedList', 'numberedList', 'todoList', '|',
                 'fontSize', 'fontFamily', '|',
                 'alignment', '|',
-                'ckfinder', '|',
+                'ckfinder', 'uploadImage', '|',
                 'undo', 'redo',
             ],
             shouldNotGroupWhenFull: true

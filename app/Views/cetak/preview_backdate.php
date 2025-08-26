@@ -49,50 +49,68 @@
 
 <body>
     <div style="font-family: Arial, sans-serif;">
-        <table class="header-table" width="100%">
+        <table class="header-table" width="100%" style="padding-top: 10px;">
             <tr>
-                <td width="63%"></td>
-                <td width="37%" style="text-align: left;">Purwokerto, <?= tanggal_indo($suratkeluar['tgl_surat']) ?></td>
+                <td width="65%"></td>
+                <td width="35%" style="text-align: left;">Purwokerto, <?= tanggal_indo($suratkeluar['tgl_surat']) ?></td>
             </tr>
         </table>
-        <br>
-        <table style="font-size: 11pt; width: 60%; border-collapse: collapse;">
+        <table style="width: 100%; font-size: 11pt; border-collapse: collapse; margin-top: 15px;">
             <tr>
-                <td style="width: 20%; text-align: left;">Nomor</td>
-                <td style="width: 5%;">:</td>
-                <td style="width: 75%;"><?= $suratkeluar['no_surat'] ?></td>
-            </tr>
-            <tr>
-                <td style="text-align: left;">Lampiran</td>
-                <td>:</td>
-                <td><?= $suratkeluar['lampiran'] ?></td>
-            </tr>
-            <tr>
-                <td style="text-align: left;">Perihal</td>
-                <td>:</td>
-                <td><b><?= $suratkeluar['perihal'] ?></b></td>
-            </tr>
-        </table>
-        <br>
+                <!-- Kolom kiri -->
+                <td style="width: 65%; vertical-align: top;">
+                    <table style="width: 100%; font-size: 11pt; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 20%; padding: 0;">Nomor</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><?= $suratkeluar['no_surat'] ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0;">Lampiran</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><?= $suratkeluar['lampiran'] ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0;">Perihal</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><b><?= $suratkeluar['perihal'] ?></b></td>
+                        </tr>
+                    </table>
+                </td>
 
-        <!-- Membuat dua kolom, kiri untuk teks "Kepada Yth." dan kanan untuk "Purwokerto" -->
-        <table width="100%">
-            <tr>
-                <td width="63%"></td>
-                <td style="width: 37%; text-align: left;">
-                    <p>Kepada Yth.<br>Direktur<br><?= $suratkeluar['nama_klien'] ?><br>Di<br><?= $suratkeluar['tempat'] ?></p>
+                <!-- Kolom kanan, disejajarkan tepat dengan Perihal -->
+                <td style="width: 35%; vertical-align: baseline; text-align: left; padding-top: 50px;">
+                    <p>Kepada Yth.<br>
+                        Direktur<br>
+                        <?= $suratkeluar['nama_klien'] ?><br><br>
+                        Di<br>
+                        <?= $suratkeluar['tempat'] ?>
+                    </p>
                 </td>
             </tr>
         </table>
 
-        <p><?= $konten ?></p>
-        <br>
-        <!-- Bagian "Hormat Kami" dan seterusnya di sebelah kanan -->
-        <div class="right-side">
-            <p>Hormat Kami,<br>PT. MITRANET SOFTWARE ONLINE<br>Purwokerto</p>
-            <p><img src='assets/images/ttd.png' style='height: 60px;' alt='Tanda Tangan'></p>
 
-            <p><?= $penerbit_nama ?><br><?= $penerbit_jabatan ?></p>
+        <div style="margin-left: 10%; text-align: justify; font-size: 11pt;">
+            <?= $konten ?>
+        </div>
+        <!-- Bagian "Hormat Kami" dan seterusnya di sebelah kanan -->
+        <div class="right-side" style="margin-left: auto; width: 250px; text-align: right;">
+            <p style="text-align: center;">Hormat Kami,
+            <p style="text-align: center;">PT. MITRANET SOFTWARE ONLINE</p>
+            <p style="text-align: center;">Purwokerto</p>
+
+            <?php if (!empty($qrcode)) : ?>
+                <!-- Tampilkan QR code jika dokumen sudah di-approve -->
+                <div style="text-align: center;">
+                    <img src="<?= $qrcode ?>" style="height: 100px;" alt="QR Code" loading="lazy">
+                </div>
+            <?php else : ?>
+                <!-- Tampilkan tanda tangan gambar jika belum di-approve -->
+            <?php endif; ?>
+
+            <p style="text-align: center;"><?= $penerbit_nama ?></p>
+            <p style="text-align: center;"><?= $penerbit_jabatan ?></p>
         </div>
 
 

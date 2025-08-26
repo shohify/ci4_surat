@@ -190,10 +190,10 @@
 
 <?= $this->endSection(); ?>
 <?= $this->section('script'); ?>
-<script src="https://cdn.ckeditor.com/ckeditor5/35.0.1/classic/ckeditor.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/super-build/ckeditor.js"></script>
 <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
 
-<script>
+<!-- <script>
     document.addEventListener("DOMContentLoaded", function() {
         let editorInstance = null; // Buat variabel global
 
@@ -223,6 +223,209 @@
         // .catch(error => {
         //     console.error("CKEditor Error:", error);
         // });
+
+        document.getElementById("btn_pdf").addEventListener("click", function() {
+            if (!editorInstance) {
+                console.error("CKEditor belum siap!");
+                return;
+            }
+
+            let konten = editorInstance.getData();
+
+            // ✅ Tampilkan animasi loading (Lottie)
+            document.getElementById('lottie-loader-overlay').classList.remove('hidden');
+
+            fetch('<?= base_url("preview-template/backdate"); ?>', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '<?= csrf_hash(); ?>'
+                    },
+                    body: JSON.stringify({
+                        konten: konten
+                    })
+                })
+                .then(response => response.blob())
+                .then(blob => {
+                    const pdfUrl = URL.createObjectURL(blob);
+                    document.getElementById('pdfPreviewIframe').src = pdfUrl;
+
+                    const myModal = new bootstrap.Modal(document.getElementById('previewModal'));
+                    myModal.show();
+
+                    // ⏳ Tunggu modal muncul, baru sembunyikan animasi
+                    const previewModal = document.getElementById('previewModal');
+                    previewModal.addEventListener('shown.bs.modal', function handler() {
+                        document.getElementById('lottie-loader-overlay').classList.add('hidden');
+                        previewModal.removeEventListener('shown.bs.modal', handler); // remove listener setelah jalan sekali
+                    });
+                })
+                .catch(error => {
+                    console.error('Error generating PDF:', error);
+                    document.getElementById('lottie-loader-overlay').classList.add('hidden');
+                });
+        });
+
+        $("#btn_simpan").click(function() {
+            var formData = {
+                id_surat_keluar: $("#id_surat_keluar").val(),
+                no_surat: $("#no_surat").val(),
+                tgl_surat: $("#tgl_surat").val(),
+                lampiran: $("#lampiran").val(),
+                perihal: $("#perihal").val(),
+                // tags: $("#tags").val(),
+                prioritas: $("#prioritas").val(),
+                konten: editorInstance.getData(), // Ambil data dari CKEditor
+
+            };
+
+            // console.log(formData); // Debugging untuk cek ID yang dikirim
+
+            $.ajax({
+                url: "<?= base_url('surat-keluar/simpan-draft-final'); ?>",
+                type: "POST",
+                data: formData,
+                success: function(response) {
+                    if (response.status === "success") {
+                        Swal.fire({
+                            title: "Berhasil!",
+                            text: response.message,
+                            icon: "success",
+                            timer: 2000,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = "<?= site_url('/surat-keluar'); ?>"; // Arahkan setelah sukses
+                        });
+                    } else {
+                        Swal.fire({
+                            title: "Gagal!",
+                            text: response.message,
+                            icon: "error",
+                            timer: 3000,
+                            showConfirmButton: true
+                        });
+                    }
+                },
+                error: function() {
+                    Swal.fire({
+                        title: "Error!",
+                        text: "Terjadi kesalahan saat menyimpan data!",
+                        icon: "error",
+                        timer: 3000,
+                        showConfirmButton: true
+                    });
+
+                }
+            });
+        });
+    });
+</script> -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let editorInstance = null;
+        var konten = `
+            <div class="body-container">
+                <p>Dengan Hormat,</p>
+                <p><br></p>
+                <p>Demikian yang dapat kami sampaikan. Atas perhatian dan kerjasama yang baik, kami ucapkan terima kasih.</p>
+            </div>
+            <br>
+        `;
+
+        CKEDITOR.ClassicEditor.create(document.getElementById("konten"), {
+                toolbar: {
+                    items: [
+                        'findAndReplace', 'selectAll', '|',
+                        'heading', '|',
+                        'bold', 'italic', 'strikethrough', 'underline', '|',
+                        'bulletedList', 'numberedList', 'todoList', '|',
+                        'fontSize', 'fontFamily', '|',
+                        'alignment', '|',
+                        // Tambahkan 'uploadImage' ke toolbar
+                        'uploadImage', '|',
+                        'undo', 'redo'
+                    ],
+                    shouldNotGroupWhenFull: true
+                },
+                list: {
+                    properties: {
+                        styles: true,
+                        startIndex: true,
+                        reversed: true
+                    }
+                },
+                heading: {
+                    options: [{
+                        model: 'paragraph',
+                        title: 'Paragraph',
+                        class: 'ck-heading_paragraph'
+                    }, {
+                        model: 'heading1',
+                        view: 'h1',
+                        title: 'Heading 1',
+                        class: 'ck-heading_heading1'
+                    }, {
+                        model: 'heading2',
+                        view: 'h2',
+                        title: 'Heading 2',
+                        class: 'ck-heading_heading2'
+                    }, {
+                        model: 'heading3',
+                        view: 'h3',
+                        title: 'Heading 3',
+                        class: 'ck-heading_heading3'
+                    }]
+                },
+                placeholder: 'Ketik atau tempelkan isi surat Anda di sini...',
+                fontFamily: {
+                    options: [
+                        'default', 'Arial, Helvetica, sans-serif', 'Courier New, Courier, monospace',
+                        'Georgia, serif', 'Lucida Sans Unicode, Lucida Grande, sans-serif',
+                        'Tahoma, Geneva, sans-serif', 'Times New Roman, Times, serif',
+                        'Trebuchet MS, Helvetica, sans-serif', 'Verdana, Geneva, sans-serif'
+                    ],
+                    supportAllValues: true
+                },
+                fontSize: {
+                    options: [10, 12, 14, 'default', 18, 20, 22],
+                    supportAllValues: true
+                },
+                htmlSupport: {
+                    allow: [{
+                        name: /.*/,
+                        attributes: true,
+                        classes: true,
+                        styles: true
+                    }]
+                },
+                htmlEmbed: {
+                    showPreviews: true
+                },
+                link: {
+                    decorators: {
+                        addTargetToExternalLinks: true,
+                        defaultProtocol: 'https://',
+                    }
+                },
+                // Hapus Base64UploadAdapter dari daftar plugin yang dihapus
+                removePlugins: [
+                    'AIAssistant', 'CKBox', 'CKFinder', 'EasyImage', 'MultiLevelList',
+                    'RealTimeCollaborativeComments', 'RealTimeCollaborativeTrackChanges',
+                    'RealTimeCollaborativeRevisionHistory', 'PresenceList', 'Comments',
+                    'TrackChanges', 'TrackChangesData', 'RevisionHistory', 'Pagination',
+                    'WProofreader', 'MathType', 'SlashCommand', 'Template', 'DocumentOutline',
+                    'FormatPainter', 'TableOfContents', 'PasteFromOfficeEnhanced', 'CaseChange'
+                ]
+            })
+            .then(editor => {
+                editorInstance = editor;
+                editor.setData(konten);
+                console.log("CKEditor berhasil dimuat dan konten diatur.");
+            })
+            .catch(error => {
+                console.error("Terjadi kesalahan saat memuat CKEditor:", error);
+            });
 
         document.getElementById("btn_pdf").addEventListener("click", function() {
             if (!editorInstance) {

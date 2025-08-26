@@ -34,9 +34,9 @@
             /* Tetap rata kiri dalam elemen */
         }
 
-        .header-table td {
+        /* .header-table td {
             vertical-align: top;
-        }
+        } */
 
         /* Pengaturan agar teks "Hormat Kami" sampai dengan "Direktur Utama" berada di kanan */
         .right-side {
@@ -51,8 +51,8 @@
     <div style="font-family: Arial, sans-serif;">
         <table class="header-table" width="100%">
             <tr>
-                <td width="63%"></td>
-                <td width="37%" style="text-align: left;">Purwokerto, <?= tanggal_indo($suratkeluar['tgl_surat']) ?></td>
+                <td width="60%"></td>
+                <td width="40%" style="text-align: left;">Purwokerto, <?= tanggal_indo($suratkeluar['tgl_surat']) ?></td>
             </tr>
         </table>
         <br>
@@ -96,16 +96,35 @@
             </tr>
         </table>
 
+        <div style="margin-left: 12%; text-align: justify; font-size: 11pt;">
+            <?= $konten ?>
+        </div>
 
-
-        <p><?= $konten ?></p>
+        <!-- <p><?= $konten ?></p> -->
         <br>
         <!-- Bagian "Hormat Kami" dan seterusnya di sebelah kanan -->
-        <div class="right-side">
-            <p>Hormat Kami,<br>PT. MITRANET SOFTWARE ONLINE<br>Purwokerto</p>
-            <p><img src='assets/images/ttd.png' style='height: 60px;' alt='Tanda Tangan'></p>
-            <p><?= $penerbit_nama ?><br><?= $penerbit_jabatan ?></p>
+        <div class="right-side" style="margin-left: auto; width: 250px; text-align: right;">
+            <p style="text-align: center;">Hormat Kami,
+            <p style="text-align: center;">PT. MITRANET SOFTWARE ONLINE</p>
+            <p style="text-align: center;">Purwokerto</p>
+
+            <?php if (!empty($qrcode)) : ?>
+                <!-- Tampilkan QR code jika dokumen sudah di-approve -->
+                <div style="text-align: center;">
+                    <img src="<?= $qrcode ?>" style="height: 100px;" alt="QR Code" loading="lazy">
+                </div>
+            <?php else : ?>
+                <!-- Tampilkan tanda tangan gambar jika belum di-approve -->
+            <?php endif; ?>
+
+            <p style="text-align: center;"><?= $penerbit_nama ?></p>
+            <p style="text-align: center;"><?= $penerbit_jabatan ?></p>
         </div>
+        <!-- <div class="right-side">
+            <p>Hormat Kami,<br>PT. MITRANET SOFTWARE ONLINE<br>Purwokerto</p>
+            <p><img src='assets/images/qrcodeno.jpg' style='height: 60px;' alt='Tanda Tangan'></p>
+            <p><?= $penerbit_nama ?><br><?= $penerbit_jabatan ?></p>
+        </div> -->
     </div>
 </body>
 
