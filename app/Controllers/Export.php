@@ -186,6 +186,12 @@ class Export extends BaseController
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Data surat keluar tidak ditemukan");
         }
 
+        // Ambil data penerbit dari tbl_karyawan + jabatan
+        $penerbit = $this->karyawanModel->getPenerbit($suratkeluar->penerbit_id);
+
+        $penerbit_nama = $penerbit->nama_lengkap ?? '';
+        $penerbit_jabatan = $penerbit->nama_jabatan ?? '';
+
         // Data yang diambil dari database
         $nomor    = $suratkeluar->no_surat;
         $lampiran = $suratkeluar->lampiran;
@@ -284,13 +290,15 @@ class Export extends BaseController
 
         // Konten utama dokumen
         $html = view('cetak/print_pengumuman', [
-            'tanggal'  => $tanggal,
-            'nomor'    => $nomor,
-            'lampiran' => $lampiran,
-            'perihal'  => $perihal,
-            'tempat'   => $tempat,
-            'content'  => $content,
-            'qrcode'   => $qrImageBase64,
+            'tanggal'          => $tanggal,
+            'nomor'            => $nomor,
+            'lampiran'         => $lampiran,
+            'perihal'          => $perihal,
+            'tempat'           => $tempat,
+            'content'          => $content,
+            'qrcode'           => $qrImageBase64,
+            'penerbit_nama'    => $penerbit_nama,
+            'penerbit_jabatan' => $penerbit_jabatan
         ]);
 
         //Tambahkan 2 baris ini untuk menaikkan limit PCRE
