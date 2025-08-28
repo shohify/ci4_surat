@@ -57,7 +57,7 @@
                                         <option value="backdate">Backdate</option>
                                         <option value="penawaran">Penawaran</option>
                                         <option value="pengumuman">Pengumuman Libur Operasional</option>
-                                        <option value="sponsor">Sponsor</option>
+                                        <!-- <option value="sponsor">Sponsor</option> -->
                                     </select>
                                     <small class="text-danger" id="error-message" style="display: none;"></small>
                                 </div>
