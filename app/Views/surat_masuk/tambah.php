@@ -238,6 +238,9 @@
                 $('#tujuan_surat').append('<option value="Divisi Core Banking">Divisi Core Banking</option>');
                 $('#tujuan_surat').append('<option value="Divisi Support">Divisi Support</option>');
             }
+            if (selectedPerusahaan === "PT Indotek Digital Solusindo") {
+                $('#tujuan_surat').append('<option value="digital">Digital Banking</option>');
+            }
         });
     });
 </script>

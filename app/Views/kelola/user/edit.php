@@ -98,7 +98,7 @@
                                     <div class="mb-3 row" id="klien" style="display: none;">
                                         <label class="col-sm-3 col-form-label">Klien</label>
                                         <div class="col-sm-9">
-                                            <select class="js-example-basic-single col-sm-12" id="klien_id" name="klien_id" required>
+                                            <select class="js-example-basic-single col-sm-12" id="klien_id" name="klien_id">
                                                 <option value="">-- Pilih Klien --</option>
                                                 <?php foreach ($kliens as $klien): ?>
                                                     <option value="<?= $klien->id_klien ?>" <?= ($user->klien_id == $klien->id_klien) ? 'selected' : '' ?>>
