@@ -282,6 +282,7 @@ $routes->group('preview-template', function ($routes) {
 $routes->get('export/print-suratkeluar/(:num)', 'Export::export_backdate/$1');
 $routes->get('export/print-surat-tugas/(:num)', 'Export::export_surat_tugas/$1');
 $routes->get('export/print-pengumuman/(:num)', 'Export::export_pengumuman/$1');
+$routes->get('export/print-ids/(:num)', 'Export::export_ids/$1');
 
 //Verifikasi surat keluar
 $routes->group('verifikasi', function ($routes) {

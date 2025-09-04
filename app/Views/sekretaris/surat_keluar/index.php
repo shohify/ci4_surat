@@ -185,14 +185,20 @@
 
         var id_surat_keluar = $(this).data('id_surat_keluar');
         var template = $(this).data('template') || '';
+        var divisi = $(this).data('divisi') || '';
 
         // 1. Tampilkan Lottie Loader
         $('#lottie-loader-overlay').removeClass('hidden');
 
         // 2. Tentukan URL
-        var url = (template === "pengumuman") ?
-            "/export/print-pengumuman/" + id_surat_keluar :
-            "/export/print-suratkeluar/" + id_surat_keluar;
+        var url;
+        if (divisi.toLowerCase() === 'digital') {
+            url = "/export/print-ids/" + id_surat_keluar; // Jika divisi = ids
+        } else if (template === "pengumuman") {
+            url = "/export/print-pengumuman/" + id_surat_keluar; // Jika template = pengumuman
+        } else {
+            url = "/export/print-suratkeluar/" + id_surat_keluar; // URL standar
+        }
 
         // 3. Lakukan AJAX
         $.ajax({

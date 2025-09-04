@@ -496,6 +496,136 @@ class Export extends BaseController
         // return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Tugas_{$no_surat}.pdf"]);
     }
 
+    // Export IDS
+    public function export_ids($id)
+    {
+        // Ambil data surat keluar
+        $suratkeluar = $this->suratKeluarModel->find($id);
+
+        // Ambil data penerbit dari tbl_karyawan + jabatan
+        $penerbit = $this->karyawanModel->getPenerbit($suratkeluar->penerbit_id);
+
+        $penerbit_nama = $penerbit->nama_lengkap ?? '';
+        $penerbit_jabatan = $penerbit->nama_jabatan ?? '';
+
+        // Data surat keluar
+        $nomor      = $suratkeluar->no_surat;
+        $tanggal    = $suratkeluar->tgl_surat;
+        $perihal    = $suratkeluar->perihal;
+        $lampiran   = $suratkeluar->lampiran;
+        $nama       = $suratkeluar->nama_klien;
+        $tempat     = $suratkeluar->tempat;
+        $konten     = $suratkeluar->konten;
+
+        $qrImageBase64 = null;
+
+        if (!empty($suratkeluar->qrcode)) {
+            $url = base_url('verifikasi/surat/' . $suratkeluar->qrcode);
+            $qrCode = new QrCode($url);
+            $writer = new PngWriter();
+            $result = $writer->write($qrCode);
+            $qrImageBase64 = $result->getDataUri();
+        } else {
+            // Gambar default jika qrcode kosong (konversi ke base64)
+            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg'; // pastikan path-nya benar
+            if (file_exists($defaultImagePath)) {
+                $qrImageBase64 = 'data:image/jpeg;base64,' . base64_encode(file_get_contents($defaultImagePath));
+            }
+        }
+
+        // Inisialisasi mPDF
+        $mpdf = new Mpdf([
+            'format' => [210, 297],
+            'margin_top' => 31,
+            'margin_bottom' => 25, // Beri ruang lebih untuk footer
+            'margin_left' => 10,
+            'margin_right' => 10,
+        ]);
+
+        // Header
+        $mpdf->SetHTMLHeader("
+            <table width='100%' style='font-family: Cambria, sans-serif;'>
+                <tr>
+                    <th rowspan='3'>
+                        <img src='assets/images/ids.png' style='height: 60px;' alt='Logo Perusahaan' />
+                    </th>
+                    <td>
+                        <h2>PT. INDOTEK DIGITAL SOLUSINDO</h2>
+                        <p>Ruko Perum Griya Karang Indah Blok B.5</p>
+                        <p>Jl Gerilya Kel. Karangpucung Kec. Purwokerto Selatan Kab. Banyumas</p>
+                    </td>
+                </tr>
+            </table>
+        ");
+
+        // ===================================================================================
+        // BAGIAN FOOTER YANG DIPERBARUI
+        // ===================================================================================
+        $mpdf->SetHTMLFooter("
+            <div style='font-family: Cambria, sans-serif; font-size: 8pt;'>
+                <table style='width: 100%;'>
+                    <tbody>
+                        <tr>
+                            <!-- Kolom kiri untuk mendorong konten ke kanan -->
+                            <td style='width: 40%;'></td>
+                            
+                            <!-- Kolom kanan berisi semua konten footer -->
+                            <td style='width: 90%; text-align: right; vertical-align: top;'>
+                                
+                                <!-- Alamat -->
+                                <b>Jalan Gerilya Tengah, Komplek Perum Griya Karang Indah Blok B4-5 Purwokerto</b><br>
+                                official@digitechsolusindo.co.id <br> 
+                                <a href='https://www.digitechsolusindo.co.id'>www.digitechsolusindo.co.id</a>
+                                
+                                <!-- Tabel Paraf (dibuat dengan div agar float berfungsi baik) -->
+                                <div style='text-align: right;'>
+                                    <table border='1' style='display: inline-block; border-collapse: collapse; text-align: center; width: 200px; font-size: 9pt;'>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan='3' style='height: 20px; font-weight: bold;'>Paraf</td>
+                                            </tr>
+                                            <tr>
+                                                <td style='height: 30px; width: 33.33%;'></td>
+                                                <td style='height: 30px; width: 33.33%;'></td>
+                                                <td style='height: 30px; width: 33.33%;'></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        ");
+
+        // Konten utama (HTML untuk isi surat)
+        $html = view('cetak/print_ids', [
+            'tgl_surat'         => $tanggal,
+            'no_surat'          => $nomor,
+            'lampiran'          => $lampiran,
+            'perihal'           => $perihal,
+            'nama_klien'        => $nama,
+            'tempat'            => $tempat,
+            'konten'            => $konten,
+            'qrcode'            => $qrImageBase64,
+            'penerbit_nama'     => $penerbit_nama,
+            'penerbit_jabatan'  => $penerbit_jabatan,
+        ]);
+
+        ini_set('pcre.backtrack_limit', 2000000);
+        ini_set('pcre.recursion_limit', 2000000);
+        $mpdf->WriteHTML($html);
+
+        // Encode hasil PDF sebagai base64 untuk dikembalikan via AJAX
+        $pdfContent = base64_encode($mpdf->Output('', 'S'));
+
+        return $this->response->setJSON([
+            'pdf' => $pdfContent,
+            'filename' => "Surat_Keluar_{$nomor}.pdf"
+        ]);
+    }
+
 
     // Lapoaran Surat Masuk
     public function export_surat_masuk_pdf()
