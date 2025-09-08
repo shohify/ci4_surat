@@ -88,6 +88,10 @@ class Export extends BaseController
             'margin_right' => 10,
         ]);
 
+        // ini yang penting: biar margin mengikuti tinggi header/footer
+        $mpdf->setAutoTopMargin = 'stretch';
+        $mpdf->setAutoBottomMargin = 'stretch';
+
         // Header
         $mpdf->SetHTMLHeader("
         <table width='100%' style='font-family: Cambria, sans-serif;'>
@@ -224,6 +228,9 @@ class Export extends BaseController
             'format' => [210, 330], //format f4
             'margin_top' => 35,
         ]);
+        // ini yang penting: biar margin mengikuti tinggi header/footer
+        $mpdf->setAutoTopMargin = 'stretch';
+        $mpdf->setAutoBottomMargin = 'stretch';
 
         // Mengatur header
         $mpdf->SetHTMLHeader("
