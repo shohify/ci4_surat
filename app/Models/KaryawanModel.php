@@ -54,12 +54,20 @@ class KaryawanModel extends Model
         return $query->getResult();
     }
 
-    public function getPejabat()
+    public function getPejabat($divisi)
     {
+        $jabatan = [];
+        if ($divisi === 'digital') {
+            $jabatan = ['Kadiv Digital Banking'];
+        } else {
+            $jabatan = ['Direktur Utama', 'Direktur Operasional', 'Asisten Direktur', 'Kadiv Core Banking'];
+        }
+
         $karyawan = $this->db->table('karyawan');
         $karyawan->select(' karyawan.id_karyawan, karyawan.nama_lengkap, jabatan.nama_jabatan');
         $karyawan->join('jabatan', 'jabatan.id_jabatan = karyawan.jabatan_id');
-        $karyawan->whereIn('jabatan.nama_jabatan', ['Direktur Utama', 'Direktur Operasional', 'Asisten Direktur', 'Kadiv Core Banking']);
+        // $karyawan->whereIn('jabatan.nama_jabatan', ['Direktur Utama', 'Direktur Operasional', 'Asisten Direktur', 'Kadiv Core Banking']);
+        $karyawan->whereIn('jabatan.nama_jabatan', $jabatan);
         $query = $karyawan->get();
 
         return $query->getResult();
