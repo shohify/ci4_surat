@@ -98,14 +98,14 @@
         </table> -->
         <table class="header-table" width="100%" style="padding-top: 10px;">
             <tr>
-                <td width="65%"></td>
-                <td width="35%" style="text-align: left;">Purwokerto, <?= tanggal_indo($tgl_surat) ?></td>
+                <td width="60%"></td>
+                <td width="40%" style="text-align: left;">Purwokerto, <?= tanggal_indo($tgl_surat) ?></td>
             </tr>
         </table>
         <table style="width: 100%; font-size: 11pt; border-collapse: collapse; margin-top: 15px;">
             <tr>
                 <!-- Kolom kiri -->
-                <td style="width: 65%; vertical-align: top;">
+                <td style="width: 60%; vertical-align: top;">
                     <table style="width: 100%; font-size: 11pt; border-collapse: collapse;">
                         <tr>
                             <td style="width: 20%; padding: 0;">Nomor</td>
@@ -126,7 +126,7 @@
                 </td>
 
                 <!-- Kolom kanan, disejajarkan tepat dengan Perihal -->
-                <td style="width: 35%; vertical-align: baseline; text-align: left; padding-top: 60px;">
+                <td style="width: 40%; vertical-align: baseline; text-align: left; padding-top: 60px;">
                     <p>Kepada Yth.<br>
                         Direktur<br>
                         <?= $nama_klien ?><br><br>
