@@ -49,14 +49,15 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
+                                    <th>Tgl Terima</th>
                                     <th>File</th>
                                     <th>Bpr/Klien</th>
                                     <th>Tgl Surat</th>
                                     <th>No Surat</th>
                                     <th>Perihal</th>
                                     <th>Catatan</th>
-                                    <th>Progres Surat</th>
-                                    <th>Handler Surat</th>
+                                    <th>Progres</th>
+                                    <th>Handle</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -67,6 +68,7 @@
                                 ?>
                                     <tr>
                                         <td><?= $no++; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($disposisiatas->tgl_terima)); ?></td>
                                         <td class="action">
                                             <?php if (!empty($disposisiatas->file)) : ?>
                                                 <?php $file_url = base_url('file/surat_masuk/' . $disposisiatas->file); ?>
@@ -169,6 +171,7 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
+                                    <th>Tgl Terima</th>
                                     <th>File</th>
                                     <th>Bpr/Klien</th>
                                     <th>Tgl Surat</th>
@@ -177,9 +180,9 @@
                                     <th>Disposisi Kadiv</th>
                                     <th>Disposisi Dirops</th>
                                     <th>Disposisi Dirut</th>
-                                    <th>Progres Surat</th>
+                                    <th>Progres</th>
                                     <th>Status Disposisi</th>
-                                    <th>Handler Surat</th>
+                                    <th>Handle</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -190,6 +193,7 @@
                                 ?>
                                     <tr>
                                         <td><?= $no++; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($disposisibawahan->tgl_terima)); ?></td>
                                         <td class="action">
                                             <?php if (!empty($disposisibawahan->file)) : ?>
                                                 <?php $file_url = base_url('file/surat_masuk/' . $disposisibawahan->file); ?>

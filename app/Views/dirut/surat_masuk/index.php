@@ -49,6 +49,7 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
+                                    <th>Tgl Terima</th>
                                     <th>File</th>
                                     <th>Bpr/Klien</th>
                                     <th>Tgl Surat</th>
@@ -59,9 +60,9 @@
                                     <th>Disposisi Kadiv</th>
                                     <th>Disposisi Dirops</th>
                                     <th>Disposisi Dirut</th>
-                                    <th>Progres Surat</th>
+                                    <th>Progres</th>
                                     <th>Status Disposisi</th>
-                                    <th>Handler Surat</th>
+                                    <th>Handle</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -72,6 +73,7 @@
                                 ?>
                                     <tr>
                                         <td><?= $no++; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($suratmasuk->tgl_terima)); ?></td>
                                         <td class="action">
                                             <?php if (!empty($suratmasuk->file)) : ?>
                                                 <?php $file_url = base_url('file/surat_masuk/' . $suratmasuk->file); ?>
