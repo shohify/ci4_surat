@@ -99,7 +99,7 @@
                                                 <span>Tidak ada file</span>
                                             <?php endif; ?>
                                         </td>
-                                        <td><?= $disposisiatas->nama_klien; ?></td>
+                                        <td><?= $disposisiatas->nama_pengirim; ?></td>
                                         <td><?= date('d/m/Y', strtotime($disposisiatas->tgl_surat)); ?></td>
                                         <td>
                                             <a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal"
@@ -224,7 +224,7 @@
                                                 <span>Tidak ada file</span>
                                             <?php endif; ?>
                                         </td>
-                                        <td><?= $disposisibawahan->nama_klien; ?></td>
+                                        <td><?= $disposisibawahan->nama_pengirim; ?></td>
                                         <td><?= date('d/m/Y', strtotime($disposisibawahan->tgl_surat)); ?></td>
                                         <td>
                                             <a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal"

@@ -91,10 +91,10 @@ class SuratMasuk extends BaseController
         ];
         $this->riwayatSuratMasukModel->save($riwayat);
 
-        kirim_notif_disposisi_surat_masuk(
-            $id_user,
-            $id_surat
-        );
+        // kirim_notif_disposisi_surat_masuk(
+        //     $id_user,
+        //     $id_surat
+        // );
 
         // // Simpan riwayat
         // $this->riwayatSuratMasukModel->insert([

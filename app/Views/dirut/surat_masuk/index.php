@@ -103,7 +103,7 @@
                                                 <span>Tidak ada file</span>
                                             <?php endif; ?>
                                         </td>
-                                        <td><?= $suratmasuk->nama_klien; ?></td>
+                                        <td><?= $suratmasuk->nama_pengirim; ?></td>
                                         <td><?= date('d/m/Y', strtotime($suratmasuk->tgl_surat)); ?></td>
                                         <td>
                                             <a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal"

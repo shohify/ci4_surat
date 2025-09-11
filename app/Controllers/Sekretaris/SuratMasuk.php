@@ -50,7 +50,7 @@ class SuratMasuk extends BaseController
                 'no'            => $no,
                 'tgl_terima'    => tanggal_indo($row->tgl_terima),
                 'file'          => formatFilePreview($row->file, $row->id_surat_masuk),
-                'nama_klien'    => $row->nama_klien,
+                'nama_klien'    => $row->nama_pengirim,
                 'no_surat'      => '<a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal" data-id="' . $row->id_surat_masuk . '">' . $row->no_surat . '</a>',
                 'perihal'       => $row->perihal,
                 'status_surat'  => formatStatusSurat($row->status_surat),
@@ -123,10 +123,10 @@ class SuratMasuk extends BaseController
         ];
         $this->riwayatSuratMasukModel->save($riwayat);
 
-        kirim_notif_disposisi_surat_masuk(
-            $id_user,
-            $id_surat
-        );
+        // kirim_notif_disposisi_surat_masuk(
+        //     $id_user,
+        //     $id_surat
+        // );
 
 
         session()->setFlashdata('pesan', 'Berhasil disposisi!');

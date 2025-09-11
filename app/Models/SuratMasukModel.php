@@ -62,11 +62,7 @@ class SuratMasukModel extends Model
 
         $divisi = session()->get('divisi');
 
-        $builder = $this->select('surat_masuk.id_surat_masuk, surat_masuk.surat_dari, surat_masuk.no_surat, surat_masuk.tgl_surat, 
-        surat_masuk.tgl_terima, surat_masuk.perihal, surat_masuk.produk, surat_masuk.perusahaan, 
-        surat_masuk.tujuan_surat, surat_masuk.handler_surat, surat_masuk.status_surat, 
-        surat_masuk.progres_surat, surat_masuk.tags, surat_masuk.input_by, surat_masuk.file, 
-        surat_masuk.butuh_balas, surat_masuk.status_balas, klien.nama_klien')
+        $builder = $this->select('surat_masuk.*, CASE WHEN surat_masuk.klien_id IS NOT NULL AND surat_masuk.klien_id != 0 THEN klien.nama_klien ELSE surat_masuk.pengirim_non_klien END AS nama_pengirim', false)
             ->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left')
             ->where('surat_masuk.tujuan_surat', $divisi);
 
