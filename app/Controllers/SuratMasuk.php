@@ -80,19 +80,20 @@ class SuratMasuk extends BaseController
         try {
             $id_user = session()->get('id_user');
             $data = [
-                'tgl_surat'       => $this->request->getPost('tgl_surat'),
-                'no_surat'        => $this->request->getPost('no_surat'),
-                'perihal'         => $this->request->getPost('perihal'),
-                'tgl_terima'      => $this->request->getPost('tgl_terima'),
-                'klien_id'        => $this->request->getPost('klien_id'),
-                'surat_dari'      => $this->request->getPost('surat_dari'),
-                'tujuan_surat'    => $this->request->getPost('tujuan_surat'),
-                'perusahaan'      => $this->request->getPost('perusahaan'),
-                'produk'          => implode(', ', $this->request->getPost('produk')),
-                'prioritas_surat' => $this->request->getPost('prioritas_surat'),
-                'butuh_balas'     => $this->request->getPost('butuh_balas'),
-                'file'            => $nama_file,
-                'user_id_input'   => $id_user
+                'tgl_surat'          => $this->request->getPost('tgl_surat'),
+                'no_surat'           => $this->request->getPost('no_surat'),
+                'perihal'            => $this->request->getPost('perihal'),
+                'tgl_terima'         => $this->request->getPost('tgl_terima'),
+                'klien_id'           => $this->request->getPost('klien_id'),
+                'pengirim_non_klien' => $this->request->getPost('pengirim_non_klien'),
+                'surat_dari'         => $this->request->getPost('surat_dari'),
+                'tujuan_surat'       => $this->request->getPost('tujuan_surat'),
+                'perusahaan'         => $this->request->getPost('perusahaan'),
+                'produk'             => implode(', ', $this->request->getPost('produk')),
+                'prioritas_surat'    => $this->request->getPost('prioritas_surat'),
+                'butuh_balas'        => $this->request->getPost('butuh_balas'),
+                'file'               => $nama_file,
+                'user_id_input'      => $id_user
             ];
 
             $this->suratMasukModel->insert($data);

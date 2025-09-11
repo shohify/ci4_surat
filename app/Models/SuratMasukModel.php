@@ -14,6 +14,7 @@ class SuratMasukModel extends Model
     protected $allowedFields = [
         'user_id',
         'klien_id',
+        'pengirim_non_klien',
         'surat_dari',
         'no_surat',
         'tgl_surat',
@@ -28,7 +29,6 @@ class SuratMasukModel extends Model
         'status_surat',
         'progres_surat',
         'tags',
-        'input_by',
         'open_at',
         'update_at',
         'tgl_disposisi_kadiv',
@@ -285,10 +285,15 @@ class SuratMasukModel extends Model
     {
         $user_id  = session()->get('id_user');
         $builder = $this->table('surat_masuk');
-        $builder->select('surat_masuk.*, klien.nama_klien');
-        $builder->join('klien', 'klien.id_klien = surat_masuk.klien_id');
+        $builder->select("surat_masuk.*, 
+                        CASE 
+                            WHEN surat_masuk.klien_id IS NOT NULL AND surat_masuk.klien_id != 0 THEN klien.nama_klien 
+                            ELSE surat_masuk.pengirim_non_klien 
+                        END as nama_pengirim", false);
+        $builder->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left');
         $builder->where('progres_surat', 'Proses');
         $builder->where('user_id_input', $user_id);
+        $builder->orderBy('surat_masuk.tgl_terima', 'DESC');
         $query = $builder->get();
 
         // Kembalikan hasil query

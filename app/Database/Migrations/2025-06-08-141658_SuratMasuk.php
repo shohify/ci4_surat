@@ -19,6 +19,11 @@ class SuratMasuk extends Migration
                 'null'            => true,
                 'null'            => true
             ],
+            'pengirim_non_klien' => [
+                'type'            => 'VARCHAR',
+                'constraint'      => 128,
+                'null'            => true
+            ],
             'surat_dari' => [
                 'type'            => 'VARCHAR',
                 'constraint'      => 128,

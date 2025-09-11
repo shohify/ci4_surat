@@ -122,7 +122,7 @@
                                         </td>
                                         <td><?= date('d/m/Y', strtotime($suratmasuk->tgl_surat)); ?></td>
                                         <td><?= $suratmasuk->no_surat; ?></td>
-                                        <td><?= $suratmasuk->nama_klien; ?></td>
+                                        <td><?= $suratmasuk->nama_pengirim; ?></td>
                                         <td><?= $suratmasuk->perihal; ?></td>
                                         <td>
                                             <?php if ($suratmasuk->progres_surat == 'Proses') : ?>

@@ -51,6 +51,16 @@
                         <div class="row">
                             <div class="col">
                                 <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Surat dari</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="surat_dari" name="surat_dari">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="Klien MSO">Klien MSO</option>
+                                            <option value="Non MSO">Non MSO</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row" style="display: none;" id="klien">
                                     <label class="col-sm-3 col-form-label">Klien</label>
                                     <div class="col-sm-9">
                                         <select class="js-example-basic-single col-sm-12" id="klien_id" name="klien_id">
@@ -62,14 +72,10 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Surat dari</label>
+                                <div class="mb-3 row" style="display: none;" id="non_klien">
+                                    <label class="col-sm-3 col-form-label">Klien</label>
                                     <div class="col-sm-9">
-                                        <select class="js-example-basic-single col-sm-12" id="surat_dari" name="surat_dari">
-                                            <option value="">-- Pilih --</option>
-                                            <option value="Klien MSO">Klien MSO</option>
-                                            <option value="Non MSO">Non MSO</option>
-                                        </select>
+                                        <input class="form-control" type="text" id="pengirim_non_klien" name="pengirim_non_klien" placeholder="" required>
                                     </div>
                                 </div>
                                 <div class="mb-3 row">
@@ -245,6 +251,26 @@
     });
 </script>
 
+<script>
+    // Versi jQuery (lebih konsisten dengan script Anda yang lain)
+    $(document).ready(function() {
+        $('#surat_dari').on('change', function() {
+            let selectedValue = $(this).val();
+            let formKlien = $('#klien');
+            let formNonKlien = $('#non_klien');
 
+            if (selectedValue === 'Klien MSO') {
+                formKlien.show();
+                formNonKlien.hide();
+            } else if (selectedValue === 'Non MSO') {
+                formKlien.hide();
+                formNonKlien.show();
+            } else {
+                formKlien.hide();
+                formNonKlien.hide();
+            }
+        });
+    });
+</script>
 
 <?= $this->endSection() ?>
