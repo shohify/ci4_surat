@@ -135,10 +135,11 @@ class SuratMasuk extends BaseController
 
     public function balas($id)
     {
+        $divisi = session()->get('divisi');
         $data = [
             'title' => 'Balas Surat',
             'suratmasuk' => $this->suratMasukModel->getBalas($id),
-            'pejabats' => $this->karyawanModel->getPejabat(),
+            'pejabats' => $this->karyawanModel->getPejabat($divisi),
         ];
         return view('sekretaris/surat_masuk/balas', $data);
     }
