@@ -107,11 +107,11 @@ class SuratMasuk extends BaseController
         ];
         $this->riwayatSuratMasukModel->insert($riwayat);
 
-        kirim_notif_surat_masuk_dari_klien(
-            $data['no_surat'],
-            $data['perihal'],
-            $klien_id
-        );
+        // kirim_notif_surat_masuk_dari_klien(
+        //     $data['no_surat'],
+        //     $data['perihal'],
+        //     $klien_id
+        // );
 
         return redirect()->to('/klien/surat');
     }
