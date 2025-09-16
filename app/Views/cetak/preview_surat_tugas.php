@@ -171,7 +171,7 @@
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; c. Tanggal Bertugas</td>
-                <td> : <?= tanggal_indo($surattugas->tgl_bertugas) ?></td>
+                <td> : <?= tanggal_indo($surattugas->tgl_tugas_mulai) ?><?= !empty($surattugas->tgl_tugas_selesai) ? " - " . tanggal_indo($surattugas->tgl_tugas_selesai) : '' ?></td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; d. Jam Tugas</td>
@@ -233,9 +233,13 @@
             <p>(..........................................)</p>
         </div>
 
+        <?php
+        date_default_timezone_set('Asia/Jakarta');
+        $cetak = date('Y-m-d');
+        ?>
         <!-- Tanda tangan kanan -->
         <div class="right-signature" style="margin-top: -395px; margin-left: auto; width: 190px; text-align: right;">
-            <p>Purwokerto, <?= tanggal_indo($surattugas->tgl_bertugas) ?></p>
+            <p>Purwokerto, <?= tanggal_indo($cetak) ?></p>
             <p>PT. Mitranet Software Online</p>
             <p><img src="assets/images/qrcodeno.jpg" style="height: 100px;" alt="QR Code" loading="lazy"></p>
 

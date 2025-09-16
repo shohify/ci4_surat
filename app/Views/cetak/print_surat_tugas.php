@@ -208,11 +208,11 @@
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; c. Tanggal Bertugas</td>
-                <td> : <?= tanggal_indo($tgl_bertugas) ?></td>
+                <td> : <?= tanggal_indo($tgl_tugas_mulai) ?><?= !empty($tgl_tugas_selesai) ? " - " . tanggal_indo($tgl_tugas_selesai) : '' ?></td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; d. Jam Tugas</td>
-                <td> : <?= $jam_tugas ?></td>
+                <td> : <?= $jam_tugas ?> WIB</td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; e. Tanggal & Jam Kembali</td>
@@ -273,8 +273,12 @@
             <p>(..........................................)</p>
         </div>
 
+        <?php
+        date_default_timezone_set('Asia/Jakarta');
+        $cetak = date('Y-m-d');
+        ?>
         <div class="right-signature" style="margin-top:<?= $signature_margin_top ?>; margin-left: 450px; width: 30%; text-align: center;">
-            <p>Purwokerto, <?= tanggal_indo($tgl_bertugas) ?></p>
+            <p>Purwokerto, <?= tanggal_indo($cetak) ?></p>
             <p>PT. Mitranet Software Online</p>
 
             <?php if (!empty($qrcode)) : ?>

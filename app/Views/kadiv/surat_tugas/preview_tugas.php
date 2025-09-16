@@ -162,9 +162,15 @@
                                     </div>
                                 </div>
                                 <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Tanggal Bertugas</label>
+                                    <label class="col-sm-3 col-form-label">Tanggal Mulai Bertugas</label>
                                     <div class="col-sm-9">
-                                        <input class="form-control" type="date" id="tgl_bertugas" name="tgl_bertugas" value="<?= $surattugas->tgl_bertugas; ?>" required>
+                                        <input class="form-control" type="date" id="tgl_tugas_mulai" name="tgl_tugas_mulai" value="<?= $surattugas->tgl_tugas_mulai; ?>" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Tanggal Selesai Bertugas</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="date" id="tgl_tugas_selesai" name="tgl_tugas_selesai" value="<?= $surattugas->tgl_tugas_selesai; ?>" required>
                                     </div>
                                 </div>
                                 <div class="mb-3 row">
@@ -280,7 +286,8 @@
             tgl_kembali: $("#tgl_kembali").val(),
             lama_bertugas: $("#lama_bertugas").val(),
             jam_tugas: $("#jam_tugas").val(),
-            tgl_bertugas: $("#tgl_bertugas").val(),
+            tgl_tugas_mulai: $("#tgl_tugas_mulai").val(),
+            tgl_tugas_selesai: $("#tgl_tugas_selesai").val(),
             lpj: $("#lpj").val(),
             laporan: $("#laporan").val(),
             keterangan: $("#keterangan").val()

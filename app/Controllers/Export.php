@@ -346,7 +346,8 @@ class Export extends BaseController
         $tanggal_kembali   = $surattugas->tgl_kembali;
         $lama_bertugas     = $surattugas->lama_bertugas;
         $jam_tugas         = $surattugas->jam_tugas;
-        $tanggal_bertugas  = $surattugas->tgl_bertugas;
+        $tgl_tugas_mulai   = $surattugas->tgl_tugas_mulai;
+        $tgl_tugas_selesai = $surattugas->tgl_tugas_selesai;
         $lpj               = $surattugas->lpj;
         $keterangan        = $surattugas->keterangan;
         $jam_berangkat     = $surattugas->jam_berangkat;
@@ -438,23 +439,24 @@ class Export extends BaseController
 
         // Konten utama dokumen
         $data = [
-            'no_surat'      => $no_surat,
-            'unit_kerja'    => $unit_kerja,
-            'tempat'        => $tempat_dituju,
-            'alamat'        => $alamat,
-            'tugas'         => $tugas,
-            'tgl_berangkat' => $tanggal_berangkat,
-            'tgl_kembali'   => $tanggal_kembali,
-            'lama_bertugas' => $lama_bertugas,
-            'jam_tugas'     => $jam_tugas,
-            'tgl_bertugas'  => $tanggal_bertugas,
-            'lpj'           => $lpj,
-            'keterangan'    => $keterangan,
-            'anggota'       => $anggota_array,
-            'qrcode'        => $qrImageBase64,
-            'jam_berangkat' => $jam_berangkat,
-            'jam_kembali'   => $jam_kembali,
-            'laporan'       => $laporan
+            'no_surat'          => $no_surat,
+            'unit_kerja'        => $unit_kerja,
+            'tempat'            => $tempat_dituju,
+            'alamat'            => $alamat,
+            'tugas'             => $tugas,
+            'tgl_berangkat'     => $tanggal_berangkat,
+            'tgl_kembali'       => $tanggal_kembali,
+            'lama_bertugas'     => $lama_bertugas,
+            'jam_tugas'         => $jam_tugas,
+            'tgl_tugas_mulai'   => $tgl_tugas_mulai,
+            'tgl_tugas_selesai' => $tgl_tugas_selesai,
+            'lpj'               => $lpj,
+            'keterangan'        => $keterangan,
+            'anggota'           => $anggota_array,
+            'qrcode'            => $qrImageBase64,
+            'jam_berangkat'     => $jam_berangkat,
+            'jam_kembali'       => $jam_kembali,
+            'laporan'           => $laporan
         ];
 
         // Definisikan teks KETERANGAN untuk setiap halaman

@@ -64,24 +64,25 @@ class SuratTugas extends BaseController
             return redirect()->back()->withInput();
         }
         $data = [
-            'no_surat'      => $this->request->getPost('no_surat'),
-            'unit_kerja'    => $this->request->getPost('unit_kerja'),
-            'tempat'        => $this->request->getPost('tempat'),
-            'alamat'        => $this->request->getPost('alamat'),
-            'tugas'         => $this->request->getPost('tugas'),
-            'tgl_berangkat' => $this->request->getPost('tgl_berangkat'),
-            'tgl_kembali'   => $this->request->getPost('tgl_kembali'),
-            'lama_bertugas' => $this->request->getPost('lama_bertugas'),
-            'jam_tugas'     => $this->request->getPost('jam_tugas'),
-            'tgl_bertugas'  => $this->request->getPost('tgl_bertugas'),
-            'lpj'           => $this->request->getPost('lpj'),
-            'laporan'       => $this->request->getPost('laporan'),
-            'keterangan'    => $this->request->getPost('keterangan'),
-            'anggota'       => implode(',', $anggota),  // Menyimpan anggota sebagai string yang dipisahkan koma
-            'created_at'    => $created_at,
-            'progres'       => 'proses draft',
-            'jam_berangkat' => $this->request->getPost('jam_berangkat'),
-            'jam_kembali'   => $this->request->getPost('jam_kembali')
+            'no_surat'          => $this->request->getPost('no_surat'),
+            'unit_kerja'        => $this->request->getPost('unit_kerja'),
+            'tempat'            => $this->request->getPost('tempat'),
+            'alamat'            => $this->request->getPost('alamat'),
+            'tugas'             => $this->request->getPost('tugas'),
+            'tgl_berangkat'     => $this->request->getPost('tgl_berangkat'),
+            'tgl_kembali'       => $this->request->getPost('tgl_kembali'),
+            'lama_bertugas'     => $this->request->getPost('lama_bertugas'),
+            'jam_tugas'         => $this->request->getPost('jam_tugas'),
+            'tgl_tugas_mulai'   => $this->request->getPost('tgl_tugas_mulai'),
+            'tgl_tugas_selesai' => $this->request->getPost('tgl_tugas_selesai'),
+            'lpj'               => $this->request->getPost('lpj'),
+            'laporan'           => $this->request->getPost('laporan'),
+            'keterangan'        => $this->request->getPost('keterangan'),
+            'anggota'           => implode(',', $anggota),  // Menyimpan anggota sebagai string yang dipisahkan koma
+            'created_at'        => $created_at,
+            'progres'           => 'proses draft',
+            'jam_berangkat'     => $this->request->getPost('jam_berangkat'),
+            'jam_kembali'       => $this->request->getPost('jam_kembali')
         ];
         // dd($data);
 
@@ -211,23 +212,24 @@ class SuratTugas extends BaseController
             $id   = $this->request->getPost('id_surat_tugas');
 
             $data = [
-                'no_surat'      => $this->request->getPost('no_surat'),
-                'unit_kerja'    => $this->request->getPost('unit_kerja'),
-                'tempat'        => $this->request->getPost('tempat'),
-                'alamat'        => $this->request->getPost('alamat'),
-                'tugas'         => $this->request->getPost('tugas'),
-                'tgl_berangkat' => $this->request->getPost('tgl_berangkat'),
-                'jam_berangkat' => $this->request->getPost('jam_berangkat'),
-                'jam_kembali'   => $this->request->getPost('jam_kembali'),
-                'tgl_kembali'   => $this->request->getPost('tgl_kembali'),
-                'lama_bertugas' => $this->request->getPost('lama_bertugas'),
-                'jam_tugas'     => $this->request->getPost('jam_tugas'),
-                'tgl_bertugas'  => $this->request->getPost('tgl_bertugas'),
-                'lpj'           => $this->request->getPost('lpj'),
-                'laporan'       => $this->request->getPost('laporan'),
-                'keterangan'    => $this->request->getPost('keterangan'),
-                'progres'       => 'draft',
-                'status'        => 'belum dibaca',
+                'no_surat'          => $this->request->getPost('no_surat'),
+                'unit_kerja'        => $this->request->getPost('unit_kerja'),
+                'tempat'            => $this->request->getPost('tempat'),
+                'alamat'            => $this->request->getPost('alamat'),
+                'tugas'             => $this->request->getPost('tugas'),
+                'tgl_berangkat'     => $this->request->getPost('tgl_berangkat'),
+                'jam_berangkat'     => $this->request->getPost('jam_berangkat'),
+                'jam_kembali'       => $this->request->getPost('jam_kembali'),
+                'tgl_kembali'       => $this->request->getPost('tgl_kembali'),
+                'lama_bertugas'     => $this->request->getPost('lama_bertugas'),
+                'jam_tugas'         => $this->request->getPost('jam_tugas'),
+                'tgl_tugas_mulai'   => $this->request->getPost('tgl_tugas_mulai'),
+                'tgl_tugas_selesai' => $this->request->getPost('tgl_tugas_selesai'),
+                'lpj'               => $this->request->getPost('lpj'),
+                'laporan'           => $this->request->getPost('laporan'),
+                'keterangan'        => $this->request->getPost('keterangan'),
+                'progres'           => 'draft',
+                'status'            => 'belum dibaca',
             ];
 
 
