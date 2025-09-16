@@ -22,7 +22,7 @@ class Klien extends BaseController
     {
         $data = [
             'title'  => 'Kelola Klien',
-            'kliens' => $this->klienModel->findAll(),
+            'kliens' => $this->klienModel->getAllKlien(),
         ];
 
         return view('kelola/klien/index', $data);
