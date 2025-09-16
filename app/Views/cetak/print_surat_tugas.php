@@ -212,7 +212,7 @@
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; d. Jam Tugas</td>
-                <td> : <?= $jam_tugas ?> WIB</td>
+                <td> : <?= $jam_tugas ?></td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; e. Tanggal & Jam Kembali</td>
