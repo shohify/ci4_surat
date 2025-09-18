@@ -124,17 +124,6 @@
                                         <input class="form-control" type="text" id="prioritas" name="prioritas" placeholder="Perihal" value="<?= $suratkeluar->prioritas; ?>" required>
                                     </div>
                                 </div>
-                                <!-- <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Prioritas</label>
-                                    <div class="col-sm-9">
-                                        <select class="js-example-basic-single col-sm-12" id="prioritas" name="prioritas">
-                                            <option value="">-- Pilih Prioritas --</option>
-                                            <option value="biasa">Biasa</option>
-                                            <option value="segera">Segera</option>
-                                            <option value="mendesak">Mendesak</option>
-                                        </select>
-                                    </div>
-                                </div> -->
                                 <div class="mb-3 row">
                                     <label class="col-sm-3 col-form-label">Klien</label>
                                     <div class="col-sm-9">
@@ -343,7 +332,7 @@
                         'fontSize', 'fontFamily', '|',
                         'alignment', '|',
                         // Tambahkan 'uploadImage' ke toolbar
-                        'uploadImage', '|',
+                        'uploadImage', 'insertTable', '|',
                         'undo', 'redo'
                     ],
                     shouldNotGroupWhenFull: true

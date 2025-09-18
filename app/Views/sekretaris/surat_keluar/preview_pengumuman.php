@@ -345,7 +345,7 @@
                         'fontSize', 'fontFamily', '|',
                         'alignment', '|',
                         // Tambahkan 'uploadImage' ke toolbar
-                        'uploadImage', '|',
+                        'uploadImage', 'insertTable', '|',
                         'undo', 'redo'
                     ],
                     shouldNotGroupWhenFull: true

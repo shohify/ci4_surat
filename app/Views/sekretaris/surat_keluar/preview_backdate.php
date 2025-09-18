@@ -83,75 +83,78 @@
                 <form class="form theme-form" action="<?= base_url('surat-keluar/simpan-draft') ?>" method="post" enctype="multipart/form-data">
                     <?= csrf_field(); ?>
                     <div class="card-body">
+                        <input type="hidden" name="template">
+                        <input type="hidden" name="id_surat_keluar" id="id_surat_keluar" value="<?= $suratkeluar->id_surat_keluar; ?>">
                         <div class="row">
                             <div class="col">
-                                <input type="hidden" name="template">
-                                <input type="hidden" name="id_surat_keluar" id="id_surat_keluar" value="<?= $suratkeluar->id_surat_keluar; ?>">
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Nomor Surat</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" value="<?= $suratkeluar->no_surat; ?>" required>
-                                    </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Nomor Surat</label>
+                                    <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" value="<?= $suratkeluar->no_surat; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Tanggal Surat</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control digits" type="date" id="tgl_surat" name="tgl_surat" value="<?= $suratkeluar->tgl_surat; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Tanggal Surat</label>
+                                    <input class="form-control digits" type="date" id="tgl_surat" name="tgl_surat" value="<?= $suratkeluar->tgl_surat; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Lampiran</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="lampiran" name="lampiran" placeholder="Lampiran" value="<?= $suratkeluar->lampiran; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Lampiran</label>
+                                    <input class="form-control" type="text" id="lampiran" name="lampiran" placeholder="Lampiran" value="<?= $suratkeluar->lampiran; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <small class="ml-3" style="color:red; font-size:17px;">* File lampiran opotional, diisi jika ada lampiran*</small>
-                                    <label class="col-sm-3 col-form-label">File Lampiran</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="file" id="file_lampiran" name="file_lampiran">
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <small class="ml-3" style="color:red; font-size:17px;">* File lampiran opotional, diisi jika ada lampiran*</small><br>
+                                    <label class="form-label">File Lampiran</label>
+                                    <input class="form-control" type="file" id="file_lampiran" name="file_lampiran">
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Perihal</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="perihal" name="perihal" placeholder="Perihal" value="<?= $suratkeluar->perihal; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Perihal</label>
+                                    <input class="form-control" type="text" id="perihal" name="perihal" placeholder="Perihal" value="<?= $suratkeluar->perihal; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Prioritas</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="prioritas" name="prioritas" placeholder="Perihal" value="<?= $suratkeluar->prioritas; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Prioritas</label>
+                                    <input class="form-control" type="text" id="prioritas" name="prioritas" placeholder="Perihal" value="<?= $suratkeluar->prioritas; ?>" required>
                                 </div>
-                                <!-- <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Prioritas</label>
-                                    <div class="col-sm-9">
-                                        <select class="js-example-basic-single col-sm-12" id="prioritas" name="prioritas">
-                                            <option value="">-- Pilih Prioritas --</option>
-                                            <option value="biasa">Biasa</option>
-                                            <option value="segera">Segera</option>
-                                            <option value="mendesak">Mendesak</option>
-                                        </select>
-                                    </div>
-                                </div> -->
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Klien</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="nama_klien" name="nama_klien" placeholder="Perihal" value="<?= $suratkeluar->nama_klien; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Klien</label>
+                                    <input class="form-control" type="text" id="nama_klien" name="nama_klien" placeholder="Perihal" value="<?= $suratkeluar->nama_klien; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Tempat</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="tempat" name="tempat" placeholder="Tempat" value="<?= $suratkeluar->tempat; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Tempat</label>
+                                    <input class="form-control" type="text" id="tempat" name="tempat" placeholder="Tempat" value="<?= $suratkeluar->tempat; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Konten Surat</label>
-                                    <div class="col-sm-9">
-                                        <textarea name="konten" id="konten" class="form-control"></textarea>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Konten Surat</label>
+                                    <textarea name="konten" id="konten" class="form-control"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -215,7 +218,7 @@
                         'fontSize', 'fontFamily', '|',
                         'alignment', '|',
                         // Tambahkan 'uploadImage' ke toolbar
-                        'uploadImage', '|',
+                        'uploadImage', 'insertTable', '|',
                         'undo', 'redo'
                     ],
                     shouldNotGroupWhenFull: true
