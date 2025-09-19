@@ -81,75 +81,78 @@
                 <form class="form theme-form" action="<?= base_url('suratkeluar/simpan-draft') ?>" method="post" enctype="multipart/form-data">
                     <?= csrf_field(); ?>
                     <div class="card-body">
+                        <input type="hidden" name="template">
+                        <input type="hidden" name="id_surat_keluar" id="id_surat_keluar" value="<?= $suratkeluar->id_surat_keluar; ?>">
                         <div class="row">
                             <div class="col">
-                                <input type="hidden" name="template">
-                                <input type="hidden" name="id_surat_keluar" id="id_surat_keluar" value="<?= $suratkeluar->id_surat_keluar; ?>">
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Nomor Surat</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" value="<?= $suratkeluar->no_surat; ?>" required>
-                                    </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Nomor Surat</label>
+                                    <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" value="<?= $suratkeluar->no_surat; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Tanggal Surat</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control digits" type="date" id="tgl_surat" name="tgl_surat" value="<?= $suratkeluar->tgl_surat; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Tanggal Surat</label>
+                                    <input class="form-control digits" type="date" id="tgl_surat" name="tgl_surat" value="<?= $suratkeluar->tgl_surat; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Lampiran</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="lampiran" name="lampiran" placeholder="Lampiran" value="<?= $suratkeluar->lampiran; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Lampiran</label>
+                                    <input class="form-control" type="text" id="lampiran" name="lampiran" placeholder="Lampiran" value="<?= $suratkeluar->lampiran; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <small class="ml-3" style="color:red; font-size:17px;">* File lampiran opotional, diisi jika ada lampiran*</small>
-                                    <label class="col-sm-3 col-form-label">File Lampiran</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="file" id="file_lampiran" name="file_lampiran">
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <small class="ml-3" style="color:red; font-size:17px;">* File lampiran opotional, diisi jika ada lampiran*</small><br>
+                                    <label class="form-label">File Lampiran</label>
+                                    <input class="form-control" type="file" id="file_lampiran" name="file_lampiran">
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Perihal</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="perihal" name="perihal" placeholder="Perihal" value="<?= $suratkeluar->perihal; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Perihal</label>
+                                    <input class="form-control" type="text" id="perihal" name="perihal" placeholder="Perihal" value="<?= $suratkeluar->perihal; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Prioritas</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="prioritas" name="prioritas" placeholder="Perihal" value="<?= $suratkeluar->prioritas; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Prioritas</label>
+                                    <input class="form-control" type="text" id="prioritas" name="prioritas" placeholder="Perihal" value="<?= $suratkeluar->prioritas; ?>" required>
                                 </div>
-                                <!-- <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Prioritas</label>
-                                    <div class="col-sm-9">
-                                        <select class="js-example-basic-single col-sm-12" id="prioritas" name="prioritas">
-                                            <option value="">-- Pilih Prioritas --</option>
-                                            <option value="biasa">Biasa</option>
-                                            <option value="segera">Segera</option>
-                                            <option value="mendesak">Mendesak</option>
-                                        </select>
-                                    </div>
-                                </div> -->
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Klien</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="nama_klien" name="nama_klien" placeholder="Perihal" value="<?= $suratkeluar->nama_klien; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Klien</label>
+                                    <input class="form-control" type="text" id="nama_klien" name="nama_klien" placeholder="Perihal" value="<?= $suratkeluar->nama_klien; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Tempat</label>
-                                    <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="tempat" name="tempat" placeholder="Tempat" value="<?= $suratkeluar->tempat; ?>" required>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Tempat</label>
+                                    <input class="form-control" type="text" id="tempat" name="tempat" placeholder="Tempat" value="<?= $suratkeluar->tempat; ?>" required>
                                 </div>
-                                <div class="mb-3 row">
-                                    <label class="col-sm-3 col-form-label">Konten Surat</label>
-                                    <div class="col-sm-9">
-                                        <textarea name="konten" id="konten" class="form-control"></textarea>
-                                    </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Konten Surat</label>
+                                    <textarea name="konten" id="konten" class="form-control"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -188,39 +191,114 @@
 
 <?= $this->endSection(); ?>
 <?= $this->section('script'); ?>
-<script src="https://cdn.ckeditor.com/ckeditor5/35.0.1/classic/ckeditor.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/super-build/ckeditor.js"></script>
 <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        let editorInstance = null; // Buat variabel global
-
+        let editorInstance = null;
         var konten = `
-        <div class="body-container">
-            <p>Dengan Hormat,</p>                                  
-            <p>Demikian yang dapat kami sampaikan. Atas perhatian dan kerjasama yang baik, kami ucapkan terima kasih.</p>
-        </div>
-        <br>
-    `;
+            <div class="body-container">
+                <p>Dengan Hormat,</p>
+                <p><br></p>
+                <p>Demikian yang dapat kami sampaikan. Atas perhatian dan kerjasama yang baik, kami ucapkan terima kasih.</p>
+            </div>
+            <br>
+        `;
 
-        ClassicEditor
-            .create(document.querySelector('#konten'), {
+        CKEDITOR.ClassicEditor.create(document.getElementById("konten"), {
                 toolbar: {
                     items: [
-                        'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote',
-                        'undo', 'redo',
-                    ]
+                        'findAndReplace', 'selectAll', '|',
+                        'heading', '|',
+                        'bold', 'italic', 'strikethrough', 'underline', '|',
+                        'bulletedList', 'numberedList', 'todoList', '|',
+                        'fontSize', 'fontFamily', '|',
+                        'alignment', '|',
+                        // Tambahkan 'uploadImage' ke toolbar
+                        'uploadImage', 'insertTable', '|',
+                        'undo', 'redo'
+                    ],
+                    shouldNotGroupWhenFull: true
                 },
-                language: 'id',
-                height: 300
+                list: {
+                    properties: {
+                        styles: true,
+                        startIndex: true,
+                        reversed: true
+                    }
+                },
+                heading: {
+                    options: [{
+                        model: 'paragraph',
+                        title: 'Paragraph',
+                        class: 'ck-heading_paragraph'
+                    }, {
+                        model: 'heading1',
+                        view: 'h1',
+                        title: 'Heading 1',
+                        class: 'ck-heading_heading1'
+                    }, {
+                        model: 'heading2',
+                        view: 'h2',
+                        title: 'Heading 2',
+                        class: 'ck-heading_heading2'
+                    }, {
+                        model: 'heading3',
+                        view: 'h3',
+                        title: 'Heading 3',
+                        class: 'ck-heading_heading3'
+                    }]
+                },
+                placeholder: 'Ketik atau tempelkan isi surat Anda di sini...',
+                fontFamily: {
+                    options: [
+                        'default', 'Arial, Helvetica, sans-serif', 'Courier New, Courier, monospace',
+                        'Georgia, serif', 'Lucida Sans Unicode, Lucida Grande, sans-serif',
+                        'Tahoma, Geneva, sans-serif', 'Times New Roman, Times, serif',
+                        'Trebuchet MS, Helvetica, sans-serif', 'Verdana, Geneva, sans-serif'
+                    ],
+                    supportAllValues: true
+                },
+                fontSize: {
+                    options: [10, 12, 14, 'default', 18, 20, 22],
+                    supportAllValues: true
+                },
+                htmlSupport: {
+                    allow: [{
+                        name: /.*/,
+                        attributes: true,
+                        classes: true,
+                        styles: true
+                    }]
+                },
+                htmlEmbed: {
+                    showPreviews: true
+                },
+                link: {
+                    decorators: {
+                        addTargetToExternalLinks: true,
+                        defaultProtocol: 'https://',
+                    }
+                },
+                // Hapus Base64UploadAdapter dari daftar plugin yang dihapus
+                removePlugins: [
+                    'AIAssistant', 'CKBox', 'CKFinder', 'EasyImage', 'MultiLevelList',
+                    'RealTimeCollaborativeComments', 'RealTimeCollaborativeTrackChanges',
+                    'RealTimeCollaborativeRevisionHistory', 'PresenceList', 'Comments',
+                    'TrackChanges', 'TrackChangesData', 'RevisionHistory', 'Pagination',
+                    'WProofreader', 'MathType', 'SlashCommand', 'Template', 'DocumentOutline',
+                    'FormatPainter', 'TableOfContents', 'PasteFromOfficeEnhanced', 'CaseChange'
+                ]
             })
             .then(editor => {
-                editorInstance = editor; // Simpan instance editor
-                editor.setData(konten); // Set isi editor dengan template
+                editorInstance = editor;
+                editor.setData(konten);
+                console.log("CKEditor berhasil dimuat dan konten diatur.");
+            })
+            .catch(error => {
+                console.error("Terjadi kesalahan saat memuat CKEditor:", error);
             });
-        // .catch(error => {
-        //     console.error("CKEditor Error:", error);
-        // });
 
         document.getElementById("btn_pdf").addEventListener("click", function() {
             if (!editorInstance) {

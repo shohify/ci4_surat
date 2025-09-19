@@ -32,11 +32,11 @@ class SuratKeluar extends BaseController
 
     public function tambah()
     {
-
+        $divisi = session()->get('divisi');
         $data = [
             'title' => 'Tambah Surat Keluar',
             'kliens' => $this->klienModel->getAllKlien(),
-            'pejabats' => $this->karyawanModel->getPejabat(),
+            'pejabats' => $this->karyawanModel->getPejabat($divisi),
         ];
         return view('surat_keluar/tambah', $data);
     }
@@ -286,12 +286,12 @@ class SuratKeluar extends BaseController
 
     public function edit($id)
     {
-
+        $divisi = session()->get('divisi');
         $data = [
             'title' => 'Edit Surat',
             'suratkeluars' => $this->suratKeluarModel->getSurat($id),
             'kliens' => $this->klienModel->getAllKlien(),
-            'pejabats' => $this->karyawanModel->getPejabat(),
+            'pejabats' => $this->karyawanModel->getPejabat($divisi),
         ];
 
         return view('surat_keluar/edit', $data);
