@@ -83,7 +83,7 @@ class Export extends BaseController
             // 'format' => [210, 330], // format F4
             'format' => [210, 297],
             'margin_top' => 31,
-            'margin_bottom' => 15,
+            //'margin_bottom' => 15,
             'margin_left' => 10,
             'margin_right' => 10,
         ]);

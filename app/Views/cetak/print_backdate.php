@@ -128,9 +128,8 @@
                 <!-- Kolom kanan, disejajarkan tepat dengan Perihal -->
                 <td style="width: 40%; vertical-align: baseline; text-align: left; padding-top: 60px;">
                     <p>Kepada Yth.<br>
-                        Direktur<br>
-                        <?= $nama_klien ?><br><br>
-                        Di<br>
+                        Direktur <?= $nama_klien ?><br>
+                        <!-- Di<br> -->
                         <?= $tempat ?>
                     </p>
                 </td>
