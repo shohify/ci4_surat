@@ -177,6 +177,7 @@ class SuratMasuk extends BaseController
         }
 
         // Siapkan data (baik dengan atau tanpa file)
+        $divisi = session()->get('divisi');
         $data = [
             'tgl_surat'         => $this->request->getPost('tgl_surat'),
             'no_surat'          => $this->request->getPost('no_surat'),
@@ -191,6 +192,7 @@ class SuratMasuk extends BaseController
             'surat_masuk_id'    => $this->request->getPost('surat_masuk_id'),
             'file_lampiran'     => $new_file_lampiran,
             'progres'           => 'proses draft',
+            'divisi'            => $divisi
         ];
 
         // Cek jika nomor surat sudah ada
