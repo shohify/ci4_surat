@@ -5,7 +5,7 @@
     <div class="page-title">
         <div class="row">
             <div class="col-6">
-                <h3>Tambah Surat</h3>
+                <h3>Edit Surat</h3>
             </div>
             <div class="col-6">
                 <ol class="breadcrumb">
@@ -14,7 +14,7 @@
                                 <use href="<?= base_url() ?>/assets/svg/icon-sprite.svg#stroke-home"></use>
                             </svg></a></li>
                     <li class="breadcrumb-item">Surat</li>
-                    <li class="breadcrumb-item active">Tambah Surat</li>
+                    <li class="breadcrumb-item active">Edit Surat</li>
                 </ol>
             </div>
         </div>
@@ -43,7 +43,7 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h5>Tambah Surat</h5>
+                    <h5>Edit Surat</h5>
                 </div>
                 <?php foreach ($suratmasuks as $suratmasuk): ?>
                     <form class="form theme-form" action="/suratmasuk/update/<?= $suratmasuk->id_surat_masuk ?>" method="post" enctype="multipart/form-data">
@@ -147,10 +147,9 @@
                                         <div class="col-sm-9">
                                             <select class="form-select form-control-inverse-fill" id="tujuan_surat" name="tujuan_surat">
                                                 <option value="">-- Pilih --</option>
-                                                <option value="Divisi Core Banking" <?= ($suratmasuk->tujuan_surat == 'Divisi Core Banking') ? 'selected' : '' ?>>Divisi Core Banking</option>
-                                                <option value="Divisi Support" <?= ($suratmasuk->tujuan_surat == 'Divisi Support') ? 'selected' : '' ?>>Divisi Support</option>
-                                                <!-- <option value="Divisi Core Banking">Divisi Core Banking</option>
-                                            <option value="Divisi Support">Divisi Support</option> -->
+                                                <option value="cbs" <?= ($suratmasuk->tujuan_surat == 'cbs') ? 'selected' : '' ?>>Divisi Core Banking</option>
+                                                <option value="support" <?= ($suratmasuk->tujuan_surat == 'support') ? 'selected' : '' ?>>Divisi Support</option>
+                                                <option value="digital" <?= ($suratmasuk->tujuan_surat == 'digital') ? 'selected' : '' ?>>Divisi Digital Banking</option>
                                             </select>
                                         </div>
                                     </div>
@@ -238,13 +237,16 @@
             $('#tujuan_surat').html('<option value="" selected disabled>-- Pilih --</option>');
 
             if (selectedPerusahaan === "PT Mitranet Software Online") {
-                $('#tujuan_surat').append('<option value="Divisi Core Banking">Divisi Core Banking</option>');
-                $('#tujuan_surat').append('<option value="Divisi Support">Divisi Support</option>');
+                $('#tujuan_surat').append('<option value="cbs">Divisi Core Banking</option>');
+                $('#tujuan_surat').append('<option value="support">Divisi Support</option>');
+                $('#tujuan_surat').append('<option value="digital">Digital Banking</option>');
+            }
+            if (selectedPerusahaan === "PT Indotek Digital Solusindo") {
+                $('#tujuan_surat').append('<option value="digital">Digital Banking</option>');
             }
         });
     });
 </script>
-
 
 
 <?= $this->endSection() ?>

@@ -243,6 +243,7 @@
             if (selectedPerusahaan === "PT Mitranet Software Online") {
                 $('#tujuan_surat').append('<option value="cbs">Divisi Core Banking</option>');
                 $('#tujuan_surat').append('<option value="support">Divisi Support</option>');
+                $('#tujuan_surat').append('<option value="digital">Digital Banking</option>');
             }
             if (selectedPerusahaan === "PT Indotek Digital Solusindo") {
                 $('#tujuan_surat').append('<option value="digital">Digital Banking</option>');
