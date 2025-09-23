@@ -143,10 +143,16 @@ class Laporan extends BaseController
         $no = $start + 1;
 
         foreach ($data as $row) {
+            $no_surat = '';
+            if ($row->jenis_surat == 'manual') {
+                $no_surat = '<a href="/surat-keluar/detail-surat/' . $row->id_surat_keluar . '">' . htmlspecialchars($row->no_surat) . '</a>';
+            } else {
+                $no_surat = $row->no_surat;
+            }
             $results[] = [
                 'no'            => $no++,
                 'created_at'    => tanggal_indo($row->created_at),
-                'no_surat'      => esc($row->no_surat),
+                'no_surat'      => $no_surat,
                 'tgl_surat'     => date('d/m/Y', strtotime($row->tgl_surat)),
                 'perihal'       => esc($row->perihal),
                 'nama_klien'    => esc($row->nama_klien),

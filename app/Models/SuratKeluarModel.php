@@ -247,9 +247,11 @@ class SuratKeluarModel extends Model
     // Method ambil data dengan filter dan paginasi (server-side DataTables)
     public function getDatatablesFiltered($start, $length, $search, $tgl_awal, $tgl_akhir, $klien_id, $progres)
     {
+        $divisi = session()->get('divisi');
         $builder = $this->db->table($this->table);
         $builder->select('surat_keluar.*, klien.nama_klien');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $builder->where('surat_keluar.divisi', $divisi);
 
         // Filter pencarian global
         if (!empty($search)) {
@@ -296,8 +298,10 @@ class SuratKeluarModel extends Model
     // Hitung total data dengan filter (untuk DataTables)
     public function countFilteredFiltered($search, $tgl_awal, $tgl_akhir, $klien_id, $progres)
     {
+        $divisi = session()->get('divisi');
         $builder = $this->db->table($this->table);
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $builder->where('surat_keluar.divisi', $divisi);
 
         if (!empty($search)) {
             $builder->groupStart();
@@ -329,10 +333,11 @@ class SuratKeluarModel extends Model
     // Export data
     public function getFiltered($tanggal_awal = null, $tanggal_akhir = null, $nama_klien = null, $progres = null)
     {
-        // Memulai query builder
+        $divisi = session()->get('divisi');
         $builder = $this->db->table('surat_keluar');
         $builder->select('surat_keluar.*, klien.nama_klien');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $builder->where('surat_keluar.divisi', $divisi);
         $builder->orderBy('surat_keluar.tgl_surat', 'DESC');
 
         // Filter berdasarkan rentang tanggal
@@ -356,9 +361,11 @@ class SuratKeluarModel extends Model
 
     public function getAll($nama_klien = null, $progres = null)
     {
+        $divisi = session()->get('divisi');
         $builder = $this->db->table('surat_keluar');
         $builder->select('surat_keluar.*, klien.nama_klien');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $builder->where('surat_keluar.divisi', $divisi);
         $builder->orderBy('surat_keluar.tgl_surat', 'DESC');
 
         if (!empty($nama_klien)) {
