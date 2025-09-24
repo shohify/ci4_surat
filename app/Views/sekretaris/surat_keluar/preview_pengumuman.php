@@ -349,6 +349,7 @@
                         'alignment', '|',
                         // Tambahkan 'uploadImage' ke toolbar
                         'uploadImage', 'insertTable', '|',
+                        'outdent', 'indent', '|',
                         'undo', 'redo'
                     ],
                     shouldNotGroupWhenFull: true

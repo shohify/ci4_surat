@@ -203,7 +203,6 @@
     });
 </script>
 
-<!-- <script src="https://cdn.ckeditor.com/ckeditor5/35.0.1/classic/ckeditor.js"></script> -->
 <script>
     // This sample still does not showcase all CKEditor&nbsp;5 features (!)
     // Visit https://ckeditor.com/docs/ckeditor5/latest/features/index.html to browse all the features.
@@ -217,7 +216,8 @@
                 'bulletedList', 'numberedList', 'todoList', '|',
                 'fontSize', 'fontFamily', '|',
                 'alignment', '|',
-                'ckfinder', 'uploadImage', 'insertTable', '|',
+                'uploadImage', 'insertTable', '|',
+                'outdent', 'indent', '|',
                 'undo', 'redo',
             ],
             shouldNotGroupWhenFull: true
@@ -327,13 +327,6 @@
                 }
             }
         },
-        // uploadImage: {
-        //     types: ['jpeg', 'png', 'gif', 'bmp', 'webp', 'jpg'],
-        //     previewsInData: true
-        // },
-        // ckfinder: {
-        //     uploadUrl: "<?= base_url('klien/upload') ?>"
-        // },
         // https://ckeditor.com/docs/ckeditor5/latest/features/mentions.html#configuration
         mention: {
             feeds: [{
