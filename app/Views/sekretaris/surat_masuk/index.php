@@ -99,6 +99,11 @@
             <div class="modal-body">
                 <img id="modalImage" src="" alt="" style="max-width: 100%;">
             </div>
+            <div class="modal-footer">
+                <div>
+                    <a id="download" href="#" download class="btn btn-primary">Download</a>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -267,7 +272,15 @@
             e.preventDefault();
 
             var fileUrl = $(this).data('file-url');
+            var fileName = fileUrl.split('/').pop();
+
+
             $('#modalImage').attr('src', fileUrl);
+
+            // Atur link dan nama file untuk tombol download
+            $('#download').attr('href', fileUrl);
+            $('#download').attr('download', fileName);
+
             $('#imageModal').modal('show');
         });
 
