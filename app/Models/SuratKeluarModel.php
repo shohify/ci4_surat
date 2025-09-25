@@ -134,6 +134,7 @@ class SuratKeluarModel extends Model
         // $data->where('progres', 'draft');
         $data->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
         $data->where('surat_keluar.divisi', $divisi);
+        $data->orderBy('surat_keluar.created_at', 'desc');
         $query = $data->get();
 
         return $query->getResult();
@@ -149,6 +150,7 @@ class SuratKeluarModel extends Model
         $disposisi->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
         $disposisi->join('disposisi_surat_keluar', 'surat_keluar.id_surat_keluar = disposisi_surat_keluar.surat_keluar_id', 'left');
         $disposisi->where('disposisi_surat_keluar.user_id', $id_user);
+        $disposisi->orderBy('surat_keluar.created_at', 'desc');
         $query = $disposisi->get();
 
         return $query->getResult();
