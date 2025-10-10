@@ -169,7 +169,7 @@ class SuratMasuk extends BaseController
         // Update kolom disposisi_dirut di surat_masuk
         $this->suratMasukModel->updateDisposisiKadivText($id_surat, $disposisi_kadiv);
 
-        // Update user_id disposisi dirut di surat masuk (fungsi ini kamu sudah punya)
+        // Update user_id disposisi dirut di surat masuk 
         $this->suratMasukModel->disposisi_kestaf($id_surat, $nama_user);
 
         date_default_timezone_set('Asia/Jakarta');

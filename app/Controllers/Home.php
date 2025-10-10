@@ -38,7 +38,7 @@ class Home extends BaseController
             'total_produk'             => $this->produkModel->total_produk()
         ];
 
-        // Pastikan kita memeriksa role sebelum melanjutkan
+        // cek role
         if (!$role) {
             return redirect()->to('/'); // Redirect jika role tidak ada
         }

@@ -250,7 +250,6 @@
         });
     });
 
-    // 4. Sembunyikan loader setelah modal benar-benar ditampilkan
     $('#previewModal').on('shown.bs.modal', function() {
         $('#lottie-loader-overlay').addClass('hidden');
     });

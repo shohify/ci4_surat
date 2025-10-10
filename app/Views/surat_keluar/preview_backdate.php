@@ -308,7 +308,7 @@
 
             let konten = editorInstance.getData();
 
-            // ✅ Tampilkan animasi loading (Lottie)
+            //Tampilkan animasi loading (Lottie)
             document.getElementById('lottie-loader-overlay').classList.remove('hidden');
 
             fetch('<?= base_url("preview-template/backdate"); ?>', {
@@ -329,7 +329,7 @@
                     const myModal = new bootstrap.Modal(document.getElementById('previewModal'));
                     myModal.show();
 
-                    // ⏳ Tunggu modal muncul, baru sembunyikan animasi
+                    //Tunggu modal muncul, baru sembunyikan animasi
                     const previewModal = document.getElementById('previewModal');
                     previewModal.addEventListener('shown.bs.modal', function handler() {
                         document.getElementById('lottie-loader-overlay').classList.add('hidden');
@@ -355,7 +355,7 @@
 
             };
 
-            // console.log(formData); // Debugging untuk cek ID yang dikirim
+            // console.log(formData);
 
             $.ajax({
                 url: "<?= base_url('suratkeluar/simpan-draft-final'); ?>",

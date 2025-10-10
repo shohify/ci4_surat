@@ -8,7 +8,6 @@ class DisposisiSuratKeluar extends Migration
 {
     public function up()
     {
-        // Membuat kolom/field untuk tabel news
         $this->forge->addField([
             'id' => [
                 'type'           => 'INT',
@@ -26,13 +25,11 @@ class DisposisiSuratKeluar extends Migration
         // Membuat primary key
         $this->forge->addKey('id', TRUE);
 
-        // Membuat tabel user
         $this->forge->createTable('disposisi_surat_keluar', TRUE);
     }
 
     public function down()
     {
-        // menghapus tabel user
         $this->forge->dropTable('disposisi_surat_keluar');
     }
 }

@@ -46,7 +46,7 @@
                     <h5>Edit Perusahaan</h5>
                 </div>
                 <?php if (!empty($perusahaans) && is_array($perusahaans)): ?>
-                    <?php $perusahaan = $perusahaans; // Fetch the first (and possibly only) client 
+                    <?php $perusahaan = $perusahaans;
                     ?>
                     <form class="form theme-form" action="/kelola/perusahaan/update/<?= $perusahaan['id_perusahaan'] ?>" method="post" enctype="multipart/form-data">
                         <?= csrf_field(); ?>
@@ -367,11 +367,10 @@
             }
         });
 
-        // Trigger change event on page load if kelurahan is already selected
         var initialKelurahanId = $('#kelurahan').val();
         if (initialKelurahanId) {
-            console.log("Triggering change event for initial kelurahan ID:", initialKelurahanId); // Debugging initial kelurahan
-            $('#kelurahan').trigger('change'); // Trigger change event to populate kode pos
+            console.log("Triggering change event for initial kelurahan ID:", initialKelurahanId);
+            $('#kelurahan').trigger('change');
         }
 
     });

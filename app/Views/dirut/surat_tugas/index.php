@@ -191,7 +191,7 @@
 <!-- Modal Disposisi -->
 <div class="modal fade bd-example-modal-lg" id="modal-disposisi" tabindex=" -1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
-        <form action="<?= base_url('dirut/surat-tugas/approve') ?>" method="post"> <!-- Form MULAI DI SINI -->
+        <form action="<?= base_url('dirut/surat-tugas/approve') ?>" method="post">
             <?= csrf_field() ?>
             <div class="modal-content">
                 <div class="modal-header">
@@ -258,7 +258,6 @@
                     </div> -->
                 </div>
                 <div class="modal-footer">
-                    <!-- Tombol submit HARUS DI DALAM form -->
                     <!-- <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Close</button> -->
                     <button class="btn btn-secondary" type="submit">Approve</button> <!-- TYPE = submit -->
                 </div>
@@ -326,7 +325,7 @@
             type: 'GET',
             success: function(response) {
                 if (response.pdf) {
-                    // 2. Siapkan konten modal, TAPI JANGAN TAMPILKAN DULU
+                    // 2. Siapkan konten modal
                     $('#previewModal .modal-body').html(
                         `<embed src="data:application/pdf;base64,${response.pdf}" type="application/pdf" width="100%" height="500px">`
                     );
@@ -336,7 +335,6 @@
                     // 3. Tampilkan modalnya
                     $('#previewModal').modal('show');
 
-                    // PENTING: Jangan sembunyikan loader di sini lagi
 
                 } else {
                     // Jika gagal, langsung sembunyikan loader dan tampilkan alert
@@ -352,10 +350,7 @@
         });
     });
 
-    // 4. Tambahkan event listener untuk modal
-    // Ini akan berjalan SETELAH modal selesai ditampilkan
     $('#previewModal').on('shown.bs.modal', function() {
-        // Baru sembunyikan loader sekarang untuk transisi yang mulus
         $('#lottie-loader-overlay').addClass('hidden');
     });
 </script>

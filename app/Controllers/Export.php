@@ -88,7 +88,7 @@ class Export extends BaseController
             'margin_right' => 10,
         ]);
 
-        // ini yang penting: biar margin mengikuti tinggi header/footer
+        // margin mengikuti tinggi header/footer
         $mpdf->setAutoTopMargin = 'stretch';
         $mpdf->setAutoBottomMargin = 'stretch';
 
@@ -228,7 +228,7 @@ class Export extends BaseController
             'format' => [210, 330], //format f4
             'margin_top' => 35,
         ]);
-        // ini yang penting: biar margin mengikuti tinggi header/footer
+        //biar margin mengikuti tinggi header/footer
         $mpdf->setAutoTopMargin = 'stretch';
         $mpdf->setAutoBottomMargin = 'stretch';
 
@@ -319,7 +319,6 @@ class Export extends BaseController
 
         // Mengembalikan respons JSON untuk AJAX
         return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Keluar_{$nomor}.pdf"]);
-        // // Menulis konten ke dalam PDF
         // $mpdf->WriteHTML($html);
 
         // // Menampilkan PDF sebagai unduhan
@@ -491,7 +490,6 @@ class Export extends BaseController
             }
         }
 
-        // --- Proses Output (Sama seperti sebelumnya) ---
         $pdfContent = base64_encode($mpdf->Output('', 'S'));
         return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Tugas_{$data['no_surat']}.pdf"]);
 
@@ -536,7 +534,7 @@ class Export extends BaseController
             $qrImageBase64 = $result->getDataUri();
         } else {
             // Gambar default jika qrcode kosong (konversi ke base64)
-            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg'; // pastikan path-nya benar
+            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg';
             if (file_exists($defaultImagePath)) {
                 $qrImageBase64 = 'data:image/jpeg;base64,' . base64_encode(file_get_contents($defaultImagePath));
             }

@@ -37,7 +37,6 @@ class DisposisiAtasModel extends Model
     public function getDataDirops()
     {
         $id_user = session()->get('id_user');
-        // Buat query untuk mengambil surat masuk yang telah didisposisi oleh Kadiv
         $builder = $this->db->table('surat_masuk');
         $builder->select('surat_masuk.*, CASE WHEN surat_masuk.klien_id IS NOT NULL AND surat_masuk.klien_id != 0 THEN klien.nama_klien ELSE surat_masuk.pengirim_non_klien END as nama_pengirim', false);
         $builder->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left');
@@ -52,14 +51,12 @@ class DisposisiAtasModel extends Model
         $builder->orderBy('tgl_terima', 'DESC');
         $query = $builder->get();
 
-        // Kembalikan hasil query
         return $query->getResult();
     }
 
     public function getDataDirut()
     {
         $id_user = session()->get('id_user');
-        // Buat query untuk mengambil surat masuk yang telah didisposisi oleh Kadiv
         $builder = $this->db->table('surat_masuk');
         $builder->select('surat_masuk.*, CASE WHEN surat_masuk.klien_id IS NOT NULL AND surat_masuk.klien_id != 0 THEN klien.nama_klien ELSE surat_masuk.pengirim_non_klien END as nama_pengirim', false);
         $builder->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left');
@@ -69,7 +66,6 @@ class DisposisiAtasModel extends Model
         $builder->orderBy('tgl_terima', 'DESC');
         $query = $builder->get();
 
-        // Kembalikan hasil query
         return $query->getResult();
     }
 }

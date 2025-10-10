@@ -351,7 +351,7 @@
             type: 'GET',
             success: function(response) {
                 if (response.pdf) {
-                    // 2. Siapkan konten modal, TAPI JANGAN TAMPILKAN DULU
+                    // 2. Siapkan konten modal
                     $('#previewModal .modal-body').html(
                         `<embed src="data:application/pdf;base64,${response.pdf}" type="application/pdf" width="100%" height="500px">`
                     );
@@ -360,8 +360,6 @@
 
                     // 3. Tampilkan modalnya
                     $('#previewModal').modal('show');
-
-                    // PENTING: Jangan sembunyikan loader di sini lagi
 
                 } else {
                     // Jika gagal, langsung sembunyikan loader dan tampilkan alert
@@ -377,10 +375,7 @@
         });
     });
 
-    // 4. Tambahkan event listener untuk modal
-    // Ini akan berjalan SETELAH modal selesai ditampilkan
     $('#previewModal').on('shown.bs.modal', function() {
-        // Baru sembunyikan loader sekarang untuk transisi yang mulus
         $('#lottie-loader-overlay').addClass('hidden');
     });
 </script>

@@ -46,7 +46,7 @@
                     <h5>Edit Klien</h5>
                 </div>
                 <?php if (!empty($kliens) && is_array($kliens)): ?>
-                    <?php $klien = $kliens; // Fetch the first (and possibly only) client 
+                    <?php $klien = $kliens;
                     ?>
                     <form class="form theme-form" action="/kelola/klien/update/<?= $klien['id_klien'] ?>" method="post">
                         <?= csrf_field(); ?>
@@ -389,11 +389,10 @@
             }
         });
 
-        // Trigger change event on page load if kelurahan is already selected
         var initialKelurahanId = $('#kelurahan').val();
         if (initialKelurahanId) {
             console.log("Triggering change event for initial kelurahan ID:", initialKelurahanId); // Debugging initial kelurahan
-            $('#kelurahan').trigger('change'); // Trigger change event to populate kode pos
+            $('#kelurahan').trigger('change');
         }
 
     });

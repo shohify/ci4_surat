@@ -8,7 +8,6 @@ class SuratTugasApproval extends Migration
 {
     public function up()
     {
-        // 2. Buat tabel surat_keluar_approval
         $this->forge->addField([
             'id' => [
                 'type'           => 'INT',

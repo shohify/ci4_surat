@@ -245,11 +245,9 @@
             $('#progres').val('');
             table.ajax.reload();
         });
-
-        // Preview modal script tetap sama, atau sesuaikan sesuai data baru
     });
 
-    // Handle export buttons
+    // Export Button
     $('#export_pdf').on('click', function() {
         exportData('pdf');
     });
@@ -260,7 +258,7 @@
 
 
     function exportData(format) {
-        $('#lottie-loader-overlay').removeClass('hidden'); // Tampilkan loader
+        $('#lottie-loader-overlay').removeClass('hidden');
 
         var filters = {
             tanggal_awal: $('#tanggal_awal').val(),
@@ -278,7 +276,7 @@
             method: 'POST',
             data: filters,
             xhrFields: {
-                responseType: 'blob' // Penting agar bisa proses file
+                responseType: 'blob'
             },
             success: function(response, status, xhr) {
                 // Ambil nama file dari header jika ada
@@ -301,7 +299,7 @@
                 link.click();
                 document.body.removeChild(link);
 
-                $('#lottie-loader-overlay').addClass('hidden'); // Sembunyikan loader
+                $('#lottie-loader-overlay').addClass('hidden');
             },
             error: function() {
                 alert('Gagal mengekspor data!');

@@ -8,7 +8,6 @@ class Klien extends Migration
 {
     public function up()
     {
-        // Membuat kolom/field untuk tabel user
         $this->forge->addField([
             'id_klien'            => [
                 'type'           => 'INT',

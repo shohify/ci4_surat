@@ -308,7 +308,7 @@
                         $('#kelurahan').prop('disabled', false);
                     },
                     error: function(xhr, status, error) {
-                        console.error("Error fetching kelurahan:", error); // Debugging error in fetching kelurahan
+                        console.error("Error fetching kelurahan:", error);
                         console.log(xhr.responseText);
                     }
                 });

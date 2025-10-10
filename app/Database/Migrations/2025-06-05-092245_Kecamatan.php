@@ -8,7 +8,6 @@ class Kecamatan extends Migration
 {
     public function up()
     {
-        // Membuat kolom/field untuk tabel user
         $this->forge->addField([
             'id_wilayah_kecamatan' => [
                 'type'           => 'INT',
@@ -26,14 +25,11 @@ class Kecamatan extends Migration
 
         // Membuat primary key
         $this->forge->addKey('id_wilayah_kecamatan', TRUE);
-
-        // Membuat tabel user
         $this->forge->createTable('wilayah_kecamatan', TRUE);
     }
 
     public function down()
     {
-        // menghapus tabel user
         $this->forge->dropTable('wilayah_kecamatan');
     }
 }

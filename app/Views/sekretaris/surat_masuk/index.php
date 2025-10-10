@@ -284,7 +284,7 @@
             $('#imageModal').modal('show');
         });
 
-        // Hapus backdrop kalau modal ditutup
+
         $('#previewModal').on('hidden.bs.modal', function() {
             $('.modal-backdrop').remove();
         });

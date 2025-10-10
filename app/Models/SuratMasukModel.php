@@ -204,7 +204,7 @@ class SuratMasukModel extends Model
 
     public function disposisi_kedirops($id_surat, $nama_user)
     {
-        date_default_timezone_set('Asia/Jakarta'); # add your city to set local time zone
+        date_default_timezone_set('Asia/Jakarta');
         $now = date('Y-m-d');
 
         $query = "UPDATE surat_masuk SET progres_surat='Proses Disposisi', tgl_disposisi_dirut='$now', handler_surat='$nama_user', status_disposisi_dirut='sudah disposisi'  where id_surat_masuk=$id_surat";
@@ -218,7 +218,7 @@ class SuratMasukModel extends Model
 
     public function disposisi_kekadiv($id_surat, $nama_user)
     {
-        date_default_timezone_set('Asia/Jakarta'); # add your city to set local time zone
+        date_default_timezone_set('Asia/Jakarta');
         $now = date('Y-m-d');
 
         $query = "UPDATE surat_masuk SET progres_surat='Proses Disposisi', tgl_disposisi_dirops='$now', handler_surat='$nama_user', status_disposisi_dirops='sudah disposisi'  where id_surat_masuk=$id_surat";
@@ -232,7 +232,7 @@ class SuratMasukModel extends Model
 
     public function disposisi_kestaf($id_surat, $nama_user)
     {
-        date_default_timezone_set('Asia/Jakarta'); # add your city to set local time zone
+        date_default_timezone_set('Asia/Jakarta');
         $now = date('Y-m-d');
 
         $query = "UPDATE surat_masuk SET progres_surat='Handle', tgl_disposisi_kadiv='$now', handler_surat='$nama_user', status_disposisi_kadiv='sudah disposisi'  where id_surat_masuk=$id_surat";
@@ -249,7 +249,6 @@ class SuratMasukModel extends Model
         $builder->where('klien_id', $klien_id);
         $query = $builder->get();
 
-        // Kembalikan hasil query
         return $query->getResult();
     }
 
@@ -292,7 +291,6 @@ class SuratMasukModel extends Model
         $builder->orderBy('surat_masuk.tgl_terima', 'DESC');
         $query = $builder->get();
 
-        // Kembalikan hasil query
         return $query->getResult();
     }
 
@@ -410,7 +408,7 @@ class SuratMasukModel extends Model
 
         // Mengambil data
         $query = $builder->get();
-        return $query->getResult(); // <--- pastikan getResult() digunakan
+        return $query->getResult();
     }
 
     public function getAll($nama_klien = null, $progres = null)

@@ -183,7 +183,7 @@
 
             if (roleVal === 'klien') {
                 $('#klien').show();
-                $('#jabatan_klien').show(); // pastikan ini ikut aktif
+                $('#jabatan_klien').show();
             } else {
                 $('#klien').hide();
                 $('#klien_id').val('');

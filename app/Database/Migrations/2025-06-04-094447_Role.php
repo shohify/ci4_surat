@@ -23,7 +23,6 @@ class Role extends Migration
         // Membuat primary key
         $this->forge->addKey('id_role', TRUE);
 
-        // Membuat tabel user
         $this->forge->createTable('role', TRUE);
     }
 

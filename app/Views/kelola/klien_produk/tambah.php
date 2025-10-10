@@ -154,7 +154,6 @@
     $(document).ready(function() {
         console.log("DOM Ready");
 
-        // Pastikan Select2 aktif (kalau memang Anda pakai)
         $('.js-example-basic-single').select2();
 
         // Event untuk no_klien
@@ -199,17 +198,15 @@
         var tglJatuhTempo = document.getElementById('tgl_jatuh_tempo').value;
 
         if (tglPakai && tglJatuhTempo) {
-            // Convert input dates to Date objects
+
             var startDate = new Date(tglPakai);
             var endDate = new Date(tglJatuhTempo);
 
-            // Calculate the difference in months
             var yearDiff = endDate.getFullYear() - startDate.getFullYear();
             var monthDiff = endDate.getMonth() - startDate.getMonth();
 
             var totalMonths = (yearDiff * 12) + monthDiff;
 
-            // Display the calculated jangka waktu in months
             document.getElementById('jangka_waktu').value = totalMonths;
         }
     }

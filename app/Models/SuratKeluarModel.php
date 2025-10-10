@@ -358,7 +358,7 @@ class SuratKeluarModel extends Model
 
         // Mengambil data
         $query = $builder->get();
-        return $query->getResult(); // <--- pastikan getResult() digunakan
+        return $query->getResult();
     }
 
     public function getAll($nama_klien = null, $progres = null)

@@ -8,7 +8,6 @@ class KlienProduk extends Migration
 {
     public function up()
     {
-        // Membuat kolom/field untuk tabel news
         $this->forge->addField([
             'id_klien_produk'    => [
                 'type'           => 'INT',

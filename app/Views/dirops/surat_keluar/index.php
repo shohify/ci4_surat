@@ -429,7 +429,6 @@
         });
     });
 
-    // 4. Sembunyikan loader setelah modal benar-benar ditampilkan
     $('#previewModal').on('shown.bs.modal', function() {
         $('#lottie-loader-overlay').addClass('hidden');
     });
@@ -438,10 +437,8 @@
     $(document).on('click', '.preview', function(e) {
         e.preventDefault();
 
-        // Ambil ID dan tipe
         var suratKeluarId = $(this).data('id_surat_keluar');
 
-        // Pastikan hanya memproses tipe 'keluar'
         $.ajax({
             url: '<?= base_url('dirops/surat-keluar/update-status') ?>',
             type: 'POST',

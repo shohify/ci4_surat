@@ -439,7 +439,7 @@
 
             let konten = editorInstance.getData();
 
-            // ✅ Tampilkan animasi loading (Lottie)
+            // Tampilkan animasi loading (Lottie)
             document.getElementById('lottie-loader-overlay').classList.remove('hidden');
 
             fetch('<?= base_url("preview-template/backdate"); ?>', {
@@ -486,7 +486,7 @@
 
             };
 
-            // console.log(formData); // Debugging untuk cek ID yang dikirim
+            // console.log(formData);
 
             $.ajax({
                 url: "<?= base_url('surat-keluar/simpan-draft-final'); ?>",

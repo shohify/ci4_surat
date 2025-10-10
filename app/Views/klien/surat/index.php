@@ -316,8 +316,6 @@
                     // 3. Tampilkan modalnya
                     $('#previewModal2').modal('show');
 
-                    // PENTING: Jangan sembunyikan loader di sini lagi
-
                 } else {
                     // Jika gagal, langsung sembunyikan loader dan tampilkan alert
                     $('#lottie-loader-overlay').addClass('hidden');
@@ -333,7 +331,6 @@
     });
 
     // 4. Tambahkan event listener untuk modal
-    // Ini akan berjalan SETELAH modal selesai ditampilkan
     $('#previewModal2').on('shown.bs.modal', function() {
         // Baru sembunyikan loader sekarang untuk transisi yang mulus
         $('#lottie-loader-overlay').addClass('hidden');

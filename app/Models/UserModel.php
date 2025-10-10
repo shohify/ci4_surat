@@ -51,7 +51,6 @@ class UserModel extends Model
     public function getKadiv()
     {
 
-        // Query untuk mengambil user yang sesuai dengan user_id di surat
         return $this->select('id_user, nama_user')
             ->where('role', 'kadiv')
             ->get()
@@ -61,7 +60,6 @@ class UserModel extends Model
     public function getDirops()
     {
 
-        // Query untuk mengambil user yang sesuai dengan user_id di surat
         return $this->select('id_user, nama_user')
             ->where('role', 'dirops')
             ->get()
@@ -70,7 +68,6 @@ class UserModel extends Model
 
     public function getDirut()
     {
-        // Query untuk mengambil user yang sesuai dengan user_id di surat
         return $this->select('id_user, nama_user')
             ->where('role', 'dirut')
             ->get()
@@ -79,7 +76,6 @@ class UserModel extends Model
 
     public function getStaf($divisi)
     {
-        // Query untuk mengambil user yang sesuai dengan user_id di surat
         return $this->select('id_user, nama_user')
             ->where('divisi', $divisi)
             ->where('role', 'staf')

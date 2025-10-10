@@ -57,7 +57,7 @@ class SuratTugas extends BaseController
         $created_at = date('Y-m-d H:i:s');
         // Debug data anggota
         $anggota = $this->request->getPost('anggota');
-        // var_dump($anggota); // Untuk melihat data yang diterima
+        // var_dump($anggota); 
 
         if (empty($anggota)) {
             session()->setFlashdata('alert', 'Anggota wajib diisi');
@@ -88,7 +88,7 @@ class SuratTugas extends BaseController
 
         // Simpan ke database
         $this->suratTugasModel->insert($data);
-        $draft_id = $this->suratTugasModel->insertID(); // Ambil ID surat yang baru
+        $draft_id = $this->suratTugasModel->insertID();
 
         // Simpan ID draft di session agar bisa digunakan di tahap selanjutnya
         session()->set('draft_id', $draft_id);

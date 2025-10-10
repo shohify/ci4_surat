@@ -199,7 +199,7 @@
 <!-- Modal Disposisi Kebawahan -->
 <div class="modal fade bd-example-modal-lg" id="modal-finish" tabindex=" -1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
-        <form action="<?= base_url('staf/surat-masuk/finish') ?>" method="post"> <!-- Form MULAI DI SINI -->
+        <form action="<?= base_url('staf/surat-masuk/finish') ?>" method="post">
             <?= csrf_field() ?>
             <div class="modal-content">
                 <div class="modal-header">
@@ -242,9 +242,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <!-- Tombol submit HARUS DI DALAM form -->
                     <!-- <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Close</button> -->
-                    <button class="btn btn-secondary" type="submit">Finish</button> <!-- TYPE = submit -->
+                    <button class="btn btn-secondary" type="submit">Finish</button>
                 </div>
             </div>
         </form>

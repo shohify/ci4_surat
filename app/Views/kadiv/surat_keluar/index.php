@@ -178,7 +178,7 @@
 <!-- Modal Disposisi Keatasan -->
 <div class="modal fade bd-example-modal-lg" id="modal-disposisi" tabindex=" -1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
-        <form id="form-disposisi" method="post"> <!-- Form MULAI DI SINI -->
+        <form id="form-disposisi" method="post">
             <?= csrf_field() ?>
             <div class="modal-content">
                 <div class="modal-header">
@@ -261,9 +261,7 @@
 
                 </div>
                 <div class="modal-footer">
-                    <!-- Tombol submit HARUS DI DALAM form -->
                     <!-- <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Close</button> -->
-                    <!-- TYPE = submit -->
                 </div>
             </div>
         </form>
@@ -381,7 +379,7 @@
             "/export/print-pengumuman/" + id_surat_keluar :
             "/export/print-suratkeluar/" + id_surat_keluar;
 
-        // 3. Lakukan AJAX
+        // 3. Ajax
         $.ajax({
             url: url,
             type: 'GET',
@@ -431,7 +429,6 @@
         });
     });
 
-    // 4. Sembunyikan loader setelah modal benar-benar ditampilkan
     $('#previewModal').on('shown.bs.modal', function() {
         $('#lottie-loader-overlay').addClass('hidden');
     });
@@ -440,10 +437,8 @@
     $(document).on('click', '.preview', function(e) {
         e.preventDefault();
 
-        // Ambil ID dan tipe
         var suratKeluarId = $(this).data('id_surat_keluar');
 
-        // Pastikan hanya memproses tipe 'keluar'
         $.ajax({
             url: '<?= base_url('kadiv/surat-keluar/update-status') ?>',
             type: 'POST',
@@ -454,7 +449,6 @@
                 if (response.success) {
                     alert('Berhasil membaca surat.');
 
-                    // Update badge hanya pada tabel surat keluar
                     var row = $('a[data-id_surat_keluar="' + suratKeluarId + '"]').closest('tr');
                     row.find('.status').html('<span class="badge rounded-pill badge-success">Sudah dibaca</span>');
                 } else {

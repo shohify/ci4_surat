@@ -8,7 +8,6 @@ class DisposisiAtas extends Migration
 {
     public function up()
     {
-        // Membuat kolom/field untuk tabel news
         $this->forge->addField([
             'id_disposisi_atas'          => [
                 'type'           => 'INT',
@@ -26,13 +25,11 @@ class DisposisiAtas extends Migration
         // Membuat primary key
         $this->forge->addKey('id_disposisi_atas', TRUE);
 
-        // Membuat tabel user
         $this->forge->createTable('disposisi_atas', TRUE);
     }
 
     public function down()
     {
-        // menghapus tabel user
         $this->forge->dropTable('disposisi_atas');
     }
 }

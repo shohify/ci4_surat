@@ -6,7 +6,7 @@ use CodeIgniter\Model;
 
 class WilayahModel extends Model
 {
-    protected $table = 'wilayah_propinsi'; // Table default, ganti sesuai kebutuhan
+    protected $table = 'wilayah_propinsi';
     protected $primaryKey       = 'id_wilayah_propinsi';
 
     public function getProvinsi()

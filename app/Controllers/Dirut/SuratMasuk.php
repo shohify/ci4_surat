@@ -83,7 +83,7 @@ class SuratMasuk extends BaseController
         // Update kolom disposisi_dirut di surat_masuk
         $this->suratMasukModel->updateDisposisiDirutText($id_surat, $disposisi_dirut);
 
-        // Update user_id disposisi dirut di surat masuk (fungsi ini kamu sudah punya)
+        // Update user_id disposisi dirut di surat masuk
         $this->suratMasukModel->disposisi_kedirops($id_surat, $nama_user);
 
 

@@ -8,7 +8,6 @@ class Perusahaan extends Migration
 {
     public function up()
     {
-        // Membuat kolom/field untuk tabel news
         $this->forge->addField([
             'id_perusahaan'      => [
                 'type'           => 'INT',
@@ -106,13 +105,11 @@ class Perusahaan extends Migration
         // Membuat primary key
         $this->forge->addKey('id_perusahaan', TRUE);
 
-        // Membuat tabel user
         $this->forge->createTable('perusahaan', TRUE);
     }
 
     public function down()
     {
-        // menghapus tabel user
         $this->forge->dropTable('perusahaan');
     }
 }

@@ -195,7 +195,6 @@ class SuratTugasModel extends Model
     // Export data
     public function getFiltered($tanggal_awal = null, $tanggal_akhir = null,  $progres = null)
     {
-        // Memulai query builder
         $builder = $this->db->table('surat_tugas');
         $builder->select('surat_tugas.*');
 
@@ -211,7 +210,7 @@ class SuratTugasModel extends Model
 
         // Mengambil data
         $query = $builder->get();
-        return $query->getResult(); // <--- pastikan getResult() digunakan
+        return $query->getResult();
     }
 
     public function getAll($progres = null)

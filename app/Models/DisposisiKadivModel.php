@@ -33,7 +33,6 @@ class DisposisiKadivModel extends Model
         $builder->orderBy('tgl_terima', 'DESC');
         $query = $builder->get();
 
-        // Kembalikan hasil query
         return $query->getResult();
     }
 }

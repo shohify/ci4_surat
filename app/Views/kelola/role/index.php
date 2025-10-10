@@ -85,7 +85,7 @@
 
 <div class="modal fade" id="modal-tambah" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
-        <form action="<?= base_url('kelola/tambah-role') ?>" method="post"> <!-- Form MULAI DI SINI -->
+        <form action="<?= base_url('kelola/tambah-role') ?>" method="post">
             <?= csrf_field() ?>
             <div class="modal-content">
                 <div class="modal-header">
@@ -103,19 +103,18 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <!-- Tombol submit HARUS DI DALAM form -->
                     <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Close</button>
                     <button class="btn btn-secondary" type="submit">Save changes</button> <!-- TYPE = submit -->
                 </div>
             </div>
-        </form> <!-- Form DITUTUP DI SINI -->
+        </form>
     </div>
 </div>
 
 <!-- modal edit -->
 <div class="modal fade" id="modal-edit" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
-        <form action="<?= base_url('kelola/edit-role') ?>" method="post"> <!-- Form MULAI DI SINI -->
+        <form action="<?= base_url('kelola/edit-role') ?>" method="post">
             <?= csrf_field() ?>
             <div class="modal-content">
                 <div class="modal-header">
@@ -134,12 +133,11 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <!-- Tombol submit HARUS DI DALAM form -->
                     <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Close</button>
-                    <button class="btn btn-secondary" type="submit">Save changes</button> <!-- TYPE = submit -->
+                    <button class="btn btn-secondary" type="submit">Save changes</button>
                 </div>
             </div>
-        </form> <!-- Form DITUTUP DI SINI -->
+        </form>
     </div>
 </div>
 
@@ -153,7 +151,7 @@
 <script>
     $('#modal-edit').on('show.bs.modal', function(event) {
         var button = $(event.relatedTarget)
-        var id_role = button.data('id_role') // Extract info from data-* attributes
+        var id_role = button.data('id_role')
         var nama_role = button.data('nama_role')
 
         var modal = $(this)

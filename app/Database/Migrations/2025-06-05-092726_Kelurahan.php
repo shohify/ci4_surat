@@ -8,7 +8,6 @@ class Kelurahan extends Migration
 {
     public function up()
     {
-        // Membuat kolom/field untuk tabel user
         $this->forge->addField([
             'id_wilayah_kelurahan' => [
                 'type'           => 'INT',
@@ -31,14 +30,11 @@ class Kelurahan extends Migration
 
         // Membuat primary key
         $this->forge->addKey('id_wilayah_kelurahan', TRUE);
-
-        // Membuat tabel user
         $this->forge->createTable('wilayah_kelurahan', TRUE);
     }
 
     public function down()
     {
-        // menghapus tabel user
         $this->forge->dropTable('wilayah_kelurahan');
     }
 }

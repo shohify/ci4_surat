@@ -37,12 +37,12 @@ class Laporan extends BaseController
         $search = $request->getPost('search')['value'] ?? '';
 
         // Ambil filter tambahan dari form (pastikan name filter di form sesuai)
-        $tgl_awal   = $request->getPost('tanggal_awal');       // sama dengan di view
+        $tgl_awal   = $request->getPost('tanggal_awal');
         $tgl_akhir  = $request->getPost('tanggal_akhir');
         $nama_klien = $request->getPost('nama_klien');
         $progres    = $request->getPost('progres');
 
-        // Panggil method model yang sudah kamu buat dengan parameter filter
+        // Panggil method model yg sudah dibuat dengan parameter filter
         $data = $this->suratMasukModel->getDatatablesFiltered(
             $start,
             $length,
@@ -114,12 +114,12 @@ class Laporan extends BaseController
         $search = $request->getPost('search')['value'] ?? '';
 
         // Ambil filter tambahan dari form (pastikan name filter di form sesuai)
-        $tgl_awal   = $request->getPost('tanggal_awal');       // sama dengan di view
+        $tgl_awal   = $request->getPost('tanggal_awal');
         $tgl_akhir  = $request->getPost('tanggal_akhir');
         $nama_klien = $request->getPost('nama_klien');
         $progres    = $request->getPost('progres');
 
-        // Panggil method model yang sudah kamu buat dengan parameter filter
+        // Panggil method model yg sudah dibuat dengan parameter filter
         $data = $this->suratKeluarModel->getDatatablesFiltered(
             $start,
             $length,
@@ -187,11 +187,11 @@ class Laporan extends BaseController
         $search = $request->getPost('search')['value'] ?? '';
 
         // Ambil filter tambahan dari form (pastikan name filter di form sesuai)
-        $tgl_awal   = $request->getPost('tanggal_awal');       // sama dengan di view
+        $tgl_awal   = $request->getPost('tanggal_awal');
         $tgl_akhir  = $request->getPost('tanggal_akhir');
         $progres    = $request->getPost('progres');
 
-        // Panggil method model yang sudah kamu buat dengan parameter filter
+        // Panggil method model yg sudah dibuat dengan parameter filter
         $data = $this->suratTugasModel->getDatatablesFiltered(
             $start,
             $length,
