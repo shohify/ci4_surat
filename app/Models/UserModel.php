@@ -79,6 +79,7 @@ class UserModel extends Model
         return $this->select('id_user, nama_user')
             ->where('divisi', $divisi)
             ->where('role', 'staf')
+            ->where('status_user', 'Aktif')
             ->get()
             ->getResult();
     }
