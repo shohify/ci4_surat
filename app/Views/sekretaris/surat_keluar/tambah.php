@@ -184,7 +184,7 @@
                                 <div class="mb-3 row">
                                     <label class="col-sm-3 col-form-label">Nomor Surat</label>
                                     <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" required>
+                                        <input class="form-control" type="text" id="no_surat_manual" name="no_surat" placeholder="Nomor Surat" required>
                                     </div>
                                 </div>
                                 <div class="mb-3 row">
@@ -284,6 +284,27 @@
     $('#klien_id_manual').on('change', function() {
         var namaKlien = $(this).find(':selected').data('nama');
         $('#nama_klien_manual').val(namaKlien);
+    });
+</script>
+
+<!-- Generate nomor surat otomatis -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const nomorSuratKeluar = document.getElementById('no_surat');
+        const nomorSuratKeluarManual = document.getElementById('no_surat_manual');
+        // Request AJAX untuk mendapatkan nomor surat otomatis
+        fetch('<?= site_url("surat-keluar/generate-nomor-surat") ?>')
+            .then(response => response.json())
+            .then(data => {
+                if (data.no_surat) {
+                    // Isi input nomor_surat_tugas dengan nomor surat yang dihasilkan
+                    nomorSuratKeluar.value = data.no_surat;
+                    nomorSuratKeluarManual.value = data.no_surat;
+                } else {
+                    alert("Gagal mendapatkan nomor surat. Silakan coba lagi.");
+                }
+            })
+            .catch(error => console.error('Error:', error));
     });
 </script>
 <?= $this->endSection() ?>

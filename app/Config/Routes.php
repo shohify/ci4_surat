@@ -142,6 +142,7 @@ $routes->group('kadiv', ['filter' => 'role:kadiv'], function ($routes) {
     $routes->post('surat-masuk/disposisi-bawah', 'Kadiv\SuratMasuk::disposisi_kebawahan');
 
     // Surat Keluar
+    $routes->get('surat-keluar/generate-nomor-surat', 'SuratKeluar::generate_nomor_surat');
     $routes->get('surat-keluar', 'Kadiv\SuratKeluar::index');
     $routes->post('surat-keluar/catatan', 'Kadiv\SuratKeluar::catatan');
     $routes->post('surat-keluar/disposisi', 'Kadiv\SuratKeluar::disposisi');
@@ -253,6 +254,7 @@ $routes->group('surattugas', ['filter' => 'role:kadiv'], function ($routes) {
 $routes->group('surat-keluar', ['filter' => 'role:sekretaris'], function ($routes) {
     $routes->get('', 'Sekretaris\SuratKeluar::index');
     $routes->post('ajax-surat-keluar', 'Sekretaris\SuratKeluar::ajax_surat_keluar');
+    $routes->get('generate-nomor-surat', 'SuratKeluar::generate_nomor_surat');
     $routes->get('tambah', 'Sekretaris\SuratKeluar::tambah');
     $routes->post('simpan-draft', 'Sekretaris\SuratKeluar::simpan_draft');
     $routes->get('pilih-template', 'Sekretaris\SuratKeluar::pilih_template');

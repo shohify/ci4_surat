@@ -20,6 +20,15 @@ class SuratKeluar extends BaseController
         $this->riwayatSuratKeluarModel = new RiwayatSuratKeluarModel();
     }
 
+    // Generate nomor surat otomatis
+    public function generate_nomor_surat()
+    {
+        $nomor_surat = $this->suratKeluarModel->generateNomorSurat();
+
+        // Kembalikan sebagai response JSON
+        return $this->response->setJSON(['no_surat' => $nomor_surat]);
+    }
+
     public function index()
     {
         $data = [
