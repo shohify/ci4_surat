@@ -81,7 +81,8 @@
                                     <th>Disposisi Kadiv</th>
                                     <th>Disposisi Dirops</th>
                                     <th>Disposisi Dirut</th>
-                                    <th>Progres Surat</th>
+                                    <th>Progres</th>
+                                    <th>Status Balas</th>
                                     <th>Handler Surat</th>
                                     <th>Action</th>
                                 </tr>
@@ -147,6 +148,14 @@
                                             <?php elseif ($suratmasuk->progres_surat == 'Finish') : ?>
                                                 <span class="badge rounded-pill badge-success">Finish</span>
 
+                                            <?php else : ?>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td>
+                                            <?php if ($suratmasuk->status_balas == 'belum dibalas') : ?>
+                                                <span class="badge rounded-pill badge-danger">Belum dibalas</span>
+                                            <?php elseif ($suratmasuk->status_balas == 'sudah dibalas') : ?>
+                                                <span class="badge rounded-pill badge-success">Sudah dibalas</span>
                                             <?php else : ?>
                                             <?php endif; ?>
                                         </td>
