@@ -130,9 +130,15 @@
                                         </div>
                                     </div>
                                     <div class="mb-3 row">
-                                        <label class="col-sm-3 col-form-label">Tanggal Bertugas</label>
+                                        <label class="col-sm-3 col-form-label">Tanggal Mulai Bertugas</label>
                                         <div class="col-sm-9">
-                                            <input class="form-control" type="date" id="tgl_bertugas" name="tgl_bertugas" value="<?= $surat->tgl_bertugas ?>" required>
+                                            <input class="form-control" type="date" id="tgl_tugas_mulai" name="tgl_tugas_mulai" value="<?= $surat->tgl_tugas_mulai ?>">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 row">
+                                        <label class="col-sm-3 col-form-label">Tanggal Selesai Bertugas</label>
+                                        <div class="col-sm-9">
+                                            <input class="form-control" type="date" id="tgl_tugas_selesai" name="tgl_tugas_selesai" value="<?= $surat->tgl_tugas_selesai ?>">
                                         </div>
                                     </div>
                                     <div class="mb-3 row">
