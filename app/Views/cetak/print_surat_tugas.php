@@ -200,7 +200,7 @@
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; a. Tanggal & Jam Berangkat</td>
-                <td> : <?= tanggal_indo($tgl_berangkat) ?> Jam <?= $jam_berangkat ?></td>
+                <td> : <?= tgl_indo($tgl_berangkat) ?> Jam <?= $jam_berangkat ?></td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; b. Lama Tugas</td>
@@ -208,7 +208,7 @@
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; c. Tanggal Bertugas</td>
-                <td> : <?= tanggal_indo($tgl_tugas_mulai) ?><?= !empty($tgl_tugas_selesai) ? " - " . tanggal_indo($tgl_tugas_selesai) : '' ?></td>
+                <td> : <?= tgl_indo($tgl_tugas_mulai) ?><?= !empty($tgl_tugas_selesai) ? " - " . tgl_indo($tgl_tugas_selesai) : '' ?></td>
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; d. Jam Tugas</td>
@@ -216,7 +216,7 @@
             </tr>
             <tr>
                 <td>&nbsp;&nbsp;&nbsp; e. Tanggal & Jam Kembali</td>
-                <td> : <?= tanggal_indo($tgl_kembali) ?> Jam <?= $jam_kembali ?> WIB</td>
+                <td> : <?= tgl_indo($tgl_kembali) ?> Jam <?= $jam_kembali ?> WIB</td>
             </tr>
             <tr>
                 <td>5. Laporan Pertanggung Jawaban</td>

@@ -28,11 +28,12 @@ function tgl_indo($date)
     $tahun = substr($date, 0, 4);
     $bulan = substr($date, 5, 2);
     $tgl = substr($date, 8, 2);
-    $waktu = substr($date, 11, 5);
+    // $waktu = substr($date, 11, 5);
     $hari = date("w", strtotime($date));
 
     // Format the result
-    $result = $Hari[$hari] . ", " . $tgl . " " . $Bulan[(int)$bulan - 1] . " " . $tahun . " " . $waktu . " WIB";
+    // $result = $Hari[$hari] . ", " . $tgl . " " . $Bulan[(int)$bulan - 1] . " " . $tahun . " " . $waktu . " WIB";
+    $result = $Hari[$hari] . ", " . $tgl . " " . $Bulan[(int)$bulan - 1] . " " . $tahun . " ";
 
     return $result;
 }

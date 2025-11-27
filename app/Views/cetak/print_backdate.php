@@ -129,7 +129,7 @@
                 <td style="width: 40%; vertical-align: baseline; text-align: left; padding-top: 60px;">
                     <p>Kepada Yth.<br>
                         Direktur <?= $nama_klien ?><br>
-                        <!-- Di<br> -->
+                        Di<br>
                         <?= $tempat ?>
                     </p>
                 </td>
