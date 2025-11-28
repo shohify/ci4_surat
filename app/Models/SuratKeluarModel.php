@@ -390,7 +390,7 @@ class SuratKeluarModel extends Model
         }
 
         if ($nama_klien) {
-            $builder->like('klien.nama_klien', $nama_klien);
+            $builder->where('surat_keluar.klien_id', $nama_klien);
         }
 
         if ($progres) {

@@ -101,6 +101,7 @@ class Laporan extends BaseController
     {
         $data = [
             'title'  => 'Laporan Surat Keluar',
+            'kliens' => $this->klienModel->getAllKlien(),
         ];
         return view('laporan/surat_keluar', $data);
     }
@@ -116,7 +117,7 @@ class Laporan extends BaseController
         // Ambil filter tambahan dari form (pastikan name filter di form sesuai)
         $tgl_awal   = $request->getPost('tanggal_awal');
         $tgl_akhir  = $request->getPost('tanggal_akhir');
-        $nama_klien = $request->getPost('nama_klien');
+        $nama_klien   = $request->getPost('nama_klien');
         $progres    = $request->getPost('progres');
 
         // Panggil method model yg sudah dibuat dengan parameter filter

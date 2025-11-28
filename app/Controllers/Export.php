@@ -565,9 +565,6 @@ class Export extends BaseController
             </table>
         ");
 
-        // ===================================================================================
-        // BAGIAN FOOTER YANG DIPERBARUI
-        // ===================================================================================
         $mpdf->SetHTMLFooter("
             <div style='font-family: Cambria, sans-serif; font-size: 8pt;'>
                 <table style='width: 100%;'>
@@ -773,12 +770,12 @@ class Export extends BaseController
 
 
         // Ambil data berdasarkan kondisi filter
-        // Ambil data
-        if (!empty($tanggal_awal) && !empty($tanggal_akhir)) {
-            $query = $this->suratMasukModel->getFiltered($tanggal_awal, $tanggal_akhir, $nama_klien, $progres);
-        } else {
-            $query = $this->suratMasukModel->getAll($nama_klien, $progres);
-        }
+        $query = $this->suratMasukModel->getFiltered($tanggal_awal, $tanggal_akhir, $nama_klien, $progres);
+        // if (!empty($tanggal_awal) && !empty($tanggal_akhir)) {
+        //     $query = $this->suratMasukModel->getFiltered($tanggal_awal, $tanggal_akhir, $nama_klien, $progres);
+        // } else {
+        //     $query = $this->suratMasukModel->getAll($nama_klien, $progres);
+        // }
 
         // Isi data
         $row = 5;
@@ -949,12 +946,12 @@ class Export extends BaseController
 
 
         // Ambil data berdasarkan kondisi filter
-        // Ambil data
-        if (!empty($tanggal_awal) && !empty($tanggal_akhir)) {
-            $query = $this->suratKeluarModel->getFiltered($tanggal_awal, $tanggal_akhir, $nama_klien, $progres);
-        } else {
-            $query = $this->suratKeluarModel->getAll($nama_klien, $progres);
-        }
+        $query = $this->suratKeluarModel->getFiltered($tanggal_awal, $tanggal_akhir, $nama_klien, $progres);
+        // if (!empty($tanggal_awal) && !empty($tanggal_akhir)) {
+        //     $query = $this->suratKeluarModel->getFiltered($tanggal_awal, $tanggal_akhir, $nama_klien, $progres);
+        // } else {
+        //     $query = $this->suratKeluarModel->getAll($nama_klien, $progres);
+        // }
 
         // Isi data
         $row = 5;

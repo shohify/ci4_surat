@@ -90,6 +90,20 @@
                                 </div>
                             </div>
 
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Klien</label>
+                                    <select class="form-control js-example-basic-single" id="nama_klien" name="nama_klien">
+                                        <option value="">-- Pilih Klien --</option>
+                                        <?php foreach ($kliens as $klien): ?>
+                                            <option value="<?= $klien->id_klien ?>">
+                                                <?= $klien->no_klien . ' - ' . $klien->nama_klien ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+
                             <!-- Status -->
                             <div class="col-md-6">
                                 <div class="mb-3">
