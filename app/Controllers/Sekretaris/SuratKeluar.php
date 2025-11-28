@@ -121,7 +121,7 @@ class SuratKeluar extends BaseController
             $klien_id   = $this->request->getPost('klien_id');
             $nama_klien = $this->request->getPost('nama_klien_hidden'); // Dari input hidden
 
-            // Validasi tambahan (opsional): Jika user lupa pilih klien
+            //Jika user lupa pilih klien
             if (empty($klien_id)) {
                 session()->setFlashdata('alert', 'Silakan pilih Klien');
                 return redirect()->back()->withInput();
