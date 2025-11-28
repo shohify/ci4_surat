@@ -255,7 +255,6 @@
 </script>
 
 <script>
-    // Versi jQuery (lebih konsisten dengan script Anda yang lain)
     $(document).ready(function() {
         $('#surat_dari').on('change', function() {
             let selectedValue = $(this).val();

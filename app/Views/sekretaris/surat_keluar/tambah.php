@@ -117,6 +117,16 @@
                                     </div>
                                 </div>
                                 <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Tujuan</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="tujuan" name="tujuan">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="Klien MSO">Klien MSO</option>
+                                            <option value="Non MSO">Non MSO</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row" id="klien" style="display: none;">
                                     <label class="col-sm-3 col-form-label">Klien</label>
                                     <div class="col-sm-9">
                                         <select class="js-example-basic-single col-sm-12" id="klien_id" name="klien_id">
@@ -128,7 +138,13 @@
                                         </select>
                                     </div>
                                 </div>
-                                <input type="hidden" name="nama_klien" id="nama_klien">
+                                <input type="hidden" name="nama_klien_hidden" id="nama_klien_hidden">
+                                <div class="mb-3 row" style="display: none;" id="non_klien">
+                                    <label class="col-sm-3 col-form-label">Klien</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="nama_klien" name="nama_klien" placeholder="" required>
+                                    </div>
+                                </div>
                                 <div class="mb-3 row">
                                     <label class="col-sm-3 col-form-label">Tempat</label>
                                     <div class="col-sm-9">
@@ -169,6 +185,16 @@
                         <div class="row">
                             <div class="col">
                                 <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Tujuan</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="tujuan_manual" name="tujuan_manual">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="Klien MSO">Klien MSO</option>
+                                            <option value="Non MSO">Non MSO</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row" id="klien_manual" style="display: none;">
                                     <label class="col-sm-3 col-form-label">Klien</label>
                                     <div class="col-sm-9">
                                         <select class="js-example-basic-single col-sm-12" id="klien_id_manual" name="klien_id_manual">
@@ -180,7 +206,13 @@
                                         </select>
                                     </div>
                                 </div>
-                                <input type="hidden" name="nama_klien_manual" id="nama_klien_manual">
+                                <input type="hidden" name="nama_klien_hidden_manual" id="nama_klien_hidden_manual">
+                                <div class="mb-3 row" style="display: none;" id="non_klien_manual">
+                                    <label class="col-sm-3 col-form-label">Klien</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="nama_klien_manual" name="nama_klien_manual" placeholder="" required>
+                                    </div>
+                                </div>
                                 <div class="mb-3 row">
                                     <label class="col-sm-3 col-form-label">Nomor Surat</label>
                                     <div class="col-sm-9">
@@ -305,6 +337,91 @@
                 }
             })
             .catch(error => console.error('Error:', error));
+    });
+</script>
+<script>
+    $(document).ready(function() {
+        $('#tujuan').on('change', function() {
+            let selectedValue = $(this).val();
+            let formKlien = $('#klien');
+            let formNonKlien = $('#non_klien');
+
+            if (selectedValue === 'Klien MSO') {
+                formKlien.show();
+                formNonKlien.hide();
+
+                //Reset input manual (Non klien) agar tidak terkirim sampah
+                $('#nama_klien').val('');
+
+            } else if (selectedValue === 'Non MSO') {
+                formKlien.hide();
+                formNonKlien.show();
+
+                //Reset pilihan dropdown klien & hidden input
+                $('#klien_id').val('').trigger('change'); // trigger change penting jika pakai Select2
+                $('#nama_klien_hidden').val('');
+
+            } else {
+                // Jika pilih "Pilih...", sembunyikan semua
+                formKlien.hide();
+                formNonKlien.hide();
+
+                // Bersihkan semua input
+                $('#nama_klien_hidden').val('');
+                $('#klien_id').val('').trigger('change');
+            }
+        });
+
+        // Ini berfungsi agar saat dropdown klien dipilih, namanya masuk ke input hidden
+        $('#klien_id').on('change', function() {
+            // Ambil data-nama dari option yang dipilih
+            let namaKlien = $(this).find(':selected').data('nama');
+
+            // Masukkan ke input hidden
+            $('#nama_klien_hidden').val(namaKlien);
+        });
+
+        $('#tujuan_manual').on('change', function() {
+            let selectedValue = $(this).val();
+            let formKlien = $('#klien_manual');
+            let formNonKlien = $('#non_klien_manual');
+
+            if (selectedValue === 'Klien MSO') {
+                formKlien.show();
+                formNonKlien.hide();
+
+                //Reset input manual (Non klien) agar tidak terkirim sampah
+                $('#nama_klien_manual').val('');
+
+            } else if (selectedValue === 'Non MSO') {
+                formKlien.hide();
+                formNonKlien.show();
+
+                //Reset pilihan dropdown klien & hidden input
+                $('#klien_id').val('').trigger('change'); // trigger change penting jika pakai Select2
+                $('#nama_klien_hidden_manual').val('');
+
+            } else {
+                // Jika pilih "Pilih...", sembunyikan semua
+                formKlien.hide();
+                formNonKlien.hide();
+
+                // Bersihkan semua input
+                $('#nama_klien_hidden_manual').val('');
+                $('#klien_id').val('').trigger('change');
+            }
+        });
+
+        // Ini berfungsi agar saat dropdown klien dipilih, namanya masuk ke input hidden
+        $('#klien_id_manual').on('change', function() {
+            // Ambil data-nama dari option yang dipilih
+            let namaKlien = $(this).find(':selected').data('nama');
+
+            // Masukkan ke input hidden
+            $('#nama_klien_hidden_manual').val(namaKlien);
+        });
+
+
     });
 </script>
 <?= $this->endSection() ?>

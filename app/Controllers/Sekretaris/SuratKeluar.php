@@ -110,15 +110,42 @@ class SuratKeluar extends BaseController
         }
 
         $divisi = session()->get('divisi');
-        // Siapkan data (baik dengan atau tanpa file)
+
+        $tujuan = $this->request->getPost('tujuan');
+
+        $klien_id   = null;
+        $nama_klien = '';
+
+        if ($tujuan == 'Klien MSO') {
+            // Jika klien, ambil ID dari dropdown dan Nama dari hidden input
+            $klien_id   = $this->request->getPost('klien_id');
+            $nama_klien = $this->request->getPost('nama_klien_hidden'); // Dari input hidden
+
+            // Validasi tambahan (opsional): Jika user lupa pilih klien
+            if (empty($klien_id)) {
+                session()->setFlashdata('alert', 'Silakan pilih Klien');
+                return redirect()->back()->withInput();
+            }
+        } else {
+            // Jika Non klien, ID null, Nama ambil dari input manual
+            $klien_id   = null;
+            $nama_klien = $this->request->getPost('nama_klien');
+            // Validasi jika nama kosong
+            if (empty($nama_klien)) {
+                session()->setFlashdata('alert', 'Klien wajib diisi!');
+                return redirect()->back()->withInput();
+            }
+        }
         $data = [
             'tgl_surat'     => $this->request->getPost('tgl_surat'),
             'no_surat'      => $this->request->getPost('no_surat'),
             'perihal'       => $this->request->getPost('perihal'),
             'lampiran'      => $this->request->getPost('lampiran'),
             'prioritas'     => $this->request->getPost('prioritas'),
-            'klien_id'      => $this->request->getPost('klien_id'),
-            'nama_klien'    => $this->request->getPost('nama_klien'),
+            'klien_id'      => $klien_id,
+            'nama_klien'    => $nama_klien,
+            // 'klien_id'      => $this->request->getPost('klien_id'),
+            // 'nama_klien'    => $this->request->getPost('nama_klien'),
             'tempat'        => $this->request->getPost('tempat'),
             'penerbit_id'   => $this->request->getPost('penerbit_id'),
             'file_lampiran' => $new_file_lampiran,
@@ -473,7 +500,6 @@ class SuratKeluar extends BaseController
     public function simpan_manual()
     {
         $user_id_input = session()->get('id_user');
-        // Validasi hanya untuk username (wajib & unik)
         $validationRules = [
             'file_scan' => [
                 'label' => 'file',
@@ -509,10 +535,38 @@ class SuratKeluar extends BaseController
 
         date_default_timezone_set('Asia/Jakarta');
         $created_at = date('Y-m-d H:i:s');
+        $divisi = session()->get('divisi');
+
+        $tujuan = $this->request->getPost('tujuan_manual');
+        $klien_id   = null;
+        $nama_klien = '';
+
+        if ($tujuan == 'Klien MSO') {
+            // Jika klien, ambil ID dari dropdown dan Nama dari hidden input
+            $klien_id   = $this->request->getPost('klien_id_manual');
+            $nama_klien = $this->request->getPost('nama_klien_hidden_manual'); // Dari input hidden
+
+            // Validasi jika user lupa pilih klien
+            if (empty($klien_id)) {
+                session()->setFlashdata('alert', 'Silakan pilih Klien');
+                return redirect()->back()->withInput();
+            }
+        } else {
+            // Jika Non klien, ID null, Nama ambil dari input manual
+            $klien_id   = null;
+            $nama_klien = $this->request->getPost('nama_klien_manual');
+            // Validasi jika nama kosong
+            if (empty($nama_klien)) {
+                session()->setFlashdata('alert', 'Klien wajib diisi!');
+                return redirect()->back()->withInput();
+            }
+        }
         $data = [
             'surat_masuk_id'    => $surat_masuk_id,
-            'klien_id'          => $this->request->getPost('klien_id_manual'),
-            'nama_klien'        => $this->request->getPost('nama_klien_manual'),
+            'klien_id'          => $klien_id,
+            'nama_klien'        => $nama_klien,
+            // 'klien_id'          => $this->request->getPost('klien_id_manual'),
+            // 'nama_klien'        => $this->request->getPost('nama_klien_manual'),
             'no_surat'          => $this->request->getPost('no_surat'),
             'tgl_surat'         => $this->request->getPost('tgl_surat'),
             'perihal'           => $this->request->getPost('perihal'),
@@ -523,6 +577,7 @@ class SuratKeluar extends BaseController
             'created_at'        => $created_at,
             'jenis_surat'       => 'manual',
             'progres'           => 'approve',
+            'divisi'            => $divisi
         ];
         // dd($data);
 
