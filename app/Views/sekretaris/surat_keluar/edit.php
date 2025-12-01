@@ -1,5 +1,28 @@
 <?= $this->extend('layouts/master') ?>
+<?= $this->section('css') ?>
+<style>
+    /* Mengatur list agar posisinya 'outside' (standar surat resmi) */
+    .ck-content ol,
+    .ck-content ul {
+        list-style-position: outside;
+        padding-left: 1.5em;
+        /* Jarak default untuk level 1 */
+    }
 
+    .ck-content ol ol,
+    .ck-content ul ul,
+    .ck-content ol ul,
+    .ck-content ul ol {
+        /* Atur padding-left agar sub-nomor tidak terlalu menjorok ke dalam */
+        /* Ubah angka 20px ini sesuai selera kelurusan mata Anda */
+        padding-left: 20px;
+
+        /* Opsional: Hapus margin atas/bawah agar lebih rapat */
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+</style>
+<?= $this->endSection() ?>
 <?= $this->section('main-content') ?>
 <div class="container-fluid">
     <div class="page-title">
