@@ -118,7 +118,7 @@
         <table class="header-table" width="100%" style="padding-top: 10px;">
             <tr>
                 <td width="60%"></td>
-                <td width="40%" style="text-align: left;">Purwokerto, <?= tanggal_indo($tgl_surat) ?></td>
+                <td width="40%" style="text-align: left;">Purwokerto, <?= tanggal_indo($cetak->tgl_surat) ?></td>
             </tr>
         </table>
         <table style="width: 100%; font-size: 11pt; border-collapse: collapse; margin-top: 15px;">
@@ -129,17 +129,17 @@
                         <tr>
                             <td style="width: 20%; padding: 0;">Nomor</td>
                             <td style="width: 5px; padding: 0; text-align: left;">:</td>
-                            <td style="padding: 0 0 0 5px;"><?= $no_surat ?></td>
+                            <td style="padding: 0 0 0 5px;"><?= $cetak->no_surat ?></td>
                         </tr>
                         <tr>
                             <td style="padding: 0;">Lampiran</td>
                             <td style="width: 5px; padding: 0; text-align: left;">:</td>
-                            <td style="padding: 0 0 0 5px;"><?= $lampiran ?></td>
+                            <td style="padding: 0 0 0 5px;"><?= $cetak->lampiran ?></td>
                         </tr>
                         <tr>
                             <td style="padding: 0;">Perihal</td>
                             <td style="width: 5px; padding: 0; text-align: left;">:</td>
-                            <td style="padding: 0 0 0 5px;"><b><?= $perihal ?></b></td>
+                            <td style="padding: 0 0 0 5px;"><b><?= $cetak->perihal ?></b></td>
                         </tr>
                     </table>
                 </td>
@@ -147,9 +147,9 @@
                 <!-- Kolom kanan, disejajarkan tepat dengan Perihal -->
                 <td style="width: 40%; vertical-align: baseline; text-align: left; padding-top: 60px;">
                     <p>Kepada Yth.<br>
-                        Direktur <?= $nama_klien ?><br>
+                        <?= $kepada ?> <?= $cetak->nama ?><br>
                         Di<br>
-                        <?= $tempat ?>
+                        <?= $cetak->tempat ?>
                     </p>
                 </td>
             </tr>
@@ -157,7 +157,7 @@
 
 
         <div style="margin-left: 10%; text-align: justify; font-size: 11pt;">
-            <?= $konten ?>
+            <?= $cetak->konten ?>
         </div>
 
         <!-- Bagian "Hormat Kami" dan seterusnya di sebelah kanan -->

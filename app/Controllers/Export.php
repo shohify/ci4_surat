@@ -29,22 +29,29 @@ class Export extends BaseController
     public function export_backdate($id)
     {
         // Ambil data surat keluar
-        $suratkeluar = $this->suratKeluarModel->find($id);
+        $suratkeluar = $this->suratKeluarModel->export($id);
 
-        // Ambil data penerbit dari tbl_karyawan + jabatan
+        // Ambil data penerbit
         $penerbit = $this->karyawanModel->getPenerbit($suratkeluar->penerbit_id);
 
         $penerbit_nama = $penerbit->nama_lengkap ?? '';
         $penerbit_jabatan = $penerbit->nama_jabatan ?? '';
 
-        // Data surat keluar
-        $nomor    = $suratkeluar->no_surat;
-        $tanggal  = $suratkeluar->tgl_surat;
-        $perihal  = $suratkeluar->perihal;
-        $lampiran = $suratkeluar->lampiran;
-        $nama     = $suratkeluar->nama_klien;
-        $tempat   = $suratkeluar->tempat;
-        $konten   = $suratkeluar->konten;
+        // // Data surat keluar
+        // $nomor    = $suratkeluar->no_surat;
+        // $tanggal  = $suratkeluar->tgl_surat;
+        // $perihal  = $suratkeluar->perihal;
+        // $lampiran = $suratkeluar->lampiran;
+        // $nama     = $suratkeluar->nama_klien;
+        // $tempat   = $suratkeluar->tempat;
+        // $konten   = $suratkeluar->konten;
+
+        $jenis_klien = $suratkeluar->jenis_klien;
+        if ($jenis_klien == 'Koperasi') {
+            $kepada = 'General Manager';
+        } else {
+            $kepada = 'Direktur';
+        }
 
         $qrImageBase64 = null;
 
@@ -56,7 +63,7 @@ class Export extends BaseController
             $qrImageBase64 = $result->getDataUri();
         } else {
             // Gambar default jika qrcode kosong (konversi ke base64)
-            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg'; // pastikan path-nya benar
+            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg';
             $qrImageBase64 = 'data:image/jpeg;base64,' . base64_encode(file_get_contents($defaultImagePath));
         }
 
@@ -153,21 +160,23 @@ class Export extends BaseController
     </div>
 ");
 
-        // Konten utama (HTML untuk isi surat)
+        // Konten utama
         $html = view('cetak/print_backdate', [
-            'tgl_surat'        => $tanggal,
-            'no_surat'         => $nomor,
-            'lampiran'         => $lampiran,
-            'perihal'          => $perihal,
-            'nama_klien'       => $nama,
-            'tempat'           => $tempat,
-            'konten'           => $konten,
+            // 'tgl_surat'        => $tanggal,
+            // 'no_surat'         => $nomor,
+            // 'lampiran'         => $lampiran,
+            // 'perihal'          => $perihal,
+            // 'nama_klien'       => $nama,
+            // 'tempat'           => $tempat,
+            // 'konten'           => $konten,
+            'cetak'            => $suratkeluar,
+            'kepada'           => $kepada,
             'qrcode'           => $qrImageBase64,
             'penerbit_nama'    => $penerbit_nama,
             'penerbit_jabatan' => $penerbit_jabatan,
         ]);
 
-        //Tambahkan 2 baris ini untuk menaikkan limit PCRE
+        //untuk menaikkan limit PCRE
         ini_set('pcre.backtrack_limit', 2000000);
         ini_set('pcre.recursion_limit', 2000000);
 
@@ -178,7 +187,7 @@ class Export extends BaseController
 
         return $this->response->setJSON([
             'pdf' => $pdfContent,
-            'filename' => "Surat_Keluar_{$nomor}.pdf"
+            'filename' => "Surat_Keluar_{$suratkeluar->no_surat}.pdf"
         ]);
     }
 
@@ -190,7 +199,7 @@ class Export extends BaseController
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Data surat keluar tidak ditemukan");
         }
 
-        // Ambil data penerbit dari tbl_karyawan + jabatan
+        // Ambil data penerbit
         $penerbit = $this->karyawanModel->getPenerbit($suratkeluar->penerbit_id);
 
         $penerbit_nama = $penerbit->nama_lengkap ?? '';
@@ -228,7 +237,7 @@ class Export extends BaseController
             'format' => [210, 330], //format f4
             'margin_top' => 35,
         ]);
-        //biar margin mengikuti tinggi header/footer
+        //margin mengikuti tinggi header/footer
         $mpdf->setAutoTopMargin = 'stretch';
         $mpdf->setAutoBottomMargin = 'stretch';
 
@@ -250,7 +259,7 @@ class Export extends BaseController
 
         $mpdf->SetHTMLFooter("
     <div style='margin: 0; padding: 0;'>
-        <hr style='margin: 0; padding: 0;'> <!-- Hapus margin agar nempel ke atas -->
+        <hr style='margin: 0; padding: 0;'>
 
         <table style='width: 100%; margin: 0; padding: 0; border: none;'>
             <tr>
@@ -295,7 +304,7 @@ class Export extends BaseController
 ");
 
 
-        // Konten utama dokumen
+        // Konten utama
         $html = view('cetak/print_pengumuman', [
             'tanggal'          => $tanggal,
             'nomor'            => $nomor,
@@ -308,7 +317,7 @@ class Export extends BaseController
             'penerbit_jabatan' => $penerbit_jabatan
         ]);
 
-        //Tambahkan 2 baris ini untuk menaikkan limit PCRE
+        //untuk menaikkan limit PCRE
         ini_set('pcre.backtrack_limit', 2000000);
         ini_set('pcre.recursion_limit', 2000000);
 
@@ -329,7 +338,7 @@ class Export extends BaseController
 
     public function export_surat_tugas($id)
     {
-        // Mendapatkan data dari database berdasarkan ID
+
         $surattugas = $this->suratTugasModel->find($id);
         if (!$surattugas) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Data surat keluar tidak ditemukan");
@@ -374,7 +383,7 @@ class Export extends BaseController
             $qrImageBase64 = $result->getDataUri();
         } else {
             // Gambar default jika qrcode kosong (konversi ke base64)
-            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg'; // pastikan path-nya benar
+            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg';
             $qrImageBase64 = 'data:image/jpeg;base64,' . base64_encode(file_get_contents($defaultImagePath));
         }
         // $qrcode_path = 'qrcodes/surat_tugas/' . $surattugas->qrcode;
@@ -436,7 +445,7 @@ class Export extends BaseController
         </table>
     ");
 
-        // Konten utama dokumen
+        // Konten utama
         $data = [
             'no_surat'          => $no_surat,
             'unit_kerja'        => $unit_kerja,
@@ -458,7 +467,7 @@ class Export extends BaseController
             'laporan'           => $laporan
         ];
 
-        // Definisikan teks KETERANGAN untuk setiap halaman
+        // Definisikan teks keterangan untuk setiap halaman
         $keterangan_halaman = [
             'Lembar 1 untuk Arsip ' . $surattugas->tempat,
             'Lembar 2 untuk Arsip PT. MITRANET SOFTWARE ONLINE',
@@ -470,7 +479,7 @@ class Export extends BaseController
             // Tambahkan teks keterangan ke data yang akan dikirim ke view
             $data['keterangan_lembar'] = $keterangan_text;
 
-            // BARU: Tentukan apakah tabel laporan harus ditampilkan.
+            // Tentukan apakah tabel laporan harus ditampilkan.
             // Akan bernilai false untuk halaman pertama (index 0), dan true untuk halaman selanjutnya.
             $data['show_laporan'] = ($index > 0);
 
@@ -509,7 +518,7 @@ class Export extends BaseController
         // Ambil data surat keluar
         $suratkeluar = $this->suratKeluarModel->find($id);
 
-        // Ambil data penerbit dari tbl_karyawan + jabatan
+        // Ambil data penerbit
         $penerbit = $this->karyawanModel->getPenerbit($suratkeluar->penerbit_id);
 
         $penerbit_nama = $penerbit->nama_lengkap ?? '';
@@ -603,7 +612,7 @@ class Export extends BaseController
             </div>
         ");
 
-        // Konten utama (HTML untuk isi surat)
+        // Konten utama
         $html = view('cetak/print_ids', [
             'tgl_surat'         => $tanggal,
             'no_surat'          => $nomor,
@@ -726,10 +735,10 @@ class Export extends BaseController
         $mpdf->WriteHTML('</tbody></table>');
         // $mpdf->Output('Laporan Surat Masuk.pdf', 'D');
 
-        // ✅ Output sebagai string (bukan ke file, bukan ke browser langsung)
+        //Output sebagai string (bukan ke file, bukan ke browser langsung)
         $pdfContent = $mpdf->Output('', 'S');
 
-        // ✅ Kirim response blob yang benar ke front-end AJAX
+        //Kirim response blob yang benar ke front-end AJAX
         return $this->response
             ->setHeader('Content-Type', 'application/pdf')
             ->setHeader('Content-Disposition', 'attachment; filename="Laporan Surat Masuk.pdf"')
@@ -905,10 +914,10 @@ class Export extends BaseController
         $mpdf->WriteHTML('</tbody></table>');
         // $mpdf->Output('Laporan Surat Masuk.pdf', 'D');
 
-        // ✅ Output sebagai string (bukan ke file, bukan ke browser langsung)
+        //Output sebagai string (bukan ke file, bukan ke browser langsung)
         $pdfContent = $mpdf->Output('', 'S');
 
-        // ✅ Kirim response blob yang benar ke front-end AJAX
+        //Kirim response blob yang benar ke front-end AJAX
         return $this->response
             ->setHeader('Content-Type', 'application/pdf')
             ->setHeader('Content-Disposition', 'attachment; filename="Laporan Surat Keluar.pdf"')
@@ -1075,10 +1084,10 @@ class Export extends BaseController
         $mpdf->WriteHTML('</tbody></table>');
         // $mpdf->Output('Laporan Surat Masuk.pdf', 'D');
 
-        // ✅ Output sebagai string (bukan ke file, bukan ke browser langsung)
+        //Output sebagai string (bukan ke file, bukan ke browser langsung)
         $pdfContent = $mpdf->Output('', 'S');
 
-        // ✅ Kirim response blob yang benar ke front-end AJAX
+        //Kirim response blob yang benar ke front-end AJAX
         return $this->response
             ->setHeader('Content-Type', 'application/pdf')
             ->setHeader('Content-Disposition', 'attachment; filename="Laporan Surat Tugas.pdf"')
@@ -1114,7 +1123,6 @@ class Export extends BaseController
             ->setCellValue('F4', 'Alamat')
             ->setCellValue('G4', 'Progres');
 
-        // Ambil data berdasarkan kondisi filter
         // Ambil data
         if (!empty($tanggal_awal) && !empty($tanggal_akhir)) {
             $query = $this->suratTugasModel->getFiltered($tanggal_awal, $tanggal_akhir, $progres);

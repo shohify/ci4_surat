@@ -435,4 +435,14 @@ class SuratKeluarModel extends Model
         $query = $this->db->query("SELECT COUNT(id_surat_keluar) AS total_surat_keluar FROM surat_keluar");
         return $query->getResult();
     }
+
+    // export surat
+    public function export($id)
+    {
+        $builder = $this->db->table('surat_keluar');
+        $builder->select('surat_keluar.no_surat, surat_keluar.tgl_surat, surat_keluar.perihal, surat_keluar.lampiran,surat_keluar.tempat, surat_keluar.konten, surat_keluar.penerbit_id, klien.nama_klien as nama, klien.jenis_klien');
+        $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $builder->where('surat_keluar.id_surat_keluar', $id);
+        return $builder->get()->getRow();
+    }
 }
