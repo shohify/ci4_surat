@@ -183,6 +183,7 @@
                                     <th>Progres</th>
                                     <th>Status Disposisi</th>
                                     <th>Handle</th>
+                                    <th>Input By</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -260,6 +261,7 @@
                                             <?php endif; ?>
                                         </td>
                                         <td><?= $disposisibawahan->handler_surat; ?></td>
+                                        <td><?= $disposisibawahan->nama_user; ?></td>
                                         <td>
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
@@ -363,9 +365,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <!-- Tombol submit HARUS DI DALAM form -->
                     <!-- <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Close</button> -->
-                    <button class="btn btn-secondary" type="submit">Disposisi</button> <!-- TYPE = submit -->
+                    <button class="btn btn-secondary" type="submit">Disposisi</button>
                 </div>
             </div>
         </form>
