@@ -103,7 +103,7 @@ class SuratKeluarModel extends Model
 
         $divisi = session()->get('divisi');
 
-        $builder = $this->select('surat_keluar.*, klien.nama_klien')
+        $builder = $this->select('surat_keluar.*')
             ->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left')
             ->where('surat_keluar.divisi', $divisi);
 
@@ -440,7 +440,7 @@ class SuratKeluarModel extends Model
     public function export($id)
     {
         $builder = $this->db->table('surat_keluar');
-        $builder->select('surat_keluar.no_surat, surat_keluar.tgl_surat, surat_keluar.perihal, surat_keluar.lampiran,surat_keluar.tempat, surat_keluar.konten, surat_keluar.penerbit_id, klien.nama_klien as nama, klien.jenis_klien');
+        $builder->select('surat_keluar.no_surat, surat_keluar.tgl_surat, surat_keluar.perihal, surat_keluar.lampiran,surat_keluar.tempat, surat_keluar.konten, surat_keluar.penerbit_id, surat_keluar.qrcode, klien.jenis_klien, COALESCE(klien.nama_klien, surat_keluar.nama_klien) as nama');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
         $builder->where('surat_keluar.id_surat_keluar', $id);
         return $builder->get()->getRow();

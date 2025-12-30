@@ -37,15 +37,6 @@ class Export extends BaseController
         $penerbit_nama = $penerbit->nama_lengkap ?? '';
         $penerbit_jabatan = $penerbit->nama_jabatan ?? '';
 
-        // // Data surat keluar
-        // $nomor    = $suratkeluar->no_surat;
-        // $tanggal  = $suratkeluar->tgl_surat;
-        // $perihal  = $suratkeluar->perihal;
-        // $lampiran = $suratkeluar->lampiran;
-        // $nama     = $suratkeluar->nama_klien;
-        // $tempat   = $suratkeluar->tempat;
-        // $konten   = $suratkeluar->konten;
-
         $jenis_klien = $suratkeluar->jenis_klien;
         if ($jenis_klien == 'Koperasi') {
             $kepada = 'General Manager';
