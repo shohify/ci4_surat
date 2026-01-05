@@ -115,6 +115,9 @@
                                             <?php elseif ($suratkeluar->progres == 'approve') : ?>
                                                 <span class="badge rounded-pill badge-success">Approve</span>
 
+                                            <?php elseif ($suratkeluar->progres == 'finish') : ?>
+                                                <span class="badge rounded-pill badge-info">Finish</span>
+
                                             <?php else : ?>
                                             <?php endif; ?>
                                         </td>
