@@ -307,7 +307,7 @@
 <!-- Modal Disposisi -->
 <div class="modal fade bd-example-modal-lg" id="modal-disposisi" tabindex=" -1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
-        <form action="<?= base_url('kadiv/surat-masuk/disposisi-atas') ?>" method="post"> <!-- Form MULAI DI SINI -->
+        <form id="form-disposisi" method="post"> <!-- Form MULAI DI SINI -->
             <?= csrf_field() ?>
             <div class="modal-content">
                 <div class="modal-header">
@@ -344,29 +344,99 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-3">
-                                <label class="form-label" for="perihal">Catatan</label>
-                                <textarea class="form-control" name="catatan_kadiv" id="catatan_kadiv"></textarea>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col">
-                            <div class="mb-3">
-                                <label class="form-label" for="tgl_surat">Pilih Dirops</label>
-                                <select class="form-control" id="namadirops" name="namadirops">
-                                    <option value="">Pilih Dirops</option>
-                                    <?php foreach ($users as $row) : ?>
-                                        <option value="<?= $row->id_user ?>"><?= $row->nama_user ?></option>
-                                    <?php endforeach; ?>
+                                <label>Piliha Jenis Disposisi</label>
+                                <select class="form-control" id="jenis_disposisi">
+                                    <option value="">-- Pilih --</option>
+                                    <option value="disposisi_atas">Disposisi Keatasan</option>
+                                    <option value="disposisi_bawah">Disposisi Kebawahan</option>
                                 </select>
                             </div>
                         </div>
                     </div>
+
+                    <div id="disposisi-atas" style="display: none;">
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label" for="perihal">Catatan</label>
+                                    <textarea class="form-control" name="catatan_kadiv" id="catatan_kadiv"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label" for="tgl_surat">Pilih Dirops</label>
+                                    <select class="form-control" id="namadirops" name="namadirops">
+                                        <option value="">Pilih Dirops</option>
+                                        <?php foreach ($users as $row) : ?>
+                                            <option value="<?= $row->id_user ?>"><?= $row->nama_user ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" type="button" onclick="submitFormAction('disposisi-atas')">Disposisi</button>
+                    </div>
+                    <div id="disposisi-bawah" style="display: none;">
+                        <small class="ml-3" style="color:red; font-size:17px;">* Pilih salah satu diposisisi, melalui dropdown atau input manual</small>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label>Disposisi</label>
+                                    <select class="form-control" id="disposisi_kadiv_select" name="disposisi_kadiv_select">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="Tindaklanjuti">Tindaklanjuti</option>
+                                        <option value="Dokumentasikan">Dokumentasikan</option>
+                                        <option value="Fasilitasi">Fasilitasi</option>
+                                        <option value="Persiapkan tim">Persiapkan tim</option>
+                                        <option value="Kirim penawaran">Kirim penawaran</option>
+                                        <option value="Diarsipkan">Diarsipkan</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label">Diposisi Lainya</label>
+                                    <textarea class="form-control" name="disposisi_kadiv_manual" id="disposisi_kadiv_manual"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label class="form-label" for="namastaf">Pilih Staf/Kadiv</label>
+                                    <select class="form-control" id="namastaf" name="namastaf">
+                                        <option value="">Pilih Staf/Kadiv</option>
+                                        <!-- Staf Divisi Sendiri -->
+                                        <optgroup label="Staf Divisi Sendiri">
+                                            <?php foreach ($staf_users as $user): ?>
+                                                <option value="<?= $user->id_user; ?>"><?= $user->nama_user; ?></option>
+                                            <?php endforeach; ?>
+                                        </optgroup>
+
+                                        <!-- Kadiv Divisi Lain (Hanya Jika Kadiv CBS) -->
+                                        <?php if (!empty($kadiv_lain)): ?>
+                                            <optgroup label="Kadiv Divisi Lain">
+                                                <?php foreach ($kadiv_lain as $kadiv): ?>
+                                                    <option value="<?= $kadiv->id_user; ?>"> <?= $kadiv->nama_user; ?> (<?= $kadiv->divisi; ?>)</option>
+                                                <?php endforeach; ?>
+                                            </optgroup>
+                                        <?php endif; ?>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" type="button" onclick="submitFormAction('disposisi-bawah')">Disposisi</button>
+                    </div>
                 </div>
                 <div class="modal-footer">
-                    <!-- <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Close</button> -->
-                    <button class="btn btn-secondary" type="submit">Disposisi</button>
+                    <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Close</button>
+                    <!-- <button class="btn btn-secondary" type="submit">Disposisi</button> -->
                 </div>
             </div>
         </form>
@@ -584,6 +654,39 @@
             $('.modal-backdrop').remove();
         });
     });
+</script>
+
+<script>
+    // Event listener untuk menangani perubahan pilihan jenis surat
+    document.getElementById('jenis_disposisi').addEventListener('change', function() {
+        let selectedValue = this.value;
+
+        // Sembunyikan semua form terlebih dahulu
+        document.getElementById('disposisi-atas').style.display = 'none';
+        document.getElementById('disposisi-bawah').style.display = 'none';
+
+        // Tampilkan form yang sesuai berdasarkan pilihan
+        if (selectedValue === 'disposisi_atas') {
+            document.getElementById('disposisi-atas').style.display = 'block';
+        } else if (selectedValue === 'disposisi_bawah') {
+            document.getElementById('disposisi-bawah').style.display = 'block';
+        }
+    });
+</script>
+
+
+<script>
+    function submitFormAction(actionType) {
+        let form = document.getElementById('form-disposisi');
+        let id_surat_masuk = document.getElementById('id_surat_masuk').value;
+        // console.log("Id surat yang dikirim: ", id_surat_masuk);
+        if (actionType === 'disposisi-atas') {
+            form.action = 'surat-masuk/disposisi-atas';
+        } else if (actionType === 'disposisi-bawah') {
+            form.action = 'surat-masuk/disposisi-bawah';
+        }
+        form.submit();
+    }
 </script>
 
 <?= $this->endSection() ?>
