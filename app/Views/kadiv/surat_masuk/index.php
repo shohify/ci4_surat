@@ -215,7 +215,7 @@
 
                                                 <!-- Tautan untuk Dokumen Word -->
                                                 <?php if (preg_match('/\.docx?$/i', $disposisibawahan->file)) : ?>
-                                                    <a href="<?php echo $file_url; ?>" target="_blank" onclick="updateStatus(<?php echo $disposisibawahan->id; ?>)">
+                                                    <a href="<?php echo $file_url; ?>" target="_blank" onclick="updateStatus(<?php echo $disposisibawahan->id_surat_masuk; ?>)">
                                                         Open Word Document
                                                     </a>
                                                 <?php endif; ?>

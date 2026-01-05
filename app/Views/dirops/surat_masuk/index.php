@@ -90,7 +90,7 @@
 
                                                 <!-- Tautan untuk Dokumen Word -->
                                                 <?php if (preg_match('/\.docx?$/i', $disposisiatas->file)) : ?>
-                                                    <a href="<?php echo $file_url; ?>" target="_blank" onclick="updateStatus(<?php echo $disposisiatas->id; ?>)">
+                                                    <a href="<?php echo $file_url; ?>" target="_blank" onclick="updateStatus(<?php echo $disposisiatas->id_surat_masuk; ?>)">
                                                         Open Word Document
                                                     </a>
                                                 <?php endif; ?>

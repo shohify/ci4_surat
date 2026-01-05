@@ -94,7 +94,7 @@
 
                                                 <!-- Tautan untuk Dokumen Word -->
                                                 <?php if (preg_match('/\.docx?$/i', $suratmasuk->file)) : ?>
-                                                    <a href="<?php echo $file_url; ?>" target="_blank" onclick="updateStatus(<?php echo $suratmasuk->id; ?>)">
+                                                    <a href="<?php echo $file_url; ?>" target="_blank" onclick="updateStatus(<?php echo $suratmasuk->id_surat_masuk; ?>)">
                                                         Open Word Document
                                                     </a>
                                                 <?php endif; ?>
