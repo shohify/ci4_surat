@@ -36,8 +36,8 @@ class KaryawanModel extends Model
     {
         $karyawan = $this->db->table('karyawan');
         $karyawan->select('karyawan.*, jabatan.nama_jabatan, perusahaan.nama_perusahaan');
-        $karyawan->join('jabatan', 'jabatan.id_jabatan = karyawan.jabatan_id');
-        $karyawan->join('perusahaan', 'perusahaan.id_perusahaan = karyawan.perusahaan_id');
+        $karyawan->join('jabatan', 'jabatan.id_jabatan = karyawan.jabatan_id', 'left');
+        $karyawan->join('perusahaan', 'perusahaan.id_perusahaan = karyawan.perusahaan_id', 'left');
         $query = $karyawan->get();
 
         return $query->getResult();

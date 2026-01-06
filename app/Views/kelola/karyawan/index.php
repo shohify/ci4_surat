@@ -50,7 +50,7 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>Nama Lengkap</th>
+                                    <th>Nama</th>
                                     <th>NIP</th>
                                     <th>Jenis Kelamin</th>
                                     <th>Jabatan</th>
