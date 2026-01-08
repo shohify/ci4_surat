@@ -86,6 +86,11 @@ class SuratTugas extends BaseController
         ];
         // dd($data);
 
+        // cek nomor surat
+        if($this->suratTugasModel->where('no_surat', $data['no_surat'])->first()){
+            session()->setFlashdata('swal_error', 'Nomor surat sudah ada');
+            return redirect()->back()->withInput();
+        }
         // Simpan ke database
         $this->suratTugasModel->insert($data);
         $draft_id = $this->suratTugasModel->insertID();
