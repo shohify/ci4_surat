@@ -101,11 +101,14 @@ class SuratKeluarModel extends Model
         $order = $request->getPost('order');
         $columns = $request->getPost('columns');
 
-        $divisi = session()->get('divisi');
-
         $builder = $this->select('surat_keluar.*')
-            ->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left')
-            ->where('surat_keluar.divisi', $divisi);
+                ->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
+        $role = session()->get('role');
+        $allakses = ['superadmin','dirops', 'dirut'];
+
+        if(!in_array($role, $allakses)){
+            $builder->where('surat_keluar.divisi', session()->get('divisi'));
+        }
 
         if ($search) {
             $builder->groupStart()

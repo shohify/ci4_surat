@@ -93,6 +93,9 @@ $routes->group('list', ['filter' => 'role:superadmin,dirops,dirut'], function ($
     // Surat Masuk
     $routes->get('surat-masuk', 'SuratMasuk::list');
     $routes->post('ajax-list-surat-masuk', 'SuratMasuk::ajax_list_surat_masuk');
+    // Surat Keluar
+    $routes->get('surat-keluar', 'SuratKeluar::list');
+    $routes->post('ajax-list-surat-keluar', 'SuratKeluar::ajax_list_surat_keluar');
 });
 
 
@@ -323,7 +326,7 @@ $routes->group('export', function ($routes) {
 });
 
 // Riwayat surat
-$routes->group('riwayat', ['filter' => 'role:sekretaris,kadiv,dirops,dirut,klien,staf'], function ($routes) {
+$routes->group('riwayat', ['filter' => 'role:sekretaris,kadiv,dirops,dirut,klien,staf,superadmin'], function ($routes) {
     $routes->get('surat-masuk/(:segment)', 'SuratMasuk::riwayat/$1');
     $routes->get('surat-keluar/(:segment)', 'SuratKeluar::riwayat/$1');
     $routes->get('surat-tugas/(:segment)', 'SuratTugas::riwayat/$1', ['filter' => 'divisi:umum,dirops,dirut']);

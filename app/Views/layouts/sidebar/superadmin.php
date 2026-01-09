@@ -67,7 +67,8 @@
               </svg> <span> List </span> </a>
             <ul class="sidebar-submenu">
               <li><a href="<?= base_url("list/surat-masuk") ?>">Surat Masuk</a></li>
-              <!-- <li><a href="<?= base_url("list/surat-keluar") ?>">Surat Keluar</a></li> -->
+              <li><a href="<?= base_url("list/surat-keluar") ?>">Surat Keluar</a></li>
+              <!-- <li><a href="<?= base_url("list/surat-tugas") ?>">Surat Tugas</a></li> -->
             </ul>
           </li>
 
