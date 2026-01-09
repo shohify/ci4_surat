@@ -124,7 +124,7 @@ class SuratMasukModel extends Model
         surat_masuk.tgl_terima, surat_masuk.perihal, surat_masuk.produk, surat_masuk.perusahaan, 
         surat_masuk.tujuan_surat, surat_masuk.handler_surat, surat_masuk.status_surat, 
         surat_masuk.progres_surat, surat_masuk.tags, surat_masuk.input_by, surat_masuk.file, 
-        surat_masuk.butuh_balas, surat_masuk.status_balas, klien.nama_klien')
+        surat_masuk.butuh_balas, surat_masuk.status_balas, CASE WHEN surat_masuk.klien_id IS NOT NULL AND surat_masuk.klien_id != 0 THEN klien.nama_klien ELSE surat_masuk.pengirim_non_klien END AS nama_pengirim', false)
             ->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left');
 
         if ($search) {
@@ -150,7 +150,7 @@ class SuratMasukModel extends Model
 
     public function getDataTablesResultList()
     {
-        $builder = $this->getDatatables();
+        $builder = $this->getDatatablesList();
 
         // Cast ke int agar tidak error
         $length = isset($_POST['length']) ? (int)$_POST['length'] : 10;
@@ -165,7 +165,7 @@ class SuratMasukModel extends Model
 
     public function countFilteredList()
     {
-        return $this->getDatatables()->countAllResults(false);
+        return $this->getDatatablesList()->countAllResults(false);
     }
 
     public function countAllDataList()
