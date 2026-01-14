@@ -174,7 +174,7 @@
 </div>
 
 <div class="modal fade bd-example-modal-lg" id="previewModal" tabindex=" -1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="myLargeModalLabel">Preview</h4>
@@ -189,6 +189,7 @@
         </div>
     </div>
 </div>
+
 
 <?= $this->endSection() ?>
 
@@ -343,7 +344,83 @@
     });
 </script>
 
+{{-- Preview --}}
 <script>
+    $(document).on('click', '.preview', function(e) {
+        e.preventDefault();
+
+        var id_surat_keluar = $(this).data('id_surat_keluar');
+        var template = $(this).data('template') || '';
+        var divisi = $(this).data('divisi') || '';
+
+        // 1. Tampilkan Lottie Loader
+        $('#lottie-loader-overlay').removeClass('hidden');
+
+        // 2. Tentukan URL
+        var url;
+        if (divisi.toLowerCase() === 'digital') {
+            url = "/export/print-ids/" + id_surat_keluar; // Jika divisi = ids
+        } else if (template === "pengumuman") {
+            url = "/export/print-pengumuman/" + id_surat_keluar; // Jika template = pengumuman
+        } else {
+            url = "/export/print-suratkeluar/" + id_surat_keluar; // URL standar
+        }
+
+        // 3. Lakukan AJAX
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                if (response.pdf) {
+                    try {
+                        // 4. Konversi base64 ke Blob
+                        const byteCharacters = atob(response.pdf);
+                        const byteNumbers = new Array(byteCharacters.length);
+                        for (let i = 0; i < byteCharacters.length; i++) {
+                            byteNumbers[i] = byteCharacters.charCodeAt(i);
+                        }
+                        const byteArray = new Uint8Array(byteNumbers);
+                        const blob = new Blob([byteArray], {
+                            type: 'application/pdf'
+                        });
+                        const blobUrl = URL.createObjectURL(blob);
+
+                        // 5. Siapkan konten modal
+                        $('#previewModal .modal-body').html(
+                            `<iframe src="${blobUrl}" width="100%" height="500px" style="border:none;"></iframe>`
+                        );
+
+                        // 6. Siapkan tombol download
+                        $('#download-pdf').attr('href', blobUrl);
+                        $('#download-pdf').attr('download', response.filename || 'dokumen.pdf');
+
+                        // 7. Tampilkan modal
+                        $('#previewModal').modal('show');
+
+                    } catch (error) {
+                        console.error('Gagal konversi PDF:', error);
+                        alert('Terjadi kesalahan saat menampilkan dokumen.');
+                        $('#lottie-loader-overlay').addClass('hidden');
+                    }
+
+                } else {
+                    alert('Gagal memuat data.');
+                    $('#lottie-loader-overlay').addClass('hidden');
+                }
+            },
+            error: function() {
+                alert('Terjadi kesalahan saat memuat PDF.');
+                $('#lottie-loader-overlay').addClass('hidden');
+            }
+        });
+    });
+
+    $('#previewModal').on('shown.bs.modal', function() {
+        $('#lottie-loader-overlay').addClass('hidden');
+    });
+</script>
+{{-- <script>
     $(document).on('click', '.preview', function(e) {
         e.preventDefault();
 
@@ -390,6 +467,6 @@
     $('#previewModal').on('shown.bs.modal', function() {
         $('#lottie-loader-overlay').addClass('hidden');
     });
-</script>
+</script> --}}
 
 <?= $this->endSection() ?>

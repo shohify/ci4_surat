@@ -295,7 +295,7 @@ class SuratKeluarModel extends Model
     {
         $divisi = session()->get('divisi');
         $builder = $this->db->table($this->table);
-        $builder->select('surat_keluar.*, klien.nama_klien');
+        $builder->select('surat_keluar.*');
         $builder->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
         $builder->where('surat_keluar.divisi', $divisi);
 
