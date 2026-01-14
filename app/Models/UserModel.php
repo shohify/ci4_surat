@@ -48,11 +48,12 @@ class UserModel extends Model
         return $query->getResult();
     }
 
-    public function getKadiv()
+    public function getKadiv($divisi)
     {
 
         return $this->select('id_user, nama_user')
             ->where('role', 'kadiv')
+            ->where('divisi', $divisi)
             ->get()
             ->getResult();
     }
