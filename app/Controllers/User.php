@@ -248,7 +248,37 @@ class User extends BaseController
         }
     }
 
+    public function profile()
+    {
+        $id_user = session()->get('id_user');
+        $user = $this->userModel->find($id_user);
+        $data = [
+            'title' => 'Profile',
+            'user'  => $user
+        ];
 
+        return view('profile/profile', $data);
+    }
+
+    public function update_profile($id)
+    {
+
+        $data = [
+            'username'  => $this->request->getPost('username'),
+            'email'     => $this->request->getPost('email'),
+            'nama_user' => $this->request->getPost('nama_user')
+        ];
+
+        $password = $this->request->getPost('password');
+        if (!empty($password)) {
+            $data['password'] = password_hash($password, PASSWORD_DEFAULT);
+        }
+
+        $this->userModel->update($id, $data);
+
+        session()->setFlashdata('pesan', 'Berhasil edit profile');
+        return redirect()->to('profile');
+    }
 
     // public function update($id)
     // {
