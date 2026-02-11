@@ -241,7 +241,7 @@ if (!function_exists('formatAksiSuratKeluar2')) {
 
         // Preview
         if ($row->jenis_surat != 'manual') {
-            $template = isset($row->template) ? $row->template : ''; // 👈 Fix di sini
+            $template = isset($row->template) ? $row->template : '';
             $dropdown .= '
                 <li>
                     <a class="dropdown-item preview"

@@ -142,7 +142,7 @@
                                 <div class="mb-3 row" style="display: none;" id="non_klien">
                                     <label class="col-sm-3 col-form-label">Klien</label>
                                     <div class="col-sm-9">
-                                        <input class="form-control" type="text" id="nama_klien" name="nama_klien" placeholder="" required>
+                                        <input class="form-control" type="text" id="nama_klien" name="nama_klien" placeholder="">
                                     </div>
                                 </div>
                                 <div class="mb-3 row">

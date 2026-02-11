@@ -1,6 +1,10 @@
 <?php
 $role = session('role'); // Ambil role dari session
 
+if (!$role) {
+    return redirect()->to('/');
+}
+
 switch ($role) {
     case 'superadmin':
         echo view('layouts/sidebar/superadmin');
@@ -24,6 +28,6 @@ switch ($role) {
         echo view('layouts/sidebar/staf');
         break;
     default:
-        echo '<p>Role tidak dikenali atau belum login.</p>';
+        return redirect()->to('/');
         break;
 }

@@ -126,7 +126,7 @@ class SuratKeluar extends BaseController
                 session()->setFlashdata('alert', 'Silakan pilih Klien');
                 return redirect()->back()->withInput();
             }
-        } else {
+        } elseif ($tujuan == 'Non MSO') {
             // Jika Non klien, ID null, Nama ambil dari input manual
             $klien_id   = null;
             $nama_klien = $this->request->getPost('nama_klien');
@@ -135,6 +135,9 @@ class SuratKeluar extends BaseController
                 session()->setFlashdata('alert', 'Klien wajib diisi!');
                 return redirect()->back()->withInput();
             }
+        } else {
+            $klien_id   = null;
+            $nama_klien = 'Semua Klien';
         }
         $data = [
             'tgl_surat'     => $this->request->getPost('tgl_surat'),
@@ -375,7 +378,8 @@ class SuratKeluar extends BaseController
                 'konten'         => $this->request->getPost('konten'),
                 'progres'       => 'draft',
                 'created_at'     => $created_at,
-                'template'       => ($this->request->getPost('template') == 'pengumuman') ? 'pengumuman' : null // Hanya jika pengumuman
+                'template'      => $this->request->getPost('template') ?: null
+                // 'template'       => ($this->request->getPost('template') == 'pengumuman') ? 'pengumuman' : null // Hanya jika pengumuman
             ];;
 
             // Proses Update

@@ -83,7 +83,7 @@
                 <form class="form theme-form" action="<?= base_url('surat-keluar/simpan-draft') ?>" method="post" enctype="multipart/form-data">
                     <?= csrf_field(); ?>
                     <div class="card-body">
-                        <input type="hidden" name="template">
+                        <input type="hidden" id="template" name="template" value="<?= $template ?>">
                         <input type="hidden" name="id_surat_keluar" id="id_surat_keluar" value="<?= $suratkeluar->id_surat_keluar; ?>">
                         <div class="row">
                             <div class="col">
@@ -484,6 +484,7 @@
                 perihal: $("#perihal").val(),
                 // tags: $("#tags").val(),
                 prioritas: $("#prioritas").val(),
+                template: $('#template').val(),
                 konten: editorInstance.getData(), // Ambil data dari CKEditor
 
             };

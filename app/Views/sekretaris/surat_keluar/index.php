@@ -187,10 +187,10 @@
         var template = $(this).data('template') || '';
         var divisi = $(this).data('divisi') || '';
 
-        // 1. Tampilkan Lottie Loader
+        //Tampilkan Lottie Loader
         $('#lottie-loader-overlay').removeClass('hidden');
 
-        // 2. Tentukan URL
+        //Tentukan URL
         var url;
         if (divisi.toLowerCase() === 'digital') {
             url = "/export/print-ids/" + id_surat_keluar; // Jika divisi = ids
@@ -200,7 +200,7 @@
             url = "/export/print-suratkeluar/" + id_surat_keluar; // URL standar
         }
 
-        // 3. Lakukan AJAX
+        //Lakukan AJAX
         $.ajax({
             url: url,
             type: 'GET',
@@ -208,7 +208,7 @@
             success: function(response) {
                 if (response.pdf) {
                     try {
-                        // 4. Konversi base64 ke Blob
+                        //Konversi base64 ke Blob
                         const byteCharacters = atob(response.pdf);
                         const byteNumbers = new Array(byteCharacters.length);
                         for (let i = 0; i < byteCharacters.length; i++) {
@@ -220,16 +220,16 @@
                         });
                         const blobUrl = URL.createObjectURL(blob);
 
-                        // 5. Siapkan konten modal
+                        //Siapkan konten modal
                         $('#previewModal .modal-body').html(
                             `<iframe src="${blobUrl}" width="100%" height="500px" style="border:none;"></iframe>`
                         );
 
-                        // 6. Siapkan tombol download
+                        //Siapkan tombol download
                         $('#download-pdf').attr('href', blobUrl);
                         $('#download-pdf').attr('download', response.filename || 'dokumen.pdf');
 
-                        // 7. Tampilkan modal
+                        //Tampilkan modal
                         $('#previewModal').modal('show');
 
                     } catch (error) {
