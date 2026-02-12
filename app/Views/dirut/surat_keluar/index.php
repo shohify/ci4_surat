@@ -119,7 +119,7 @@
                                                         <li>
                                                             <a class="dropdown-item preview"
                                                                 data-id_surat_keluar="<?= $suratkeluar->id_surat_keluar; ?>"
-                                                                data-template="<?= $suratkeluar->template ?? '' ?>"
+                                                                data-template="<?= $suratkeluar->template ?>"
                                                                 data-tipe="suratkeluar">
                                                                 <i class="icon-eye"></i> Preview
                                                             </a>
