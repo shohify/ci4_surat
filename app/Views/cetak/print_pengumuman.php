@@ -43,7 +43,7 @@
             text-align: right;
             page-break-inside: avoid;
             display: inline-block;
-            margin-top: -50px;
+            /* margin-top: -50px; */
             /* margin-bottom: 100px; */
             /* Tambahkan jarak ke bawah */
             width: 100%;
