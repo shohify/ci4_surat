@@ -119,7 +119,7 @@
                                                 <span>Tidak ada file</span>
                                             <?php endif; ?>
                                         </td>
-                                        <td><?= $suratmasuk->tgl_surat; ?></td>
+                                        <td><?= date('d/m/Y', strtotime($suratmasuk->tgl_surat)); ?></td>
                                         <td>
                                             <a href="#" class="lihat-komentar" data-toggle="modal" data-target="#komentarModal"
                                                 data-id="<?= $suratmasuk->id_surat_masuk; ?>">
@@ -190,7 +190,15 @@
                                     <tr>
                                         <td><?= $i++; ?></td>
                                         <td><?= $suratkeluar->nomor_surat_masuk; ?></td>
-                                        <td><?= $suratkeluar->no_surat; ?></td>
+                                        <td>
+                                            <?php if ($suratkeluar->jenis_surat == 'manual') : ?>
+                                                <a href="suratkeluar/detail-surat/<?= $suratkeluar->id_surat_keluar ?>">
+                                                    <?= $suratkeluar->no_surat; ?>
+                                                </a>
+                                            <?php else : ?>
+                                                <?= $suratkeluar->no_surat; ?>
+                                            <?php endif; ?>
+                                        </td>
                                         <td><?= $suratkeluar->perihal; ?></td>
                                         <td><?= $suratkeluar->lampiran; ?></td>
                                         <td>
@@ -294,7 +302,7 @@
         var id_surat_keluar = $(this).data('id_surat_keluar');
         var template = $(this).data('template') || '';
 
-        // 1. Tampilkan Lottie Loader
+        //Tampilkan Lottie Loader
         $('#lottie-loader-overlay').removeClass('hidden');
 
         var url = (template === "pengumuman") ?
@@ -306,14 +314,14 @@
             type: 'GET',
             success: function(response) {
                 if (response.pdf) {
-                    // 2. Siapkan konten modal, TAPI JANGAN TAMPILKAN DULU
+                    // Siapkan konten modal dan jangan tampilkan dulu
                     $('#previewModal2 .modal-body').html(
                         `<embed src="data:application/pdf;base64,${response.pdf}" type="application/pdf" width="100%" height="500px">`
                     );
                     $('#download-pdf').attr('href', `data:application/pdf;base64,${response.pdf}`);
                     $('#download-pdf').attr('download', response.filename);
 
-                    // 3. Tampilkan modalnya
+                    // Tampilkan modalnya
                     $('#previewModal2').modal('show');
 
                 } else {
@@ -330,7 +338,7 @@
         });
     });
 
-    // 4. Tambahkan event listener untuk modal
+    // Tambahkan event listener untuk modal
     $('#previewModal2').on('shown.bs.modal', function() {
         // Baru sembunyikan loader sekarang untuk transisi yang mulus
         $('#lottie-loader-overlay').addClass('hidden');
