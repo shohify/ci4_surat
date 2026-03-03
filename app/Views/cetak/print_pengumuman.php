@@ -52,6 +52,25 @@
         .right-side p {
             margin: 0 0;
         }
+
+        /* Styling untuk List agar Rapat/Lurus */
+        ol {
+            /* Reset padding default yang terlalu lebar (biasanya 40px) */
+            padding-left: 30px;
+        }
+
+        /* sub nomor */
+        ol ol {
+            /* Ubah angka ini untuk mengatur kelurusan */
+            /* Semakin kecil angka, semakin geser ke kiri */
+            padding-left: 20px !important;
+        }
+
+        li {
+            /* Memberi jarak sedikit antara teks list */
+            text-align: justify;
+            /* Agar rata kanan kiri rapi seperti surat resmi */
+        }
     </style>
 </head>
 
