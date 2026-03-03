@@ -581,6 +581,7 @@ class SuratKeluar extends BaseController
             'created_at'        => $created_at,
             'jenis_surat'       => 'manual',
             'progres'           => 'approve',
+            'status'            => 'sudah dibaca',
             'divisi'            => $divisi
         ];
         // dd($data);

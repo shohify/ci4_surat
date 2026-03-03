@@ -174,7 +174,7 @@ class SuratKeluarModel extends Model
         $divisi = session()->get('divisi');
 
         $data = $this->db->table('surat_keluar');
-        $data->select('surat_keluar.*');
+        $data->select('surat_keluar.*, COALESCE(klien.nama_klien, surat_keluar.nama_klien) AS nama_klien');
         // $data->where('progres', 'draft');
         $data->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
         $data->where('surat_keluar.divisi', $divisi);
