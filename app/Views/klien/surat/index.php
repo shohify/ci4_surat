@@ -192,7 +192,7 @@
                                         <td><?= $suratkeluar->nomor_surat_masuk; ?></td>
                                         <td>
                                             <?php if ($suratkeluar->jenis_surat == 'manual') : ?>
-                                                <a href="suratkeluar/detail-surat/<?= $suratkeluar->id_surat_keluar ?>">
+                                                <a href="detail-surat/<?= $suratkeluar->id_surat_keluar ?>">
                                                     <?= $suratkeluar->no_surat; ?>
                                                 </a>
                                             <?php else : ?>

@@ -119,6 +119,8 @@ $routes->group('klien', ['filter' => 'role:klien'], function ($routes) {
     $routes->get('surat/hapus/(:num)', 'Klien\SuratMasuk::hapus/$1');
     $routes->get('surat/detail/(:num)', 'Klien\SuratMasuk::detail/$1');
     $routes->post('surat-masuk/balas-surat', 'Klien\SuratMasuk::balas_surat');
+    // detail manual
+    $routes->get('detail-surat/(:segment)', 'SuratKeluar::detail_manual/$1');
 });
 
 // Route Surat Masuk Sekretaris

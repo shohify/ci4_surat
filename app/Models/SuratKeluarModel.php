@@ -243,6 +243,11 @@ class SuratKeluarModel extends Model
         $manual->select('surat_keluar.*');
         $manual->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
         $manual->where('surat_keluar.id_surat_keluar', $id);
+        $manual->where('surat_keluar.jenis_surat', 'manual');
+
+        if(session()->get('role') == 'klien'){
+            $manual->where('surat_keluar.klien_id', session()->get('klien_id'));
+        }
         $query = $manual->get();
 
         return $query->getResult();
