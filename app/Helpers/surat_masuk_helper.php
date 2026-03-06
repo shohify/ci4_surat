@@ -292,3 +292,15 @@ if (!function_exists('formatAksiSuratTugas')) {
         return $dropdown;
     }
 }
+
+function formatFileLampiran($id, $file)
+{
+    if (empty($file)) {
+        return '-';
+    }
+
+    return '<a href="'.base_url('surat-keluar/lampiran/'.$id).'" 
+            class="btn btn-sm btn-info">
+            <i class="fa fa-cloud-download"></i>
+            </a>';
+}

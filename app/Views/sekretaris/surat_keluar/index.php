@@ -80,6 +80,8 @@
                                     <th>Bpr/Klien</th>
                                     <th>Perihal</th>
                                     <!-- <th>Status</th> -->
+                                    <th>Lampiran</th>
+                                    <th>File</th>
                                     <th>Progres</th>
                                     <th>Action</th>
                                 </tr>
@@ -156,6 +158,12 @@
                 },
                 {
                     "data": "perihal"
+                },
+                {
+                    "data": "lampiran"
+                },
+                {
+                    "data": "file_lampiran"
                 },
                 {
                     "data": "progres"

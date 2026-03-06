@@ -54,6 +54,7 @@ class SuratKeluar extends BaseController
                 'nama_klien'    => $row->nama_klien,
                 'perihal'       => $row->perihal,
                 'lampiran'      => $row->lampiran,
+                'file_lampiran' => formatFileLampiran($row->id_surat_keluar, $row->file_lampiran),
                 'progres'       => formatProgresSuratKeluar($row->progres),
                 'aksi'          => formatAksiSuratKeluar2($row),
             ];
@@ -65,6 +66,23 @@ class SuratKeluar extends BaseController
             "recordsFiltered" => $this->suratKeluarModel->countFiltered(),
             "data" => $data,
         ]);
+    }
+
+    public function lampiran($id)
+    {
+        $data = $this->suratKeluarModel->find($id);
+
+        if (!$data || empty($data->file_lampiran)) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $path = FCPATH . 'file/surat_keluar/lampiran/' . $data->file_lampiran;
+
+        if (!file_exists($path)) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        return $this->response->download($path, null);
     }
 
     public function tambah()
