@@ -274,6 +274,8 @@ $routes->group('surat-keluar', ['filter' => 'role:sekretaris'], function ($route
     // edit manual upload
     $routes->get('edit-surat/(:segment)', 'SuratKeluar::edit_manual/$1');
     $routes->get('lampiran/(:segment)', 'Sekretaris\SuratKeluar::lampiran/$1');
+    // autosave
+    $routes->post('autosave', 'Sekretaris\SuratKeluar::autosave');
 });
 
 

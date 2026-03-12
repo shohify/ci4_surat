@@ -378,6 +378,52 @@ class SuratKeluar extends BaseController
             ->setBody($mpdf->Output('', 'S'));
     }
 
+    public function autosave()
+    {
+        // Pastikan request benar-benar datang dari proses AJAX
+        if ($this->request->isAJAX()) {
+            $id = $this->request->getPost('id_surat_keluar');
+
+            // Validasi ringan
+            if (empty($id)) {
+                return $this->response->setJSON([
+                    'status'  => 'error',
+                    'message' => 'ID Surat tidak ditemukan.'
+                ]);
+            }
+
+            $data = [
+                'no_surat'        => $this->request->getPost('no_surat'),
+                'tgl_surat'       => $this->request->getPost('tgl_surat'),
+                'lampiran'        => $this->request->getPost('lampiran'),
+                'perihal'         => $this->request->getPost('perihal'),
+                'klien_id'        => $this->request->getPost('klien_id'),
+                'tempat'          => $this->request->getPost('tempat'),
+                'tags'            => $this->request->getPost('tags'),
+                'prioritas'       => $this->request->getPost('prioritas'),
+                'konten'          => $this->request->getPost('konten'),
+            ];
+
+            $update = $this->suratKeluarModel->update($id, $data);
+
+            // Kembalikan response JSON ke Javascript
+            if ($update) {
+                return $this->response->setJSON([
+                    'status'  => 'success',
+                    'message' => 'Tersimpan'
+                ]);
+            } else {
+                return $this->response->setJSON([
+                    'status'  => 'error',
+                    'message' => 'Gagal menyimpan ke database.'
+                ]);
+            }
+        }
+
+        // Jika diakses langsung via URL browser, tolak aksesnya
+        return $this->response->setStatusCode(403)->setBody('Akses Ditolak');
+    }
+
     public function simpan_draft_final()
     {
         $suratKeluarModel = new SuratKeluarModel();

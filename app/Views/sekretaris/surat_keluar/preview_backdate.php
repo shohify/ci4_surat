@@ -163,6 +163,7 @@
                         <div class="col-sm-9 offset-sm-3">
                             <button class="btn btn-primary" type="button" id="btn_simpan">Submit</button>
                             <button type="button" class="btn btn-info" id="btn_pdf">Preview</button>
+                            <span id="autosave-status" class="ml-3 font-italic font-weight-bold" style="font-size: 14px;"></span>
                         </div>
                     </div>
                 </form>
@@ -199,14 +200,31 @@
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         let editorInstance = null;
-        var konten = `
-            <div class="body-container">
-                <p>Dengan Hormat,</p>
-                <p><br></p>
-                <p>Demikian yang dapat kami sampaikan. Atas perhatian dan kerjasama yang baik, kami ucapkan terima kasih.</p>
-            </div>
-            <br>
-        `;
+        let isChanged = false; // Penanda jika ada perubahan
+
+        <?php
+            $default_template = '
+                <div class="body-container">
+                    <p>Dengan Hormat,</p>
+                    <p><br></p>
+                    <p>Demikian yang dapat kami sampaikan. Atas perhatian dan kerjasama yang baik, kami ucapkan terima kasih.</p>
+                </div>
+                <br>
+            ';
+            // Cek apakah database sudah punya konten surat ini
+            $isi_terakhir = !empty($suratkeluar->konten) ? $suratkeluar->konten : $default_template;
+        ?>
+
+        // Masukkan data dari PHP ke JavaScript
+        var konten = <?= json_encode($isi_terakhir); ?>;
+        // var konten = `
+        //     <div class="body-container">
+        //         <p>Dengan Hormat,</p>
+        //         <p><br></p>
+        //         <p>Demikian yang dapat kami sampaikan. Atas perhatian dan kerjasama yang baik, kami ucapkan terima kasih.</p>
+        //     </div>
+        //     <br>
+        // `;
 
         CKEDITOR.ClassicEditor.create(document.getElementById("konten"), {
                 toolbar: {
@@ -298,10 +316,62 @@
                 editorInstance = editor;
                 editor.setData(konten);
                 console.log("CKEditor berhasil dimuat dan konten diatur.");
+
+                // Deteksi jika user mengetik di dalam CKEditor
+                editor.model.document.on('change:data', () => {
+                    isChanged = true;
+                });
             })
             .catch(error => {
                 console.error("Terjadi kesalahan saat memuat CKEditor:", error);
             });
+        
+        // Deteksi jika user mengubah input form lainnya
+        $('input, textarea').on('input change', function() {
+            isChanged = true;
+        });
+
+        // autosave berjalan setiap 60 detik
+        setInterval(function() {
+            if (isChanged && editorInstance) {
+                autoSaveDraft();
+            }
+        }, 60000); // 60000 ms = 60 detik
+
+        function autoSaveDraft() {
+            $('#autosave-status').text('Menyimpan perubahan...').css('color', '#f39c12'); // Warna kuning warning
+
+            var formData = new FormData();
+            formData.append('id_surat_keluar', $("#id_surat_keluar").val());
+            formData.append('no_surat', $("#no_surat").val());
+            formData.append('tgl_surat', $("#tgl_surat").val());
+            formData.append('lampiran', $("#lampiran").val());
+            formData.append('perihal', $("#perihal").val());
+            formData.append('klien_id', $("#klien_id").val());
+            formData.append('tempat', $("#tempat").val());
+            formData.append('tags', $("#tags").val());
+            formData.append('prioritas', $("#prioritas").val());
+            formData.append('konten', editorInstance.getData());
+            // Catatan: File lampiran TIDAK dikirim saat autosave untuk menghemat beban server
+
+            $.ajax({
+                url: "<?= site_url('surat-keluar/autosave'); ?>", 
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    let d = new Date();
+                    let time = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+                    $('#autosave-status').text('Disimpan otomatis pada ' + time).css('color', '#28a745'); // Warna hijau sukses
+                    
+                    isChanged = false; // Reset flag agar tidak menyimpan terus-menerus jika tidak ada ketikan baru
+                },
+                error: function() {
+                    $('#autosave-status').text('Koneksi terputus. Gagal autosave.').css('color', '#dc3545'); // Warna merah error
+                }
+            });
+        }
 
         document.getElementById("btn_pdf").addEventListener("click", function() {
             if (!editorInstance) {
