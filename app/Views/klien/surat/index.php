@@ -78,8 +78,8 @@
                                     <th>Tgl Surat</th>
                                     <th>No Surat</th>
                                     <th>Perihal</th>
-                                    <th>Progres Surat</th>
-                                    <th>Handler Surat</th>
+                                    <th>Progres</th>
+                                    <th>Handle</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -179,6 +179,7 @@
                                     <th>Nomor Surat</th>
                                     <th>Perihal</th>
                                     <th>Lampiran</th>
+                                    <th>File</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -201,6 +202,15 @@
                                         </td>
                                         <td><?= $suratkeluar->perihal; ?></td>
                                         <td><?= $suratkeluar->lampiran; ?></td>
+                                        <td>
+                                            <?php if ($suratkeluar->file_lampiran) : ?>
+                                                <a href="<?= base_url('lampiran/'.$suratkeluar->id_surat_keluar) ?>" class="btn btn-sm btn-info">
+                                                    <i class="fa fa-cloud-download"></i>
+                                                </a>
+                                            <?php else : ?>
+                                                <span class="badge rounded-pill badge-danger">Tidak Ada File</span></span>
+                                            <?php endif; ?>
+                                        </td>
                                         <td>
                                             <ul class="action">
                                                 <?php if ($suratkeluar->jenis_surat != 'manual') : ?>
