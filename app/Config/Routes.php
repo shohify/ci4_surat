@@ -341,6 +341,9 @@ $routes->group('riwayat', ['filter' => 'role:sekretaris,kadiv,dirops,dirut,klien
 $routes->get('profile', 'User::profile');
 $routes->post('profile/update/(:num)', 'User::update_profile/$1');
 
+// lampiran
+$routes->get('lampiran/(:segment)', 'Sekretaris\SuratKeluar::lampiran/$1');
+
 
 // custom 404
 $routes->set404Override('App\Controllers\ErrorPage::show404');

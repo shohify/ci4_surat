@@ -78,6 +78,8 @@
                                     <th>No Surat</th>
                                     <th>Bpr/Klien</th>
                                     <th>Perihal</th>
+                                    <th>Lampiran</th>
+                                    <th>File</th>
                                     <th>Status</th>
                                     <th>Progres</th>
                                     <th>Action</th>
@@ -94,6 +96,16 @@
                                         <td><?= $suratkeluar->no_surat; ?></td>
                                         <td><?= $suratkeluar->nama_klien; ?></td>
                                         <td><?= $suratkeluar->perihal; ?></td>
+                                        <td><?= $suratkeluar->lampiran; ?></td>
+                                        <td>
+                                            <?php if ($suratkeluar->file_lampiran) : ?>
+                                                <a href="<?= base_url('lampiran/'.$suratkeluar->id_surat_keluar) ?>" class="btn btn-sm btn-info">
+                                                    <i class="fa fa-cloud-download"></i>
+                                                </a>
+                                            <?php else : ?>
+                                                <span class="badge rounded-pill badge-danger">Tidak Ada File</span></span>
+                                            <?php endif; ?>
+                                        </td>
                                         <td class="status">
                                             <?php if ($suratkeluar->status == 'belum dibaca') : ?>
                                                 <span class="badge rounded-pill badge-danger">Belum Dibaca</span>
