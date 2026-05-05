@@ -18,11 +18,11 @@
             margin-top: 30px;
         }
 
-        table {
+        /* table {
             width: 100%;
             margin-top: 20px;
             font-size: 11pt;
-        }
+        } */
 
         .signature {
             margin-top: 40px;
