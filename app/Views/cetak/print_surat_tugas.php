@@ -286,7 +286,7 @@
             <?php endif; ?>
 
             <div style="display: inline-block; text-align: center;">
-                <p>(Sobirin, SE)</p>
+                <p>(Sobirin, SE,.M.M.)</p>
                 <p>Direktur Utama</p>
             </div>
         </div>
