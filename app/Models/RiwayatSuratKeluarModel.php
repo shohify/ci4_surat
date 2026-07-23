@@ -21,10 +21,11 @@ class RiwayatSuratKeluarModel extends Model
 
     public function getRiwayat($id)
     {
-        $riwayat = $this->db->table('riwayat_surat_keluar');
-        $riwayat->select('riwayat_surat_keluar.*');
-        $riwayat->where('surat_keluar_id', $id);
-        $riwayat->orderBy('created_at', 'desc');
+        $riwayat = $this->db->table('riwayat_surat_keluar as r');
+        $riwayat->select('r.*, s.no_surat');
+        $riwayat->join('surat_keluar as s', 's.id_surat_keluar = r.surat_keluar_id', 'left');
+        $riwayat->where('r.surat_keluar_id', $id);
+        $riwayat->orderBy('r.created_at', 'desc');
 
         $query = $riwayat->get();
 

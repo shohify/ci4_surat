@@ -38,7 +38,7 @@
     <div class="page-title">
         <div class="row">
             <div class="col-12">
-                <h3>Riwayat Surat Masuk #<?= esc($surat_id) ?></h3>
+                <h3>Riwayat Surat Masuk #<?= $riwayat[0]->no_surat ?? '' ?></h3>
             </div>
         </div>
     </div>

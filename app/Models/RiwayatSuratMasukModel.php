@@ -21,10 +21,11 @@ class RiwayatSuratMasukModel extends Model
 
     public function getRiwayat($id)
     {
-        $riwayat = $this->db->table('riwayat_surat_masuk');
-        $riwayat->select('riwayat_surat_masuk.*');
-        $riwayat->where('surat_masuk_id', $id);
-        $riwayat->orderBy('created_at', 'desc');
+        $riwayat = $this->db->table('riwayat_surat_masuk as r');
+        $riwayat->select('r.*, s.no_surat');
+        $riwayat->join('surat_masuk as s', 's.id_surat_masuk = r.surat_masuk_id', 'left');
+        $riwayat->where('r.surat_masuk_id', $id);
+        $riwayat->orderBy('r.created_at', 'desc');
 
         $query = $riwayat->get();
 
