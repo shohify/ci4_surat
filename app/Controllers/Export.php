@@ -178,7 +178,7 @@ class Export extends BaseController
 
         return $this->response->setJSON([
             'pdf' => $pdfContent,
-            'filename' => "Surat_Keluar_{$suratkeluar->no_surat}.pdf"
+            'filename' => "Surat_Keluar_{$suratkeluar->no_surat}_{$suratkeluar->nama}.pdf"
         ]);
     }
 
