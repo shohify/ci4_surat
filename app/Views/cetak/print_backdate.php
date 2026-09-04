@@ -99,6 +99,31 @@
             text-align: justify;
             /* Agar rata kanan kiri rapi seperti surat resmi */
         }
+
+        		/*menampilkan tabel body konten surat*/
+		/* Styling KHUSUS tabel dari CKEditor */
+        /* .surat-body table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+            margin: 12px 0 !important;
+            font-size: 10pt;
+        }
+
+        .surat-body table, .surat-body th, .surat-body td {
+            border: 1px solid #000000 !important;
+        }
+
+        .surat-body th, .surat-body td {
+            padding: 6px 8px !important;
+            vertical-align: top !important;
+        } */
+
+        /* Penyesuaian jika CKEditor membungkus tabel dengan tag <figure> */
+        /* .surat-body figure.table {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        } */
     </style>
 </head>
 

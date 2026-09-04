@@ -204,6 +204,13 @@ class Export extends BaseController
         $tempat   = $suratkeluar->tempat;
         $content  = $suratkeluar->konten;
 
+        // 1. Bersihkan sampah tag <span> dan </span >
+        $content = preg_replace('/<span[^>]*>/i', '', $content);
+        $content = str_replace('</span>', '', $content);
+
+        // 2. Bersihkan inline style pada tag <ol> agar tidak crash di mPDF
+        $content = preg_replace('/<ol\s+style="[^"]*"/i', '<ol', $content);
+
         if (!empty($suratkeluar->qrcode)) {
             $url = base_url('verifikasi/surat/' . $suratkeluar->qrcode);
             $qrCode = new QrCode($url);
