@@ -30,7 +30,7 @@ class DisposisiKadivModel extends Model
             ->orWhere('surat_masuk.catatan_kadiv IS NULL')
             ->groupEnd();
         // $builder->where('surat_masuk.catatan_kadiv', '');
-        $builder->orderBy('tgl_terima', 'DESC');
+        $builder->orderBy('tgl_surat', 'DESC');
         $query = $builder->get();
 
         return $query->getResult();

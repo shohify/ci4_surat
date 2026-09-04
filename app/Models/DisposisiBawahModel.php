@@ -44,7 +44,7 @@ class DisposisiBawahModel extends Model
         $builder->join('user', 'surat_masuk.user_id_input = user.id_user', 'left');
         $builder->whereIn('surat_masuk.progres_surat ', ['Proses Disposisi', 'Handle']);
         $builder->where('disposisi_bawah.user_id', $id_user);
-        $builder->orderBy('tgl_terima', 'DESC');
+        $builder->orderBy('tgl_surat', 'DESC');
         $query = $builder->get();
 
         return $query->getResult();
