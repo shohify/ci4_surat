@@ -291,6 +291,8 @@ $routes->group('preview-template', function ($routes) {
 // Routes untuk export
 $routes->get('export/print-suratkeluar/(:num)', 'Export::export_backdate/$1');
 $routes->get('export/print-surat-tugas/(:num)', 'Export::export_surat_tugas/$1');
+$routes->get('export/print-surat-tugas-driver/(:num)', 'Export::export_surat_tugas_driver/$1');
+$routes->get('export/print-surat-tugas-direksi/(:num)', 'Export::export_surat_tugas_direksi/$1');
 $routes->get('export/print-pengumuman/(:num)', 'Export::export_pengumuman/$1');
 $routes->get('export/print-ids/(:num)', 'Export::export_ids/$1');
 

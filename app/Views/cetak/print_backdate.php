@@ -81,6 +81,15 @@
             margin: 0 0;
         }
 
+        /* Mengamankan blok tanda tangan agar tidak terpotong ke halaman baru*/
+        .signature-table {
+            width: 100%;
+            margin-top: 20px;
+            page-break-inside: avoid;
+            border: none !important;
+        }
+
+
         /* Styling untuk List agar Rapat/Lurus */
         ol {
             /* Reset padding default yang terlalu lebar (biasanya 40px) */
@@ -98,6 +107,56 @@
             /* Memberi jarak sedikit antara teks list */
             text-align: justify;
             /* Agar rata kanan kiri rapi seperti surat resmi */
+        }
+
+        /*menampilkan tabel body konten surat*/
+		/* Styling KHUSUS tabel dari CKEditor */
+		table {
+            width: 100%;
+            border-collapse: collapse;
+            page-break-inside: auto;
+        }
+
+        tr {
+            page-break-inside: avoid; /* Mencegah 1 baris terbelah di tengah teks */
+            page-break-after: auto;
+        }
+
+        thead {
+            display: table-header-group; /* Mengulang header tabel jika pindah halaman */
+        }
+	    .surat-body table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-size: 10pt;
+            page-break-inside: auto; /* Izinkan tabel terpotong ke halaman baru */
+        }
+
+        .surat-body table, 
+        .surat-body th, 
+        .surat-body td {
+            border: 1px solid #000000 !important;
+        }
+
+        .surat-body th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .surat-body td {
+            padding: 5px 6px !important;
+            vertical-align: top !important;
+		    text-align: justify !important;
+        }
+
+        .surat-body figure.table {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
 
         		/*menampilkan tabel body konten surat*/
@@ -181,7 +240,7 @@
         </table>
 
 
-        <div style="margin-left: 10%; text-align: justify; font-size: 11pt;">
+        <div class="surat-body" style="margin-left: 10%; text-align: justify; font-size: 11pt;">
             <?= $cetak->konten ?>
         </div>
 

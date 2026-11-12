@@ -79,6 +79,12 @@
                                 <input type="hidden" name="template">
                                 <input type="hidden" name="id_surat_tugas" id="id_surat_tugas" value="<?= $surattugas->id_surat_tugas; ?>">
                                 <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Kategori</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" type="text" id="kategori" name="kategori" placeholder="Kategori" value="<?= $surattugas->kategori; ?>" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
                                     <label class="col-sm-3 col-form-label">Nomor Surat</label>
                                     <div class="col-sm-9">
                                         <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" value="<?= $surattugas->no_surat; ?>" required>
@@ -275,6 +281,7 @@
         var formData = {
             id_surat_tugas: $("#id_surat_tugas").val(),
             no_surat: $("#no_surat").val(),
+            kategori: $("#kategori").val(),
             anggota: $("#anggota").val(),
             unit_kerja: $("#unit_kerja").val(),
             tempat: $("#tempat").val(),

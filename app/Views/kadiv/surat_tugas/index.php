@@ -143,7 +143,8 @@
                                                     <li>
                                                         <a class="dropdown-item preview"
                                                             data-id_surat_tugas="<?= $surattugas->id_surat_tugas; ?>"
-                                                            data-tipe="surattugas">
+                                                            data-tipe="surattugas"
+                                                            data-kategori="<?= $surattugas->kategori; ?>">
                                                             <i class="icon-eye"></i> Preview
                                                         </a>
                                                     </li>
@@ -342,12 +343,23 @@
         e.preventDefault();
 
         var id_surat_tugas = $(this).data('id_surat_tugas');
+        var kategori = $(this).data('kategori');
 
         // 1. Tampilkan Lottie Loader
         $('#lottie-loader-overlay').removeClass('hidden');
 
+        var url;
+        if (kategori === 'driver'){
+            url = '/export/print-surat-tugas-driver/' + id_surat_tugas;
+        }else if(kategori === 'direksi'){
+            url = '/export/print-surat-tugas-direksi/' + id_surat_tugas;
+        }else{
+            url = '/export/print-surat-tugas/' + id_surat_tugas;
+        }
+
         $.ajax({
-            url: '/export/print-surat-tugas/' + id_surat_tugas,
+            // url: '/export/print-surat-tugas/' + id_surat_tugas,
+            url: url,
             type: 'GET',
             success: function(response) {
                 if (response.pdf) {

@@ -76,7 +76,52 @@
 
 <body>
     <div style="font-family: Cambria, sans-serif;">
-        <table class="header-table" width="100%">
+        <table class="header-table" width="100%" style="padding-top: 10px;">
+            <tr>
+                <td width="60%"></td>
+                <td width="40%" style="text-align: left;">Purwokerto, <?= tanggal_indo($tanggal) ?></td>
+            </tr>
+        </table>
+        <table style="width: 100%; font-size: 11pt; border-collapse: collapse; margin-top: 15px;">
+            <tr>
+                <!-- Kolom kiri -->
+                <td style="width: 60%; vertical-align: top;">
+                    <table style="width: 100%; font-size: 11pt; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 20%; padding: 0;">Nomor</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><?= $nomor ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0;">Lampiran</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><?= $lampiran ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0;">Perihal</td>
+                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
+                            <td style="padding: 0 0 0 5px;"><b><?= $perihal ?></b></td>
+                        </tr>
+                    </table>
+                </td>
+
+                <!-- Kolom kanan, disejajarkan tepat dengan Perihal -->
+                <td style="width: 40%; vertical-align: baseline; text-align: left; padding-top: 60px;">
+                    <p>
+                        Kepada Yth.<br>
+                        Direktur<br>
+                        1. PT. BPR BKK (PERSERODA)<br>
+                        2. PT BPR<br>
+                        3. PT BPR BANK (PERSERODA)<br>
+                        4. PERUMDA BPR<br>
+                        5. KOSPIN<br><br>
+                        Di<br>
+                        Tempat
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <!-- <table class="header-table" width="100%">
             <tr>
                 <td width="63%"></td>
                 <td width="37%" style="text-align: left;">Purwokerto, <?= tanggal_indo($tanggal) ?></td>
@@ -84,7 +129,7 @@
         </table>
         <table style="font-size: 11pt; width: 100%; border-collapse: collapse;">
             <tr>
-                <!-- Kolom kiri (Nomor, Lampiran, Perihal) -->
+                Kolom kiri (Nomor, Lampiran, Perihal)
                 <td style="width: 60%; vertical-align: top;">
                     <table style="width: 100%; border-collapse: collapse;">
                         <tr>
@@ -105,7 +150,7 @@
                     </table>
                 </td>
 
-                <!-- Kolom kanan (Kepada Yth.) -->
+                Kolom kanan (Kepada Yth.)
                 <td style="width: 40%; vertical-align: top;">
                     <p>
                         Kepada Yth.<br>
@@ -120,7 +165,7 @@
                     </p>
                 </td>
             </tr>
-        </table>
+        </table> -->
 
         <div style="margin-left: 12%; text-align: justify; font-size: 11pt;">
             <?= $content ?>

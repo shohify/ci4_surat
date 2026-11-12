@@ -18,6 +18,11 @@ class SuratTugas extends Migration
                 'type'           => 'VARCHAR',
                 'constraint'     => 100,
             ],
+            'kategori'           => [
+                'type'           => 'VARCHAR',
+                'constraint'     => 100,
+                'null'           => true,
+            ],
             'nama_sekretaris'    => [
                 'type'           => 'VARCHAR',
                 'constraint'     => 100,

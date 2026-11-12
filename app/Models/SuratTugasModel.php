@@ -13,6 +13,7 @@ class SuratTugasModel extends Model
     protected $protectFields    = true;
     protected $allowedFields    = [
         'no_surat',
+        'kategori',
         'nama_sekretaris',
         'pic',
         'anggota',

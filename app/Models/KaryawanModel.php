@@ -58,7 +58,7 @@ class KaryawanModel extends Model
     {
         $jabatan = [];
         if ($divisi === 'digital') {
-            $jabatan = ['Kadiv Digital Banking'];
+            $jabatan = ['Kadiv Digital Banking', 'Direktur Utama'];
         } else {
             $jabatan = ['Direktur Utama', 'Direktur Operasional', 'Asisten Direktur', 'Kadiv Core Banking'];
         }

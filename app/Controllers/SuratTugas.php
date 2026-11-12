@@ -65,6 +65,7 @@ class SuratTugas extends BaseController
         }
         $data = [
             'no_surat'          => $this->request->getPost('no_surat'),
+            'kategori'          => $this->request->getPost('kategori'),
             'unit_kerja'        => $this->request->getPost('unit_kerja'),
             'tempat'            => $this->request->getPost('tempat'),
             'alamat'            => $this->request->getPost('alamat'),
@@ -218,6 +219,7 @@ class SuratTugas extends BaseController
 
             $data = [
                 'no_surat'          => $this->request->getPost('no_surat'),
+                'kategori'          => $this->request->getPost('kategori'),
                 'unit_kerja'        => $this->request->getPost('unit_kerja'),
                 'tempat'            => $this->request->getPost('tempat'),
                 'alamat'            => $this->request->getPost('alamat'),
@@ -295,7 +297,7 @@ class SuratTugas extends BaseController
             'title'      => 'Edit Surat Tugas',
             'surattugas' => $surattugas,
             'karyawans'  => $this->karyawanModel->findAll(),
-            'anggota_terpilih'    => $anggota_array
+            'anggota_terpilih' => $anggota_array
         ];
 
         return view('kadiv/surat_tugas/edit', $data);

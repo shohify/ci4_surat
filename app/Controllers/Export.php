@@ -58,6 +58,12 @@ class Export extends BaseController
             $qrImageBase64 = 'data:image/jpeg;base64,' . base64_encode(file_get_contents($defaultImagePath));
         }
 
+        //Bersihkan sampah tag figure & colgroup bawaan CKEditor
+        $konten = $suratkeluar->konten;
+        $konten = preg_replace('/<\/?figure[^>]*>/i', '', $konten);
+        $konten = preg_replace('/<colgroup>.*?<\/colgroup>/is', '', $konten);
+        $suratkeluar->konten_surat = $konten;
+
 
 
         // // Penentuan QR Code
@@ -84,11 +90,18 @@ class Export extends BaseController
             //'margin_bottom' => 15,
             'margin_left' => 10,
             'margin_right' => 10,
+			'margin_footer' => 8,
         ]);
 
         // margin mengikuti tinggi header/footer
         $mpdf->setAutoTopMargin = 'stretch';
         $mpdf->setAutoBottomMargin = 'stretch';
+        $mpdf->autoMarginPadding = 5;
+		
+		// Agar ukuran tabel tidak mengecil otomatis dan merusak kalkulasi tinggi baris
+		$mpdf->shrink_tables_to_fit = 1;
+        // Keep-With-Table: menjaga kerapian pemotongan halaman
+		$mpdf->use_kwt = true; 
 
         // Header
         $mpdf->SetHTMLHeader("
@@ -168,8 +181,9 @@ class Export extends BaseController
         ]);
 
         //untuk menaikkan limit PCRE
-        ini_set('pcre.backtrack_limit', 2000000);
-        ini_set('pcre.recursion_limit', 2000000);
+        ini_set('memory_limit', '512M');
+        ini_set('pcre.backtrack_limit', '5000000');
+        ini_set('pcre.recursion_limit', '5000000');
 
         $mpdf->WriteHTML($html);
 
@@ -508,6 +522,220 @@ class Export extends BaseController
 
         // // Mengembalikan respons JSON untuk AJAX
         // return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Tugas_{$no_surat}.pdf"]);
+    }
+
+    // surat tugas driver
+    public function export_surat_tugas_driver($id)
+    {
+
+        $surattugas = $this->suratTugasModel->find($id);
+        if (!$surattugas) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Data surat tugas tidak ditemukan");
+        }
+
+        // Data yang diambil dari database
+        $no_surat          = $surattugas->no_surat;
+        $unit_kerja        = $surattugas->unit_kerja;
+        $tempat_dituju     = $surattugas->tempat;
+        $alamat            = $surattugas->alamat;
+        $tugas             = $surattugas->tugas;
+        $tanggal_berangkat = $surattugas->tgl_berangkat;
+        $tanggal_kembali   = $surattugas->tgl_kembali;
+        $lama_bertugas     = $surattugas->lama_bertugas;
+        $jam_tugas         = $surattugas->jam_tugas;
+        $tgl_tugas_mulai   = $surattugas->tgl_tugas_mulai;
+        $tgl_tugas_selesai = $surattugas->tgl_tugas_selesai;
+        $lpj               = $surattugas->lpj;
+        $keterangan        = $surattugas->keterangan;
+        $jam_berangkat     = $surattugas->jam_berangkat;
+        $jam_kembali       = $surattugas->jam_kembali;
+        $laporan           = $surattugas->laporan;
+        // Ganti baris baru (\n) dengan tag HTML <br>
+        $keterangan = nl2br($keterangan);
+
+        // Data dari database
+        $anggota = $surattugas->anggota;
+
+        // Memecah anggota menjadi array berdasarkan koma
+        $anggota_array = [];  // Inisialisasi sebagai array kosong
+        if ($anggota) {
+            $anggota_array = explode(',', $anggota); // Memisahkan anggota berdasarkan koma
+        }
+
+        $qrImageBase64 = null;
+
+        if (!empty($surattugas->qrcode)) {
+            $url = base_url('verifikasi/surat-tugas/' . $surattugas->qrcode);
+            $qrCode = new QrCode($url);
+            $writer = new PngWriter();
+            $result = $writer->write($qrCode);
+            $qrImageBase64 = $result->getDataUri();
+        } else {
+            // Gambar default jika qrcode kosong (konversi ke base64)
+            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg';
+            $qrImageBase64 = 'data:image/jpeg;base64,' . base64_encode(file_get_contents($defaultImagePath));
+        }
+        
+        // Inisialisasi mPDF
+        $mpdf = new \Mpdf\Mpdf([
+            // 'format' => 'Legal',
+            'format' => [210, 330], //format F4
+            'margin_top' => 1,
+            'margin_bottom' => 20,
+            'margin-left' => 10,
+            'margin-right' => 10
+        ]);
+
+        // Mengatur footer
+        $mpdf->SetHTMLFooter("
+        <table width='100%' style='font-size: 10px;'>
+            <tr>
+                <td style='text-align: center;'>
+                    Jalan Gerilya Tengah, Komplek Perum Griya Karang Indah Blok B4-5 Purwokerto, Jawa Tengah 53142
+                    <br>Telepon: (0281) 623 789 | Fax: (0281) 657 789
+                </td>
+                <td style='text-align: right;'></td>
+            </tr>
+        </table>
+    ");
+
+        // Konten utama
+        $data = [
+            'no_surat'          => $no_surat,
+            'unit_kerja'        => $unit_kerja,
+            'tempat'            => $tempat_dituju,
+            'alamat'            => $alamat,
+            'tugas'             => $tugas,
+            'tgl_berangkat'     => $tanggal_berangkat,
+            'tgl_kembali'       => $tanggal_kembali,
+            'lama_bertugas'     => $lama_bertugas,
+            'jam_tugas'         => $jam_tugas,
+            'tgl_tugas_mulai'   => $tgl_tugas_mulai,
+            'tgl_tugas_selesai' => $tgl_tugas_selesai,
+            'lpj'               => $lpj,
+            'keterangan'        => $keterangan,
+            'anggota'           => $anggota_array,
+            'qrcode'            => $qrImageBase64,
+            'jam_berangkat'     => $jam_berangkat,
+            'jam_kembali'       => $jam_kembali,
+            'laporan'           => $laporan
+        ];
+
+        // Render view menjadi HTML
+        $html = view('cetak/print_surat_tugas_driver', $data);
+        // Tulis HTML ke PDF
+        $mpdf->WriteHTML($html);
+
+
+        $pdfContent = base64_encode($mpdf->Output('', 'S'));
+        return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Tugas_{$data['no_surat']}.pdf"]);
+    }
+
+    // surat tugas direksi
+    public function export_surat_tugas_direksi($id)
+    {
+
+        $surattugas = $this->suratTugasModel->find($id);
+        if (!$surattugas) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Data surat tugas tidak ditemukan");
+        }
+
+        // Data yang diambil dari database
+        $no_surat          = $surattugas->no_surat;
+        $unit_kerja        = $surattugas->unit_kerja;
+        $tempat_dituju     = $surattugas->tempat;
+        $alamat            = $surattugas->alamat;
+        $tugas             = $surattugas->tugas;
+        $tanggal_berangkat = $surattugas->tgl_berangkat;
+        $tanggal_kembali   = $surattugas->tgl_kembali;
+        $lama_bertugas     = $surattugas->lama_bertugas;
+        $jam_tugas         = $surattugas->jam_tugas;
+        $tgl_tugas_mulai   = $surattugas->tgl_tugas_mulai;
+        $tgl_tugas_selesai = $surattugas->tgl_tugas_selesai;
+        $lpj               = $surattugas->lpj;
+        $keterangan        = $surattugas->keterangan;
+        $jam_berangkat     = $surattugas->jam_berangkat;
+        $jam_kembali       = $surattugas->jam_kembali;
+        $laporan           = $surattugas->laporan;
+        // Ganti baris baru (\n) dengan tag HTML <br>
+        $keterangan = nl2br($keterangan);
+
+        // Data dari database
+        $anggota = $surattugas->anggota;
+
+        // Memecah anggota menjadi array berdasarkan koma
+        $anggota_array = [];  // Inisialisasi sebagai array kosong
+        if ($anggota) {
+            $anggota_array = explode(',', $anggota); // Memisahkan anggota berdasarkan koma
+        }
+
+        $qrImageBase64 = null;
+
+        if (!empty($surattugas->qrcode)) {
+            $url = base_url('verifikasi/surat-tugas/' . $surattugas->qrcode);
+            $qrCode = new QrCode($url);
+            $writer = new PngWriter();
+            $result = $writer->write($qrCode);
+            $qrImageBase64 = $result->getDataUri();
+        } else {
+            // Gambar default jika qrcode kosong (konversi ke base64)
+            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg';
+            $qrImageBase64 = 'data:image/jpeg;base64,' . base64_encode(file_get_contents($defaultImagePath));
+        }
+        
+        // Inisialisasi mPDF
+        $mpdf = new \Mpdf\Mpdf([
+            // 'format' => 'Legal',
+            'format' => [210, 330], //format F4
+            'margin_top' => 1,
+            'margin_bottom' => 20,
+            'margin-left' => 10,
+            'margin-right' => 10
+        ]);
+
+        // Mengatur footer
+        $mpdf->SetHTMLFooter("
+        <table width='100%' style='font-size: 10px;'>
+            <tr>
+                <td style='text-align: center;'>
+                    Jalan Gerilya Tengah, Komplek Perum Griya Karang Indah Blok B4-5 Purwokerto, Jawa Tengah 53142
+                    <br>Telepon: (0281) 623 789 | Fax: (0281) 657 789
+                </td>
+                <td style='text-align: right;'></td>
+            </tr>
+        </table>
+    ");
+
+        // Konten utama
+        $data = [
+            'no_surat'          => $no_surat,
+            'unit_kerja'        => $unit_kerja,
+            'tempat'            => $tempat_dituju,
+            'alamat'            => $alamat,
+            'tugas'             => $tugas,
+            'tgl_berangkat'     => $tanggal_berangkat,
+            'tgl_kembali'       => $tanggal_kembali,
+            'lama_bertugas'     => $lama_bertugas,
+            'jam_tugas'         => $jam_tugas,
+            'tgl_tugas_mulai'   => $tgl_tugas_mulai,
+            'tgl_tugas_selesai' => $tgl_tugas_selesai,
+            'lpj'               => $lpj,
+            'keterangan'        => $keterangan,
+            'anggota'           => $anggota_array,
+            'qrcode'            => $qrImageBase64,
+            'jam_berangkat'     => $jam_berangkat,
+            'jam_kembali'       => $jam_kembali,
+            'laporan'           => $laporan
+        ];
+
+        // Render view menjadi HTML
+        $html = view('cetak/print_surat_tugas_direksi', $data);
+        // Tulis HTML ke PDF
+        $mpdf->WriteHTML($html);
+
+
+        $pdfContent = base64_encode($mpdf->Output('', 'S'));
+        return $this->response->setJSON(['pdf' => $pdfContent, 'filename' => "Surat_Tugas_{$data['no_surat']}.pdf"]);
     }
 
     // Export IDS

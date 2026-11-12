@@ -51,6 +51,17 @@
                         <div class="row">
                             <div class="col">
                                 <div class="mb-3 row">
+                                    <label class="col-sm-3 col-form-label">Kategori</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="kategori" name="kategori">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="non driver">Non Driver</option>
+                                            <option value="direksi">Direksi</option>
+                                            <option value="driver">Driver</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
                                     <label class="col-sm-3 col-form-label">Nomor Surat</label>
                                     <div class="col-sm-9">
                                         <input class="form-control" type="text" id="no_surat" name="no_surat" placeholder="Nomor Surat" required>
