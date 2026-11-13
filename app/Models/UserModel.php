@@ -27,13 +27,15 @@ class UserModel extends Model
         'no_hp',
         'foto',
         'tgl_register',
-        'status_user'
+        'status'
     ];
 
     public function getData()
     {
         $user = $this->db->table('user');
-        $user->select('id_user, username, nama_user, role, divisi, status_user');
+        $user->select('user.id_user, user.username, user.nama_user, user.role, user.divisi_id, user.sub_divisi_id, user.perusahaan_id, user.status, divisi.nama_divisi, sub_divisi.nama_sub_divisi');
+        $user->join('divisi', 'divisi.id = user.divisi_id', 'left');
+        $user->join('sub_divisi', 'sub_divisi.id = user.sub_divisi_id', 'left');
         $user->orderBy('role', 'ASC');
         $query = $user->get();
 

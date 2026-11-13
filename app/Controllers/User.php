@@ -114,21 +114,20 @@ class User extends BaseController
         $klien_id = $this->request->getPost('klien_id') ? : null;
         try {
             $this->userModel->save([
-                'username'     => $this->request->getPost('username'),
-                'password'     => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
-                'nama_user'    => $this->request->getPost('nama_user'),
-                'email'        => $this->request->getPost('email'),
-                'no_hp'        => $this->request->getPost('no_hp'),
-                'foto'         => $foto,
-                'tgl_register' => $this->request->getPost('tgl_register'),
-                'status_user'  => 'Aktif',
-                'role'         => $this->request->getPost('role'),
-                'klien_id'     => $klien_id,
-                // 'klien_id'     => $this->request->getPost('klien_id'),
+                'username'      => $this->request->getPost('username'),
+                'password'      => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+                'nama_user'     => $this->request->getPost('nama_user'),
+                'email'         => $this->request->getPost('email'),
+                'no_hp'         => $this->request->getPost('no_hp'),
+                'foto'          => $foto,
+                'tgl_register'  => $this->request->getPost('tgl_register'),
+                'status'        => 'Aktif',
+                'role'          => $this->request->getPost('role'),
+                'klien_id'      => $klien_id,
                 'perusahaan_id' => $this->request->getPost('perusahaan_id'),
-                'divisi_id'    => $this->request->getPost('divisi_id'),
+                'divisi_id'     => $this->request->getPost('divisi_id'),
                 'sub_divisi_id' => $this->request->getPost('subdivisi_id'),
-                'jabatan'      => $this->request->getPost('jabatan'),
+                'jabatan'       => $this->request->getPost('jabatan'),
             ]);
 
             session()->setFlashdata('pesan', 'Data berhasil ditambahkan.');
@@ -189,17 +188,17 @@ class User extends BaseController
 
         $klien_id = $this->request->getPost('klien_id') ? : null;
         $data = [
-            'username'     => $this->request->getPost('username'),
-            'nama_user'    => $this->request->getPost('nama_user'),
-            'email'        => $this->request->getPost('email'),
-            'no_hp'        => $this->request->getPost('no_hp'),
-            'tgl_register' => $this->request->getPost('tgl_register'),
-            'role'         => $this->request->getPost('role'),
-            'klien_id'     => $klien_id,
+            'username'      => $this->request->getPost('username'),
+            'nama_user'     => $this->request->getPost('nama_user'),
+            'email'         => $this->request->getPost('email'),
+            'no_hp'         => $this->request->getPost('no_hp'),
+            'tgl_register'  => $this->request->getPost('tgl_register'),
+            'role'          => $this->request->getPost('role'),
+            'klien_id'      => $klien_id,
             'perusahaan_id' => $this->request->getPost('perusahaan_id'),
-            'divisi_id'    => $this->request->getPost('divisi_id'),
+            'divisi_id'     => $this->request->getPost('divisi_id'),
             'sub_divisi_id' => $this->request->getPost('sub_divisi_id'),
-            'jabatan'      => $this->request->getPost('jabatan'),
+            'jabatan'       => $this->request->getPost('jabatan'),
         ];
 
         // Jika password diisi, hash dan simpan
@@ -254,9 +253,9 @@ class User extends BaseController
     public function update_status()
     {
         $id = $this->request->getPost('id_user');
-        $status = $this->request->getPost('status_user');
+        $status = $this->request->getPost('status');
 
-        $update = $this->userModel->update($id, ['status_user' => $status]);
+        $update = $this->userModel->update($id, ['status' => $status]);
 
         if ($update) {
             return $this->response->setJSON(['status' => 'success']);
