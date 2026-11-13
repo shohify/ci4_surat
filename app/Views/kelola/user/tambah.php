@@ -94,7 +94,7 @@
                                 <div class="mb-3 row" id="klien" style="display: none;">
                                     <label class="col-sm-3 col-form-label">Klien</label>
                                     <div class="col-sm-9">
-                                        <select class="js-example-basic-single col-sm-12" id="klien_id" name="klien_id" required>
+                                        <select class="js-example-basic-single col-sm-12" id="klien_id" name="klien_id">
                                             <option value="">-- Pilih Klien --</option>
                                             <?php foreach ($kliens as $klien): ?>
                                                 <option value="<?= $klien->id_klien ?>">
@@ -113,16 +113,39 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="mb-3 row">
+
+                                <div class="mb-3 row" id="perusahaan" style="display: none;">
+                                    <label class="col-sm-3 col-form-label">Perusahaan</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="perusahaan_id" name="perusahaan_id">
+                                            <option value="">-- Pilih Perusahaan --</option>
+                                            <?php foreach ($perusahaans as $perusahaan): ?>
+                                                <option value="<?= $perusahaan->id_perusahaan ?>"><?= $perusahaan->nama_perusahaan ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3 row" id="divisi" style="display: none;">
                                     <label class="col-sm-3 col-form-label">Divisi</label>
                                     <div class="col-sm-9">
-                                        <select class="js-example-basic-single col-sm-12" id="divisi" name="divisi" required>
+                                        <select class="js-example-basic-single col-sm-12" id="divisi_id" name="divisi_id">
                                             <option value="">-- Pilih Divisi --</option>
-                                            <option value="cbs">Divisi Core Banking</option>
-                                            <option value="digital">Divisi Digital</option>
-                                            <option value="support">Divisi Support</option>
-                                            <option value="superadmin">Superadmin</option>
-                                            <option value="klien">Klien</option>
+                                            <?php foreach ($divisi as $div): ?>
+                                                <option value="<?= $div->id ?>"><?= $div->nama_divisi ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row" id="sub_divisi" style="display: none;">
+                                    <label class="col-sm-3 col-form-label">Sub Divisi</label>
+                                    <div class="col-sm-9">
+                                        <select class="js-example-basic-single col-sm-12" id="sub_divisi_id" name="sub_divisi_id">
+                                            <option value="">-- Pilih Sub Divisi --</option>
+                                            <?php foreach ($subdivisi as $div): ?>
+                                                <option value="<?= $div->id ?>"><?= $div->nama_sub_divisi ?></option>
+                                            <?php endforeach; ?>
                                         </select>
                                     </div>
                                 </div>
@@ -179,17 +202,57 @@
 <script>
     $(document).ready(function() {
         $('#role').on('change', function() {
-            var roleVal = $(this).val();
+            var roleVal = $(this).val().toLowerCase();
 
+            //Klien & Jabatan
             if (roleVal === 'klien') {
                 $('#klien').show();
+                $('#klien_id').prop('required', true);
+
                 $('#jabatan_klien').show();
             } else {
                 $('#klien').hide();
-                $('#klien_id').val('');
+                $('#klien_id').val('').trigger('change').prop('required', false);
 
                 $('#jabatan_klien').hide();
-                $('#jabatan').val('');
+                $('#jabatan').val('').trigger('change');
+            }
+
+
+            // Tampilkan atau sembunyikan divisi dan sub divisi berdasarkan role
+            if (roleVal === 'kadiv' || roleVal === 'sekretaris') {
+                // Munculkan divisi saja
+                $('#divisi').show();
+                $('#divisi_id').prop('required', true);
+
+                // Sembunyikan sub divisi
+                $('#sub_divisi').hide();
+                $('#sub_divisi_id').val('').trigger('change').prop('required', false);
+
+            } else if (roleVal === 'kasubdiv' || roleVal === 'staf') {
+                // Munculkan divisi dan sub divisi
+                $('#divisi').show();
+                $('#divisi_id').prop('required', true);
+
+                $('#sub_divisi').show();
+                $('#sub_divisi_id').prop('required', true);
+
+            } else {
+                // Sembunyikan keduanya untuk role lain
+                $('#divisi').hide();
+                $('#divisi_id').val('').trigger('change').prop('required', false);
+
+                $('#sub_divisi').hide();
+                $('#sub_divisi_id').val('').trigger('change').prop('required', false);
+            }
+
+             // tampilkan perusahaan selain role superadmin dan klien
+            if (roleVal === 'superadmin' || roleVal === 'klien') {
+                $('#perusahaan').hide();
+                $('#perusahaan_id').val('').trigger('change').prop('required', false);
+            } else {
+                $('#perusahaan').show();
+                $('#perusahaan_id').prop('required', true);
             }
         });
     });

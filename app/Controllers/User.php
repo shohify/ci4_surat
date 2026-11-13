@@ -5,17 +5,23 @@ namespace App\Controllers;
 use App\Models\RoleModel;
 use App\Models\UserModel;
 use App\Models\KlienModel;
+use App\Models\DivisiModel;
+use App\Models\SubdivisiModel;
+use App\Models\PerusahaanModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class User extends BaseController
 {
-    protected $userModel, $roleModel, $klienModel;
+    protected $userModel, $roleModel, $klienModel, $perusahaanModel, $divisiModel, $subdivisiModel;
     public function __construct()
     {
-        $this->userModel = new UserModel();
-        $this->roleModel = new RoleModel();
-        $this->klienModel = new KlienModel();
+        $this->userModel      = new UserModel();
+        $this->roleModel      = new RoleModel();
+        $this->klienModel     = new KlienModel();
+        $this->divisiModel    = new DivisiModel();
+        $this->subdivisiModel = new SubdivisiModel();
+        $this->perusahaanModel = new PerusahaanModel();
     }
 
     public function index()
@@ -32,9 +38,12 @@ class User extends BaseController
     {
 
         $data = [
-            'title' => 'Tambah User',
-            'roles' => $this->roleModel->findAll(),
-            'kliens' => $this->klienModel->getAllKlien(),
+            'title'     => 'Tambah User',
+            'roles'     => $this->roleModel->findAll(),
+            'kliens'    => $this->klienModel->getAllKlien(),
+            'perusahaans' => $this->perusahaanModel->findAll(),
+            'divisi'    => $this->divisiModel->findAll(),
+            'subdivisi' => $this->subdivisiModel->findAll(),
         ];
 
         return view('kelola/user/tambah', $data);
@@ -102,7 +111,7 @@ class User extends BaseController
         //     $namaFoto = $foto->getRandomName();
         //     $foto->move('img/foto_user', $namaFoto);
         // }
-
+        $klien_id = $this->request->getPost('klien_id') ? : null;
         try {
             $this->userModel->save([
                 'username'     => $this->request->getPost('username'),
@@ -114,8 +123,11 @@ class User extends BaseController
                 'tgl_register' => $this->request->getPost('tgl_register'),
                 'status_user'  => 'Aktif',
                 'role'         => $this->request->getPost('role'),
-                'klien_id'     => $this->request->getPost('klien_id'),
-                'divisi'       => $this->request->getPost('divisi'),
+                'klien_id'     => $klien_id,
+                // 'klien_id'     => $this->request->getPost('klien_id'),
+                'perusahaan_id' => $this->request->getPost('perusahaan_id'),
+                'divisi_id'    => $this->request->getPost('divisi_id'),
+                'sub_divisi_id' => $this->request->getPost('subdivisi_id'),
                 'jabatan'      => $this->request->getPost('jabatan'),
             ]);
 
@@ -135,6 +147,9 @@ class User extends BaseController
             'users'  => $this->userModel->getUser($id),
             'roles'  => $this->roleModel->findAll(),
             'kliens' => $this->klienModel->getAllKlien(),
+            'perusahaans' => $this->perusahaanModel->findAll(),
+            'divisi' => $this->divisiModel->findAll(),
+            'subdivisi' => $this->subdivisiModel->findAll(),
         ];
 
         return view('kelola/user/edit', $data);
@@ -172,7 +187,7 @@ class User extends BaseController
                 ->with('validation_errors', $this->validator);
         }
 
-        // Data input dasar
+        $klien_id = $this->request->getPost('klien_id') ? : null;
         $data = [
             'username'     => $this->request->getPost('username'),
             'nama_user'    => $this->request->getPost('nama_user'),
@@ -180,8 +195,10 @@ class User extends BaseController
             'no_hp'        => $this->request->getPost('no_hp'),
             'tgl_register' => $this->request->getPost('tgl_register'),
             'role'         => $this->request->getPost('role'),
-            'klien_id'     => $this->request->getPost('klien_id'),
-            'divisi'       => $this->request->getPost('divisi'),
+            'klien_id'     => $klien_id,
+            'perusahaan_id' => $this->request->getPost('perusahaan_id'),
+            'divisi_id'    => $this->request->getPost('divisi_id'),
+            'sub_divisi_id' => $this->request->getPost('sub_divisi_id'),
             'jabatan'      => $this->request->getPost('jabatan'),
         ];
 
