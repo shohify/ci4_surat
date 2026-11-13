@@ -50,6 +50,8 @@
               <li><a href="<?= base_url("kelola/jabatan") ?>">Data Jabatan</a></li>
               <li><a href="<?= base_url("kelola/karyawan") ?>">Data Karyawan</a></li>
               <li><a href="<?= base_url("kelola/perusahaan") ?>">Data Perusahaan</a></li>
+              <li><a href="<?= base_url("kelola/divisi") ?>">Data Divisi</a></li>
+              <li><a href="<?= base_url("kelola/sub-divisi") ?>">Data Sub Divisi</a></li>
               <li><a href="<?= base_url("kelola/produk") ?>">Data Produk</a></li>
               <li><a href="<?= base_url("kelola/klien") ?>">Data Klien</a></li>
               <li><a href="<?= base_url("kelola/klien-produk") ?>">Data Klien Produk</a></li>

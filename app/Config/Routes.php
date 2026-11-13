@@ -78,6 +78,18 @@ $routes->group('kelola', ['filter' => 'role:superadmin'], function ($routes) {
     $routes->get('perusahaan/edit/(:segment)', 'Perusahaan::edit/$1');
     $routes->post('perusahaan/update/(:num)', 'Perusahaan::update/$1');
     $routes->get('perusahaan/hapus/(:num)', 'Perusahaan::hapus/$1');
+
+    // Divisi
+    $routes->get('divisi', 'Divisi::index');
+    $routes->post('tambah-divisi', 'Divisi::add');
+    $routes->post('edit-divisi', 'Divisi::update');
+    $routes->get('hapus-divisi/(:num)', 'Divisi::delete/$1');
+
+    // Sub Divisi
+    $routes->get('sub-divisi', 'SubDivisi::index');
+    $routes->post('tambah-sub-divisi', 'SubDivisi::add');
+    $routes->post('edit-sub-divisi', 'SubDivisi::update');
+    $routes->get('hapus-sub-divisi/(:num)', 'SubDivisi::delete/$1');
 });
 
 // Wilayah
