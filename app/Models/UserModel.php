@@ -53,12 +53,13 @@ class UserModel extends Model
         return $query->getResult();
     }
 
-    public function getKadiv($divisi)
+    public function getKadiv($divisi, $perusahaan)
     {
 
         return $this->select('id_user, nama_user')
             ->where('role', 'kadiv')
-            ->where('divisi', $divisi)
+            ->where('divisi_id', $divisi)
+            ->where('perusahaan_id', $perusahaan)
             ->get()
             ->getResult();
     }
@@ -74,8 +75,10 @@ class UserModel extends Model
 
     public function getDirut()
     {
+        $perusahaan = session()->get('perusahaan_id');
         return $this->select('id_user, nama_user')
             ->where('role', 'dirut')
+            ->where('perusahaan_id', $perusahaan)
             ->get()
             ->getResult();
     }
@@ -85,7 +88,7 @@ class UserModel extends Model
         return $this->select('id_user, nama_user')
             ->where('divisi', $divisi)
             ->where('role', 'staf')
-            ->where('status_user', 'Aktif')
+            ->where('status', 'Aktif')
             ->get()
             ->getResult();
     }
@@ -102,13 +105,13 @@ class UserModel extends Model
     // Menghitung total user
     public function total_user_aktif()
     {
-        $query = $this->db->query("SELECT COUNT(id_user) AS total_user_aktif FROM user WHERE status_user='Aktif'");
+        $query = $this->db->query("SELECT COUNT(id_user) AS total_user_aktif FROM user WHERE status='Aktif'");
         return $query->getResult();
     }
 
     public function total_user_nonaktif()
     {
-        $query = $this->db->query("SELECT COUNT(id_user) AS total_user_nonaktif FROM user WHERE status_user='Non Aktif'");
+        $query = $this->db->query("SELECT COUNT(id_user) AS total_user_nonaktif FROM user WHERE status='Non Aktif'");
         return $query->getResult();
     }
 }

@@ -149,7 +149,7 @@
                                                             </a>
                                                         </li>
                                                     <?php endif; ?>
-                                                    <?php if ($suratkeluar->jenis_surat != 'manual' && $suratkeluar->progres === 'draft') : ?>
+                                                    <?php if ($suratkeluar->jenis_surat != 'manual') : ?>
                                                         <li>
                                                             <a class="dropdown-item"
                                                                 href="#"
@@ -316,8 +316,9 @@
         var tgl_surat = button.data('tgl_surat');
         var perihal = button.data('perihal');
         var penerbit_id = button.data('penerbit_id');
-        const sessionId = <?= session('karyawan_id') ?>;
 
+        // Ambil karyawan_id dari session
+        const sessionId = <?= json_encode(session('karyawan_id')) ?>;
 
         var modal = $(this);
         modal.find('.modal-body #id_surat_keluar').val(id_surat_keluar);
@@ -329,14 +330,29 @@
         $('#jenis_disposisi').empty();
         $('#jenis_disposisi').append('<option value="">-- Pilih --</option>');
 
-        if (sessionId != penerbit_id) {
-            $('#jenis_disposisi').append('<option value="disposisi_atas">Disposisi</option>');
+        if (
+            sessionId !== null &&
+            sessionId !== '' &&
+            String(sessionId) !== String(penerbit_id)
+        ){
+            $('#jenis_disposisi').append(
+            '<option value="disposisi_atas">Disposisi</option>'
+            );
         }
 
         $('#jenis_disposisi').append('<option value="catatan">Catatan</option>');
 
-        if (sessionId == penerbit_id) {
-            $('#jenis_disposisi').append('<option value="approve">Approve</option>');
+        // Approve hanya jika karyawan_id terisi dan sama dengan penerbit_id
+        if (
+            sessionId !== null &&
+            sessionId !== '' &&
+            penerbit_id !== null &&
+            penerbit_id !== '' &&
+            String(sessionId) === String(penerbit_id)
+        ) {
+            $('#jenis_disposisi').append(
+            '<option value="approve">Approve</option>'
+            );
         }
     });
 </script>
@@ -367,7 +383,7 @@
     function submitFormAction(actionType) {
         let form = document.getElementById('form-disposisi');
         let id_surat_keluar = document.getElementById('id_surat_keluar').value;
-        console.log("Id surat yang dikirim: ", id_surat_keluar);
+        //console.log("Id surat yang dikirim: ", id_surat_keluar);
         if (actionType === 'disposisi-atas') {
             form.action = '/kadiv/surat-keluar/disposisi';
         } else if (actionType === 'catatan') {

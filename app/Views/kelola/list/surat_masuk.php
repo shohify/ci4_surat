@@ -55,10 +55,10 @@
                                     <th>No Surat</th>
                                     <th>Perihal</th>
                                     <th>Status Surat</th>
-                                    <th>Progres Surat</th>
+                                    <th>Progres</th>
                                     <th>Status balas</th>
-                                    <th>Handler Surat</th>
-                                    <th>Tags</th>
+                                    <th>Handle Surat</th>
+                                    <!-- <th>Tags</th> -->
                                 </tr>
                             </thead>
                             <tbody>
@@ -151,9 +151,9 @@
                 {
                     "data": "handler_surat"
                 },
-                {
-                    "data": "tags"
-                },
+                // {
+                //     "data": "tags"
+                // },
                 // {
                 //     "data": "aksi"
                 // }

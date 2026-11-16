@@ -15,6 +15,9 @@ switch ($role) {
     case 'sekretaris':
         echo view('layouts/sidebar/sekretaris');
         break;
+    case 'kasubdiv':
+        echo view('layouts/sidebar/kasubdiv');
+        break;
     case 'kadiv':
         echo view('layouts/sidebar/kadiv');
         break;

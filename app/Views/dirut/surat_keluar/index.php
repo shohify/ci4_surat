@@ -313,7 +313,7 @@
     function submitFormAction(actionType) {
         let form = document.getElementById('form-disposisi');
         let id_surat_keluar = document.getElementById('id_surat_keluar').value;
-        console.log("Id surat yang dikirim: ", id_surat_keluar);
+        //console.log("Id surat yang dikirim: ", id_surat_keluar);
         if (actionType === 'disposisi-atas') {
             form.action = '/dirut/surat-keluar/approve';
         } else if (actionType === 'catatan') {

@@ -101,7 +101,7 @@ $routes->group('wilayah', function ($routes) {
 });
 
 // List Surat
-$routes->group('list', ['filter' => 'role:superadmin,dirops,dirut'], function ($routes) {
+$routes->group('list', ['filter' => 'role:superadmin,dirops,dirut,kasubdiv'], function ($routes) {
     // Surat Masuk
     $routes->get('surat-masuk', 'SuratMasuk::list');
     $routes->post('ajax-list-surat-masuk', 'SuratMasuk::ajax_list_surat_masuk');
@@ -150,6 +150,19 @@ $routes->group('surat-masuk', ['filter' => 'role:sekretaris'], function ($routes
     // Surat Masuk Manual
     $routes->post('simpan-manual', 'Sekretaris\SuratMasuk::simpan_manual');
 });
+
+// Route Kasubdiv
+$routes->group('kasubdiv', ['filter' => 'role:kasubdiv'], function ($routes) {
+    $routes->get('surat-masuk', 'Kasubdiv\SuratMasuk::index');
+    $routes->post('surat-masuk/disposisi-atas', 'Kasubdiv\SuratMasuk::disposisi_keatasan');
+    $routes->post('surat-masuk/disposisi-bawah', 'Kasubdiv\SuratMasuk::disposisi_kebawahan');
+
+    // Surat Keluar
+    $routes->get('surat-keluar', 'Kasubdiv\SuratKeluar::index');
+    $routes->post('surat-keluar/disposisi', 'Kasubdiv\SuratKeluar::disposisi');
+    $routes->post('surat-keluar/update-status', 'Kasubdiv\SuratKeluar::update_status');
+});
+
 
 // Routes Kadiv
 $routes->group('kadiv', ['filter' => 'role:kadiv'], function ($routes) {
@@ -345,7 +358,7 @@ $routes->group('export', function ($routes) {
 });
 
 // Riwayat surat
-$routes->group('riwayat', ['filter' => 'role:sekretaris,kadiv,dirops,dirut,klien,staf,superadmin'], function ($routes) {
+$routes->group('riwayat', ['filter' => 'role:sekretaris,kasubdiv,kadiv,dirops,dirut,klien,staf,superadmin'], function ($routes) {
     $routes->get('surat-masuk/(:segment)', 'SuratMasuk::riwayat/$1');
     $routes->get('surat-keluar/(:segment)', 'SuratKeluar::riwayat/$1');
     $routes->get('surat-tugas/(:segment)', 'SuratTugas::riwayat/$1', ['filter' => 'divisi:umum,dirops,dirut']);

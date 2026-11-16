@@ -23,6 +23,9 @@ class SuratMasukModel extends Model
         'produk',
         'perusahaan',
         'tujuan_surat',
+        'perusahaan_id',
+        'divisi_id',
+        'sub_divisi_id',
         'handler_surat',
         'prioritas_surat',
         'prioritas_pengerjaan',
@@ -60,11 +63,18 @@ class SuratMasukModel extends Model
         $order = $request->getPost('order');
         $columns = $request->getPost('columns');
 
-        $divisi = session()->get('divisi');
+        $perusahaan= session()->get('perusahaan_id');
+        $divisi = session()->get('divisi_id');
+        $sub_divisi = session()->get('sub_divisi_id');
 
         $builder = $this->select('surat_masuk.*, CASE WHEN surat_masuk.klien_id IS NOT NULL AND surat_masuk.klien_id != 0 THEN klien.nama_klien ELSE surat_masuk.pengirim_non_klien END AS nama_pengirim', false)
             ->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left')
-            ->where('surat_masuk.tujuan_surat', $divisi);
+            ->where('surat_masuk.perusahaan_id', $perusahaan)
+            ->where('surat_masuk.divisi_id', $divisi);
+        
+        if (!empty($sub_divisi)) {
+            $builder->where('surat_masuk.sub_divisi_id', $sub_divisi);
+            }
 
         if ($search) {
             $builder->groupStart()
@@ -120,12 +130,20 @@ class SuratMasukModel extends Model
         $order = $request->getPost('order');
         $columns = $request->getPost('columns');
 
+        $perusahaan= session()->get('perusahaan_id');
+        $divisi = session()->get('divisi_id');
+
         $builder = $this->select('surat_masuk.id_surat_masuk, surat_masuk.surat_dari, surat_masuk.no_surat, surat_masuk.tgl_surat, 
         surat_masuk.tgl_terima, surat_masuk.perihal, surat_masuk.produk, surat_masuk.perusahaan, 
         surat_masuk.tujuan_surat, surat_masuk.handler_surat, surat_masuk.status_surat, 
         surat_masuk.progres_surat, surat_masuk.tags, surat_masuk.input_by, surat_masuk.file, 
         surat_masuk.butuh_balas, surat_masuk.status_balas, CASE WHEN surat_masuk.klien_id IS NOT NULL AND surat_masuk.klien_id != 0 THEN klien.nama_klien ELSE surat_masuk.pengirim_non_klien END AS nama_pengirim', false)
             ->join('klien', 'klien.id_klien = surat_masuk.klien_id', 'left');
+
+        if (!empty($perusahaan) && !empty($divisi)) {
+            $builder->where('surat_masuk.perusahaan_id', $perusahaan);
+            $builder->where('surat_masuk.divisi_id', $divisi);
+        }
 
         if ($search) {
             $builder->groupStart()

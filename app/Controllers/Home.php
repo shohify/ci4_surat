@@ -50,6 +50,8 @@ class Home extends BaseController
                 return view('home/klien', $data);
             case 'sekretaris':
                 return view('home/sekretaris', $data);
+            case 'kasubdiv':
+                return view('home/kasubdiv', $data);
             case 'kadiv':
                 return view('home/kadiv', $data);
             case 'dirops':

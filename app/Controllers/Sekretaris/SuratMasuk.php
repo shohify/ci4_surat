@@ -27,10 +27,11 @@ class SuratMasuk extends BaseController
     }
     public function index()
     {
-        $divisi = session()->get('divisi');
+        $perusahaan = session()->get('perusahaan_id');
+        $divisi = session()->get('divisi_id');
         $data = [
             'title' => 'Surat Masuk',
-            'users' => $this->userModel->getKadiv($divisi),
+            'users' => $this->userModel->getKadiv($divisi, $perusahaan),
         ];
 
         return view('sekretaris/surat_masuk/index', $data);

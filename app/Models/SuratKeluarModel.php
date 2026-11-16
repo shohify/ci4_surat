@@ -48,7 +48,9 @@ class SuratKeluarModel extends Model
         'created_at',
         'updated_at',
         'user_id_input',
-        'divisi'
+        'divisi',
+        'perusahaan_id',
+        'divisi_id'
 
     ];
 
@@ -168,16 +170,18 @@ class SuratKeluarModel extends Model
         return $query->getResult();
     }
 
-    // DATA DRAFT KADIV
+    // DATA DRAFT Kasubdiv KADIV
     public function getDataDraft()
     {
-        $divisi = session()->get('divisi');
+        $perusahaan = session()->get('perusahaan_id');
+        $divisi     = session()->get('divisi_id');
 
         $data = $this->db->table('surat_keluar');
         $data->select('surat_keluar.*, COALESCE(klien.nama_klien, surat_keluar.nama_klien) AS nama_klien');
-        // $data->where('progres', 'draft');
+        $data->where('progres', 'draft');
         $data->join('klien', 'klien.id_klien = surat_keluar.klien_id', 'left');
-        $data->where('surat_keluar.divisi', $divisi);
+        $data->where('surat_keluar.perusahaan_id', $perusahaan);
+        $data->where('surat_keluar.divisi_id', $divisi);
         $data->orderBy('surat_keluar.created_at', 'desc');
         $query = $data->get();
 
