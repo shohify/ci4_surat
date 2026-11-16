@@ -15,6 +15,7 @@ class ProdukModel extends Model
         'deskripsi',
         'status_produk',
         'perusahaan',
+        'perusahaan_id',
         'logo_produk'
     ];
 
@@ -32,7 +33,7 @@ class ProdukModel extends Model
     public function getProdukByPerusahaan($perusahaan)
     {
         return $this->db->table('produk')
-            ->where('perusahaan', $perusahaan)
+            ->where('perusahaan_id', $perusahaan)
             ->get()
             ->getResult();
     }

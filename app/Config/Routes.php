@@ -241,7 +241,8 @@ $routes->group('suratmasuk', ['filter' => 'role:sekretaris,kadiv,dirops,staf'], 
     $routes->post('update/(:num)', 'SuratMasuk::update/$1');
     $routes->get('hapus/(:num)', 'SuratMasuk::hapus/$1');
 });
-$routes->post('produk/getProdukByPerusahaan', 'Produk::get_produk_by_perusahaan');
+$routes->post('produk/get-produk-by-perusahaan', 'Produk::get_produk_by_perusahaan');
+$routes->post('divisi/get-divisi-by-perusahaan', 'Divisi::get_divisi_by_perusahaan');
 
 // Tambah surat keluar
 $routes->group('suratkeluar', ['filter' => 'role:kadiv,dirops'], function ($routes) {

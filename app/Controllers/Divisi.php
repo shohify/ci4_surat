@@ -112,4 +112,15 @@ class Divisi extends BaseController
         session()->setFlashdata('pesan', 'Data berhasil dihapus.');
         return redirect()->to('/kelola/divisi');
     }
+
+    public function get_divisi_by_perusahaan()
+    {
+        if ($this->request->isAJAX()) {
+            $perusahaan = $this->request->getPost('perusahaan_id');
+
+            $data = $this->divisiModel->getDivisiByPerusahaan($perusahaan);
+
+            return $this->response->setJSON($data); // Kirim JSON response
+        }
+    }
 }

@@ -127,7 +127,8 @@ class SuratKeluar extends BaseController
             $file_lampiran->move('file/surat_keluar/lampiran', $new_file_lampiran);
         }
 
-        $divisi = session()->get('divisi');
+        $perusahaan = session()->get('perusahaan_id');
+        $divisi     = session()->get('divisi_id');
 
         $tujuan = $this->request->getPost('tujuan');
 
@@ -171,7 +172,8 @@ class SuratKeluar extends BaseController
             'penerbit_id'   => $this->request->getPost('penerbit_id'),
             'file_lampiran' => $new_file_lampiran,
             'progres'       => 'proses draft',
-            'divisi'        => $divisi,
+            'divisi_id'     => $divisi,
+            'perusahaan_id' => $perusahaan
         ];
 
         // Cek jika nomor surat sudah ada

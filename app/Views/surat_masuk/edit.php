@@ -121,10 +121,10 @@
                                     <div class="mb-3 row">
                                         <label class="col-sm-3 col-form-label">Perusahaan</label>
                                         <div class="col-sm-9">
-                                            <select class="form-select form-control-inverse-fill" id="perusahaan" name="perusahaan">
+                                            <select class="form-select form-control-inverse-fill" id="perusahaan_id" name="perusahaan_id">
                                                 <option value="">-- Pilih Perusahaan --</option>
                                                 <?php foreach ($perusahaans as $perusahaan): ?>
-                                                    <option value="<?= $perusahaan->nama_perusahaan ?>" <?= ($suratmasuk->perusahaan == $perusahaan->nama_perusahaan) ? 'selected' : '' ?>>
+                                                    <option value="<?= $perusahaan->id_perusahaan ?>" <?= ($suratmasuk->perusahaan_id == $perusahaan->id_perusahaan) ? 'selected' : '' ?>>
                                                         <?= $perusahaan->nama_perusahaan ?></option>
                                                 <?php endforeach; ?>
                                             </select>
@@ -142,7 +142,7 @@
                                             </select>
                                         </div>
                                     </div> -->
-                                    <div class="mb-3 row">
+                                    <!-- <div class="mb-3 row">
                                         <label class="col-sm-3 col-form-label">Tujuan</label>
                                         <div class="col-sm-9">
                                             <select class="form-select form-control-inverse-fill" id="tujuan_surat" name="tujuan_surat">
@@ -152,6 +152,18 @@
                                                 <option value="umum" <?= ($suratmasuk->tujuan_surat == 'umum') ? 'selected' : '' ?>>Divisi Umum</option>
                                                 <option value="keuangan" <?= ($suratmasuk->tujuan_surat == 'keuangan') ? 'selected' : '' ?>>Divisi Keuangan</option>
                                                 <option value="digital" <?= ($suratmasuk->tujuan_surat == 'digital') ? 'selected' : '' ?>>Digital Banking</option>
+                                            </select>
+                                        </div>
+                                    </div> -->
+                                    <div class="mb-3 row">
+                                        <label class="col-sm-3 col-form-label">Tujuan</label>
+                                        <div class="col-sm-9">
+                                            <select class="form-select form-control-inverse-fill" id="divisi_id" name="divisi_id">
+                                                <option value="">-- Pilih Tujuan --</option>
+                                                <?php foreach ($divisi as $div): ?>
+                                                    <option value="<?= $div->id ?>" <?= ($suratmasuk->divisi_id == $div->id) ? 'selected' : '' ?>>
+                                                        <?= $div->nama_divisi ?></option>
+                                                <?php endforeach; ?>
                                             </select>
                                         </div>
                                     </div>
@@ -182,75 +194,146 @@
 <?= $this->section('script') ?>
 <script>
     $(document).ready(function() {
-        // let oldPerusahaan = "<?= old('perusahaan') ?>";
-        // let oldProduk = <?= json_encode(old('produk') ?? []) ?>;
 
-        function loadProduk(perusahaan, selectedProduk = []) {
-            if (perusahaan) {
-                $.ajax({
-                    url: "<?= base_url('produk/getProdukByPerusahaan') ?>",
-                    type: "POST",
-                    data: {
-                        perusahaan: perusahaan
-                    },
-                    dataType: "json",
-                    success: function(data) {
-                        $("#produk").empty();
+        // Load produk berdasarkan perusahaan
+        function loadProduk(perusahaanId, selectedProduk = []) {
+            const produk = $('#produk');
 
-                        if (data.length > 0) {
-                            $.each(data, function(key, value) {
-                                let selected = selectedProduk.includes(value.nama_produk) ? 'selected' : '';
-                                $("#produk").append('<option value="' + value.nama_produk + '" ' + selected + '>' + value.nama_produk + '</option>');
-                            });
-                        } else {
-                            $("#produk").append('<option value="" disabled>Data tidak ditemukan</option>');
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.log(xhr.responseText);
-                    }
-                });
-            } else {
-                $("#produk").empty();
+            produk.empty();
+
+            if (!perusahaanId) {
+                produk.prop('disabled', true);
+                produk.append(
+                    '<option value="">-- Pilih Perusahaan Terlebih Dahulu --</option>'
+                );
+                produk.trigger('change');
+                return;
             }
+
+            produk.prop('disabled', true);
+            produk.append('<option value="">Memuat produk...</option>');
+
+            $.ajax({
+                url: "<?= base_url('produk/get-produk-by-perusahaan') ?>",
+                type: "POST",
+                data: {
+                    perusahaan_id: perusahaanId
+                },
+                dataType: "json",
+
+                success: function(data) {
+                    produk.empty();
+
+                    if (data.length > 0) {
+                        $.each(data, function(key, value) {
+                            const option = new Option(
+                                value.nama_produk,
+                                value.nama_produk,
+                                false,
+                                selectedProduk.includes(value.nama_produk)
+                            );
+
+                            produk.append(option);
+                        });
+
+                        produk.prop('disabled', false);
+                    } else {
+                        produk.append(
+                            '<option value="">Produk tidak ditemukan</option>'
+                        );
+                        produk.prop('disabled', true);
+                    }
+
+                    produk.trigger('change');
+                },
+
+                error: function(xhr) {
+                    console.log(xhr.responseText);
+                    produk.empty().append(
+                        '<option value="">Gagal memuat produk</option>'
+                    );
+                    produk.prop('disabled', true);
+                    produk.trigger('change');
+                }
+            });
         }
 
-        // Trigger saat perusahaan dipilih
-        $("#perusahaan").change(function() {
-            var perusahaan = $(this).val();
-            loadProduk(perusahaan);
-        });
 
-        // // Auto load jika ada old value
-        // if (oldPerusahaan) {
-        //     $("#perusahaan").val(oldPerusahaan); // pastikan perusahaan terpilih
-        //     loadProduk(oldPerusahaan, oldProduk);
-        // }
-    });
-</script>
+        // Load divisi berdasarkan perusahaan
+        function loadDivisi(perusahaanId) {
+            const divisi = $('#divisi_id');
 
-<!-- script tujuan surat -->
-<script>
-    $(document).ready(function() {
-        $('#perusahaan').on('change', function() {
-            const selectedPerusahaan = $(this).val();
+            divisi.empty();
 
-            // Kosongkan dropdown tujuan surat dan beri opsi default
-            $('#tujuan_surat').html('<option value="" selected disabled>-- Pilih --</option>');
-
-            if (selectedPerusahaan === "PT Mitranet Software Online") {
-                $('#tujuan_surat').append('<option value="cbs">Divisi Core Banking</option>');
-                $('#tujuan_surat').append('<option value="support">Divisi Support</option>');
-                $('#tujuan_surat').append('<option value="umum">Divisi Umum</option>');
-                $('#tujuan_surat').append('<option value="keuangan">Divisi Keuangan</option>');
-                $('#tujuan_surat').append('<option value="digital">Digital Banking</option>');
+            if (!perusahaanId) {
+                divisi.prop('disabled', true);
+                divisi.append(
+                    '<option value="">-- Pilih Perusahaan Terlebih Dahulu --</option>'
+                );
+                return;
             }
-            if (selectedPerusahaan === "PT Indotek Digital Solusindo") {
-                $('#tujuan_surat').append('<option value="digital">Digital Banking</option>');
-            }
-        });
-    });
-</script>
 
+            divisi.prop('disabled', true);
+            divisi.append('<option value="">Memuat divisi...</option>');
+
+            $.ajax({
+                url: "<?= base_url('divisi/get-divisi-by-perusahaan') ?>",
+                type: "POST",
+                data: {
+                    perusahaan_id: perusahaanId
+                },
+                dataType: "json",
+
+                success: function(data) {
+                    divisi.empty();
+
+                    divisi.append(
+                        '<option value="">-- Pilih Tujuan --</option>'
+                    );
+
+                    if (data.length > 0) {
+                        $.each(data, function(key, value) {
+                            divisi.append(
+                                new Option(
+                                    value.nama_divisi,
+                                    value.id
+                                )
+                            );
+                        });
+
+                        divisi.prop('disabled', false);
+                    } else {
+                        divisi.append(
+                            '<option value="">Divisi tidak ditemukan</option>'
+                        );
+                        divisi.prop('disabled', true);
+                    }
+                },
+
+                error: function(xhr) {
+                    console.log(xhr.responseText);
+
+                    divisi.empty().append(
+                        '<option value="">Gagal memuat divisi</option>'
+                    );
+
+                    divisi.prop('disabled', true);
+                }
+            });
+        }
+
+
+            // Ketika perusahaan dipilih
+            $('#perusahaan_id').on('change', function() {
+                const perusahaanId = $(this).val();
+
+                // Load ulang produk dan divisi
+                loadProduk(perusahaanId);
+                loadDivisi(perusahaanId);
+            });
+
+    });
+
+</script>
 
 <?= $this->endSection() ?>

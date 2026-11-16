@@ -179,7 +179,8 @@ class SuratMasuk extends BaseController
         }
 
         // Siapkan data (baik dengan atau tanpa file)
-        $divisi = session()->get('divisi');
+        $perusahaan = session()->get('perusahaan_id');
+        $divisi     = session()->get('divisi_id');
         $data = [
             'tgl_surat'         => $this->request->getPost('tgl_surat'),
             'no_surat'          => $this->request->getPost('no_surat'),
@@ -194,7 +195,8 @@ class SuratMasuk extends BaseController
             'surat_masuk_id'    => $this->request->getPost('surat_masuk_id'),
             'file_lampiran'     => $new_file_lampiran,
             'progres'           => 'proses draft',
-            'divisi'            => $divisi
+            'divisi_id'         => $divisi,
+            'perusahaan_id'     => $perusahaan
         ];
 
         // Cek jika nomor surat sudah ada
@@ -435,6 +437,10 @@ class SuratMasuk extends BaseController
 
         date_default_timezone_set('Asia/Jakarta');
         $created_at = date('Y-m-d H:i:s');
+
+        // by perusahaan dan divisi
+        $perusahaan = session()->get('perusahaan_id');
+        $divisi     = session()->get('divisi_id');
         $data = [
             'surat_masuk_id'    => $surat_masuk_id,
             'klien_id'          => $this->request->getPost('klien_id'),
@@ -450,6 +456,8 @@ class SuratMasuk extends BaseController
             'created_at'        => $created_at,
             'jenis_surat'       => 'manual',
             'progres'           => 'approve',
+            'perusahaan_id'     => $perusahaan,
+            'divisi_id'         => $divisi
         ];
         // dd($data);
 

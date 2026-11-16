@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\KlienModel;
 use App\Models\ProdukModel;
 use App\Models\PerusahaanModel;
+use App\Models\DivisiModel;
 use App\Models\SuratMasukModel;
 use App\Controllers\BaseController;
 use App\Models\RiwayatSuratMasukModel;
@@ -12,13 +13,14 @@ use CodeIgniter\HTTP\ResponseInterface;
 
 class SuratMasuk extends BaseController
 {
-    protected $suratMasukModel, $klienModel, $perusahaanModel, $produkModel, $riwayatSuratMasukModel;
+    protected $suratMasukModel, $klienModel, $perusahaanModel, $divisiModel, $produkModel, $riwayatSuratMasukModel;
 
     public function __construct()
     {
         $this->suratMasukModel        = new SuratMasukModel();
         $this->klienModel             = new KlienModel();
         $this->perusahaanModel        = new PerusahaanModel();
+        $this->divisiModel            = new DivisiModel();
         $this->produkModel            = new ProdukModel();
         $this->riwayatSuratMasukModel = new RiwayatSuratMasukModel();
     }
@@ -39,6 +41,7 @@ class SuratMasuk extends BaseController
             'kliens'      => $this->klienModel->getAllKlien(),
             'perusahaans' => $this->perusahaanModel->findAll(),
             'produks'     => $this->produkModel->findAll(),
+            'divisi'      => $this->divisiModel->findAll(),
         ];
         return view('surat_masuk/tambah', $data);
     }
@@ -78,7 +81,7 @@ class SuratMasuk extends BaseController
         }
 
         try {
-            $id_user = session()->get('id_user');
+            $id_user    = session()->get('id_user');
             $data = [
                 'tgl_surat'          => $this->request->getPost('tgl_surat'),
                 'no_surat'           => $this->request->getPost('no_surat'),
@@ -87,13 +90,15 @@ class SuratMasuk extends BaseController
                 'klien_id'           => $this->request->getPost('klien_id'),
                 'pengirim_non_klien' => $this->request->getPost('pengirim_non_klien'),
                 'surat_dari'         => $this->request->getPost('surat_dari'),
-                'tujuan_surat'       => $this->request->getPost('tujuan_surat'),
-                'perusahaan'         => $this->request->getPost('perusahaan'),
+                // 'tujuan_surat'       => $this->request->getPost('tujuan_surat'),
+                // 'perusahaan'         => $this->request->getPost('perusahaan'),
                 'produk'             => implode(', ', $this->request->getPost('produk')),
                 'prioritas_surat'    => $this->request->getPost('prioritas_surat'),
                 'butuh_balas'        => $this->request->getPost('butuh_balas'),
                 'file'               => $nama_file,
-                'user_id_input'      => $id_user
+                'user_id_input'      => $id_user,
+                'perusahaan_id'      => $this->request->getPost('perusahaan_id'),
+                'divisi_id'          => $this->request->getPost('divisi_id'),
             ];
 
             $this->suratMasukModel->insert($data);
@@ -126,10 +131,11 @@ class SuratMasuk extends BaseController
     {
         $data = [
             'title'       => 'Edit Surat Masuk',
-            'suratmasuks'  => $this->suratMasukModel->getSuratById($id),
+            'suratmasuks' => $this->suratMasukModel->getSuratById($id),
             'kliens'      => $this->klienModel->getAllKlien(),
             'perusahaans' => $this->perusahaanModel->findAll(),
             'produks'     => $this->produkModel->findAll(),
+            'divisi'      => $this->divisiModel->findAll(),
         ];
         return view('surat_masuk/edit', $data);
     }
@@ -169,8 +175,8 @@ class SuratMasuk extends BaseController
             'surat_dari'      => $this->request->getPost('surat_dari'),
             'prioritas_surat' => $this->request->getPost('prioritas_surat'),
             'butuh_balas'     => $this->request->getPost('butuh_balas'),
-            'tujuan_surat'    => $this->request->getPost('tujuan_surat'),
-            'perusahaan'      => $this->request->getPost('perusahaan'),
+            'divisi_id'       => $this->request->getPost('divisi_id'),
+            'perusahaan_id'   => $this->request->getPost('perusahaan_id'),
             // 'produk'          => implode(', ', $this->request->getPost('produk')),
         ];
 

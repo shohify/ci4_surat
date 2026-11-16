@@ -179,7 +179,7 @@ class Produk extends BaseController
     public function get_produk_by_perusahaan()
     {
         if ($this->request->isAJAX()) {
-            $perusahaan = $this->request->getPost('perusahaan');
+            $perusahaan = $this->request->getPost('perusahaan_id');
 
             $data = $this->produkModel->getProdukByPerusahaan($perusahaan);
 

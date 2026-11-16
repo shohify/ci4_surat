@@ -49,4 +49,12 @@ class DivisiModel extends Model
         $query = $builder->get();
         return $query->getResult();
     }
+
+    public function getDivisiByPerusahaan($perusahaan)
+    {
+        return $this->db->table('divisi')
+            ->where('perusahaan_id', $perusahaan)
+            ->get()
+            ->getResult();
+    }
 }

@@ -193,20 +193,26 @@
 
         var id_surat_keluar = $(this).data('id_surat_keluar');
         var template = $(this).data('template') || '';
-        var divisi = $(this).data('divisi') || '';
+        // var divisi = $(this).data('divisi') || '';
+
+        // const perusahaanId = '<?= session()->get('perusahaan_id') ?>';
 
         //Tampilkan Lottie Loader
         $('#lottie-loader-overlay').removeClass('hidden');
 
         //Tentukan URL
-        var url;
-        if (divisi.toLowerCase() === 'digital') {
-            url = "/export/print-ids/" + id_surat_keluar; // Jika divisi = ids
-        } else if (template === "pengumuman") {
-            url = "/export/print-pengumuman/" + id_surat_keluar; // Jika template = pengumuman
-        } else {
-            url = "/export/print-suratkeluar/" + id_surat_keluar; // URL standar
-        }
+        const perusahaanId = <?= json_encode(session()->get('perusahaan_id')) ?>;
+const suratPerusahaanId = $(this).data('perusahaan_id');
+
+var url;
+
+if (Number(perusahaanId) === Number(suratPerusahaanId)) {
+    url = "/export/print-ids/" + id_surat_keluar;
+} else if (template === "pengumuman") {
+    url = "/export/print-pengumuman/" + id_surat_keluar;
+} else {
+    url = "/export/print-suratkeluar/" + id_surat_keluar;
+}
 
         //Lakukan AJAX
         $.ajax({
