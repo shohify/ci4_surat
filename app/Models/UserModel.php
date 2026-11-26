@@ -58,8 +58,8 @@ class UserModel extends Model
 
         return $this->select('id_user, nama_user')
             ->where('role', 'kadiv')
-            ->where('divisi_id', $divisi)
             ->where('perusahaan_id', $perusahaan)
+            ->where('divisi_id', $divisi)
             ->get()
             ->getResult();
     }
