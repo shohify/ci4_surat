@@ -247,7 +247,7 @@ if (!function_exists('formatAksiSuratKeluar2')) {
                     <a class="dropdown-item preview"
                         data-id_surat_keluar="' . $row->id_surat_keluar . '"
                         data-template="' . $template . '"
-                        data-divisi="' . $row->divisi . '"
+                        data-divisi_id="' . $row->divisi_id . '"
                         data-perusahaan_id="' . $row->perusahaan_id . '"
                         data-tipe="suratkeluar">
                         <i class="icon-eye"></i> Preview

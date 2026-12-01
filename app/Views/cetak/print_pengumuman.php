@@ -85,25 +85,45 @@
         <table style="width: 100%; font-size: 11pt; border-collapse: collapse; margin-top: 15px;">
             <tr>
                 <!-- Kolom kiri -->
-                <td style="width: 60%; vertical-align: top;">
-                    <table style="width: 100%; font-size: 11pt; border-collapse: collapse;">
-                        <tr>
-                            <td style="width: 20%; padding: 0;">Nomor</td>
-                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
-                            <td style="padding: 0 0 0 5px;"><?= $nomor ?></td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 0;">Lampiran</td>
-                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
-                            <td style="padding: 0 0 0 5px;"><?= $lampiran ?></td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 0;">Perihal</td>
-                            <td style="width: 5px; padding: 0; text-align: left;">:</td>
-                            <td style="padding: 0 0 0 5px;"><b><?= $perihal ?></b></td>
-                        </tr>
-                    </table>
-                </td>
+                <td width="60%" valign="top">
+					<table class="info-table" width="100%">
+						<tr>
+							<td class="info-label" width="85" valign="top">
+								Nomor
+							</td>
+							<td class="info-separator" width="15" valign="top">
+								:
+							</td>
+							<td class="info-value" valign="top">
+								<?= $nomor ?>
+							</td>
+						</tr>
+
+						<tr>
+							<td class="info-label" valign="top">
+								Lampiran
+							</td>
+							<td class="info-separator" valign="top">
+								:
+							</td>
+							<td class="info-value" valign="top">
+								<?= $lampiran ?>
+							</td>
+						</tr>
+
+						<tr>
+							<td class="info-label" valign="top">
+								Perihal
+							</td>
+							<td class="info-separator" valign="top">
+								:
+							</td>
+							<td class="info-value" valign="top" style="font-weight: bold;">
+								<?= trim($perihal) ?>
+							</td>
+						</tr>
+					</table>
+				</td>
 
                 <!-- Kolom kanan, disejajarkan tepat dengan Perihal -->
                 <td style="width: 40%; vertical-align: baseline; text-align: left; padding-top: 60px;">

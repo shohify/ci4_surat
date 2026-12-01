@@ -202,17 +202,17 @@
 
         //Tentukan URL
         const perusahaanId = <?= json_encode(session()->get('perusahaan_id')) ?>;
-const suratPerusahaanId = $(this).data('perusahaan_id');
+        const suratPerusahaanId = $(this).data('perusahaan_id');
 
-var url;
+        var url;
 
-if (Number(perusahaanId) === Number(suratPerusahaanId)) {
-    url = "/export/print-ids/" + id_surat_keluar;
-} else if (template === "pengumuman") {
-    url = "/export/print-pengumuman/" + id_surat_keluar;
-} else {
-    url = "/export/print-suratkeluar/" + id_surat_keluar;
-}
+        if (Number(perusahaanId) === 3) {
+            url = "/export/print-ids/" + id_surat_keluar;
+        } else if (template === "pengumuman") {
+            url = "/export/print-pengumuman/" + id_surat_keluar;
+        } else {
+            url = "/export/print-suratkeluar/" + id_surat_keluar;
+        }
 
         //Lakukan AJAX
         $.ajax({
