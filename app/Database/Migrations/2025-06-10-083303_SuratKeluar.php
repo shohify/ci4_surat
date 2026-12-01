@@ -168,6 +168,16 @@ class SuratKeluar extends Migration
                 'constraint'     => 50,
                 'null'           => true
             ],
+            'perusahaan_id'        => [
+                'type'           => 'INT',
+                'constraint'     => 5,
+                'null'           => true
+            ],
+            'divisi_id'          => [
+                'type'           => 'INT',
+                'constraint'     => 5,
+                'null'           => true
+            ],
         ]);
 
         $this->forge->addKey('id_surat_keluar', true);

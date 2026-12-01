@@ -37,6 +37,7 @@ class Filters extends BaseFilters
         'login'         => \App\Filters\LoginFilter::class,
         'role'          => \App\Filters\RoleFilter::class,
         'divisi'        => \App\Filters\DivisiFilter::class,
+        'maintenance'   => \App\Filters\MaintenanceFilter::class,
     ];
 
     /**
@@ -54,6 +55,7 @@ class Filters extends BaseFilters
      */
     public array $required = [
         'before' => [
+            'maintenance', // Maintenance Mode
             'forcehttps', // Force Global Secure Requests
             'pagecache',  // Web Page Caching
         ],

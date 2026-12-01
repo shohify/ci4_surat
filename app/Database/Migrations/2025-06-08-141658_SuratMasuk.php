@@ -17,7 +17,6 @@ class SuratMasuk extends Migration
             'klien_id' => [
                 'type'            => 'INT',
                 'null'            => true,
-                'null'            => true
             ],
             'pengirim_non_klien' => [
                 'type'            => 'VARCHAR',
@@ -71,6 +70,21 @@ class SuratMasuk extends Migration
             'tujuan_surat' => [
                 'type'            => 'VARCHAR',
                 'constraint'      => 128,
+                'null'            => true
+            ],
+            'perusahaan_id' => [
+                'type'            => 'INT',
+                'constraint'      => 5,
+                'null'            => true
+            ],
+            'divisi_id' => [
+                'type'            => 'INT',
+                'constraint'      => 5,
+                'null'            => true
+            ],
+            'sub_divisi_id' => [
+                'type'            => 'INT',
+                'constraint'      => 5,
                 'null'            => true
             ],
             'status_surat' => [

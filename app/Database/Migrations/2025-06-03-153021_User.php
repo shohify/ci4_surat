@@ -42,6 +42,21 @@ class User extends Migration
                 'constraint'     => '50',
                 'null'           => true,
             ],
+            'perusahaan_id'        => [
+                'type'           => 'INT',
+                'constraint'     => 5,
+                'null'           => true,
+            ],
+            'divisi_id'          => [
+                'type'           => 'INT',
+                'constraint'     => 5,
+                'null'           => true,
+            ],
+            'sub_divisi_id'          => [
+                'type'           => 'INT',
+                'constraint'     => 5,
+                'null'           => true,
+            ],
             'jabatan'            => [
                 'type'           => 'VARCHAR',
                 'constraint'     => '50',
