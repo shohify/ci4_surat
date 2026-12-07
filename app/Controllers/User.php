@@ -20,7 +20,7 @@ class User extends BaseController
         $this->roleModel      = new RoleModel();
         $this->klienModel     = new KlienModel();
         $this->divisiModel    = new DivisiModel();
-        $this->subdivisiModel = new SubdivisiModel();
+        $this->subdivisiModel = new SubDivisiModel();
         $this->perusahaanModel = new PerusahaanModel();
     }
 

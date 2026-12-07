@@ -61,7 +61,15 @@ writable/uploads/*
 !writable/uploads/index.html
 
 writable/debugbar/*
-!writable/debugbar/.gitkeep
+!writable/debugbar/.
+
+/public/file/surat_masuk/*
+!/public/file/surat_masuk/.gitkeep
+
+/public/file/surat_keluar/lampiran/*
+/public/file/surat_keluar/manual/*
+!/public/file/surat_keluar/lampiran/.gitkeep
+!/public/file/surat_keluar/manual/.gitkeep
 
 php_errors.log
 
