@@ -6,7 +6,7 @@ use App\Models\RoleModel;
 use App\Models\UserModel;
 use App\Models\KlienModel;
 use App\Models\DivisiModel;
-use App\Models\SubdivisiModel;
+use App\Models\SubDivisiModel;
 use App\Models\PerusahaanModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
