@@ -89,7 +89,6 @@
             border: none !important;
         }
 
-
         /* Styling untuk List agar Rapat/Lurus */
         ol {
             /* Reset padding default yang terlalu lebar (biasanya 40px) */
@@ -108,6 +107,41 @@
             text-align: justify;
             /* Agar rata kanan kiri rapi seperti surat resmi */
         }
+
+        /* Level 1: Angka (1, 2, 3) */
+        ol {
+            list-style-type: decimal;
+        }
+
+        /* Level 2 (Anak): Huruf kecil (a, b, c) */
+        ol ol {
+            list-style-type: lower-alpha;
+        }
+
+        /* Level 3 (Cucu, jika ada): Romawi kecil (i, ii, iii) */
+        ol ol ol {
+            list-style-type: lower-roman;
+        }
+
+
+        /* Styling untuk List agar Rapat/Lurus
+        ol {
+            Reset padding default yang terlalu lebar (biasanya 40px)
+            padding-left: 30px;
+        }
+
+        sub nomor
+        ol ol {
+            Ubah angka ini untuk mengatur kelurusan
+            Semakin kecil angka, semakin geser ke kiri
+            padding-left: 20px !important;
+        }
+
+        li {
+            Memberi jarak sedikit antara teks list
+            text-align: justify;
+            Agar rata kanan kiri rapi seperti surat resmi
+        } */
 
         /*menampilkan tabel body konten surat*/
 		/* Styling KHUSUS tabel dari CKEditor */
