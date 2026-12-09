@@ -53,16 +53,35 @@ class UserModel extends Model
         return $query->getResult();
     }
 
-    public function getKadiv($divisi, $perusahaan)
+    public function getKadiv($divisi = null, $perusahaan = null)
     {
+        $builder = $this->select('id_user, nama_user')
+            ->where('role', 'kadiv');
 
-        return $this->select('id_user, nama_user')
-            ->where('role', 'kadiv')
-            ->where('perusahaan_id', $perusahaan)
-            ->where('divisi_id', $divisi)
-            ->get()
-            ->getResult();
+        if (!empty($perusahaan)) {
+            $builder->where('perusahaan_id', $perusahaan);
+        }
+
+        if (!empty($divisi)) {
+            $builder->where('divisi_id', $divisi);
+        }
+
+        return $builder->get()->getResult();    
     }
+
+    // public function getKadiv($divisi, $perusahaan)
+    // {
+
+    //     return $this->select('id_user, nama_user')
+    //         ->where('role', 'kadiv')
+
+    //         // jika perusahaan dan divisi not null
+
+    //         ->where('perusahaan_id', $perusahaan)
+    //         ->where('divisi_id', $divisi)
+    //         ->get()
+    //         ->getResult();
+    // }
 
     public function getDirops()
     {
