@@ -395,7 +395,7 @@ class Export extends BaseController
             $qrImageBase64 = $result->getDataUri();
         } else {
             // Gambar default jika qrcode kosong (konversi ke base64)
-            $defaultImagePath = FCPATH . 'assets/images/qrcode.jpg';
+            $defaultImagePath = FCPATH . 'assets/images/qrcodeno.jpg';
             $qrImageBase64 = 'data:image/jpeg;base64,' . base64_encode(file_get_contents($defaultImagePath));
         }
         // $qrcode_path = 'qrcodes/surat_tugas/' . $surattugas->qrcode;

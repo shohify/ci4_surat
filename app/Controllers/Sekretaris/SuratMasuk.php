@@ -178,6 +178,9 @@ class SuratMasuk extends BaseController
             $file_lampiran->move('file/surat_keluar/lampiran', $new_file_lampiran);
         }
 
+        date_default_timezone_set('Asia/Jakarta');
+        $now = date('Y-m-d H:i:s');
+
         // Siapkan data (baik dengan atau tanpa file)
         $perusahaan = session()->get('perusahaan_id');
         $divisi     = session()->get('divisi_id');
@@ -196,7 +199,8 @@ class SuratMasuk extends BaseController
             'file_lampiran'     => $new_file_lampiran,
             'progres'           => 'proses draft',
             'divisi_id'         => $divisi,
-            'perusahaan_id'     => $perusahaan
+            'perusahaan_id'     => $perusahaan,
+            'created_at'        => $now
         ];
 
         // Cek jika nomor surat sudah ada
@@ -216,14 +220,12 @@ class SuratMasuk extends BaseController
         session()->set('draft_id', $draft_id);
 
         // Riwayat surat masuk
-        date_default_timezone_set('Asia/Jakarta');
-        $now = date('Y-m-d H:i:s');
         $id_user = session()->get('id_user');
         $riwayat = [
             'surat_keluar_id' => $draft_id,
-            'keterangan' => 'Surat Masuk telah dibalas oleh Sekretaris dengan nomor: ' . $this->request->getPost('no_surat_masuk'),
-            'user_id'        => $id_user,
-            'created_at'     => $now
+            'keterangan'      => 'Surat Masuk telah dibalas oleh Sekretaris dengan nomor: ' . $this->request->getPost('no_surat_masuk'),
+            'user_id'         => $id_user,
+            'created_at'      => $now
         ];
         $this->riwayatSuratKeluarModel->save($riwayat);
 
