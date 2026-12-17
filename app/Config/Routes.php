@@ -90,6 +90,12 @@ $routes->group('kelola', ['filter' => 'role:superadmin'], function ($routes) {
     $routes->post('tambah-sub-divisi', 'SubDivisi::add');
     $routes->post('edit-sub-divisi', 'SubDivisi::update');
     $routes->get('hapus-sub-divisi/(:num)', 'SubDivisi::delete/$1');
+
+    // Log Notif WA
+    $routes->get('log-notif-wa', 'LogNotifWA::index');
+    $routes->post('log-notif-wa/retry/(:num)', 'LogNotifWA::retry/$1');
+    $routes->post('log-notif-wa/retry-semua', 'LogNotifWA::retry_semua');
+    $routes->get('log-notif-wa/hapus/(:num)', 'LogNotifWA::hapus/$1');
 });
 
 // Wilayah

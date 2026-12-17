@@ -56,6 +56,7 @@
               <li><a href="<?= base_url("kelola/klien") ?>">Data Klien</a></li>
               <li><a href="<?= base_url("kelola/klien-produk") ?>">Data Klien Produk</a></li>
               <li><a href="<?= base_url("projects/project-create") ?>">Data Struktur Organisasi</a></li>
+              <li><a href="<?= base_url("kelola/log-notif-wa") ?>">Data Log Notif WA</a></li>
             </ul>
           </li>
 

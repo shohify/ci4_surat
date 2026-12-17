@@ -91,10 +91,10 @@ class SuratMasuk extends BaseController
         ];
         $this->riwayatSuratMasukModel->save($riwayat);
 
-        // kirim_notif_disposisi_surat_masuk(
-        //     $id_user,
-        //     $id_surat
-        // );
+        kirim_notif_disposisi_surat_masuk(
+            $id_user,
+            $id_surat
+        );
 
         // // Simpan riwayat
         // $this->riwayatSuratMasukModel->insert([
@@ -104,8 +104,6 @@ class SuratMasuk extends BaseController
         //     'user_id'        => $id_user,
         //     'created_at'     => date('Y-m-d H:i:s')
         // ]);
-
-        // kirim_notif_disposisi_surat_masuk($id_user, $id_surat);
 
         session()->setFlashdata('pesan', $status === 'Updated' ? 'Disposisi berhasil diperbarui!' : 'Berhasil disposisi!');
         return redirect()->to(base_url('/dirops/surat-masuk'));
@@ -183,7 +181,7 @@ class SuratMasuk extends BaseController
         //     'created_at'     => date('Y-m-d H:i:s')
         // ]);
 
-        // kirim_notif_disposisi_surat_masuk($id_user, $id_surat);
+        kirim_notif_disposisi_surat_masuk($id_user, $id_surat);
 
         session()->setFlashdata('pesan', $status === 'Updated' ? 'Disposisi berhasil diperbarui!' : 'Berhasil Disposisi!');
         return redirect()->to(base_url('dirops/surat-masuk'));
