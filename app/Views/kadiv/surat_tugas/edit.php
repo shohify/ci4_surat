@@ -46,7 +46,7 @@
                     <h5>Edit Surat</h5>
                 </div>
                 <?php foreach ($surattugas as $surat) : ?>
-                    <form class="form theme-form" action="<?= base_url('kadiv/surat-tugas/update/' . $surat->id_surat_tugas . '/') ?>" method="post" enctype="multipart/form-data">
+                    <form class="form theme-form" action="<?= base_url('kadiv/surat-tugas/update/' . $surat->id_surat_tugas) ?>" method="post" enctype="multipart/form-data">
                         <?= csrf_field(); ?>
                         <div class="card-body">
                             <div class="row">
